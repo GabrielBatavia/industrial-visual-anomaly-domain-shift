@@ -1,0 +1,143 @@
+# EXP005 CONFIG - LOCKED BEFORE TEST-SET EXECUTION (2026-12-18 14:12 +08:00)
+# Protocol : EXP005_MEMORY_BANK_ADAPTATION_v1
+# Owner    : researcherLab (execution) under Aslab / researcherP; explicitly authorized by researcher.
+# Isolation: new directory only; EXP001-EXP004, scripts/exp004, splits, src, and research_reanalysis are read-only.
+
+experiment_id: EXP005_MEMORY_BANK_ADAPTATION_v1
+protocol_version: v1
+authorized_local: "2026-12-18 14:12 +08:00"
+evaluation_label: "Simulasi Adaptasi Terkontrol — Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set (n=870)"
+
+paths:
+  base_dir: "F:/SkripsiIndo/casting_product_anomaly_detection"
+  output_dir: "experiments/006_exp005_memory_bank_adaptation_v1"
+  split_train: "data/splits/train.csv"
+  split_validation: "data/splits/validation.csv"
+  split_test: "data/splits/test.csv"
+  split_config: "data/splits/split_config.json"
+  repeated_capture_group_membership: "F:/SkripsiIndo/research_reanalysis/casting_final_reanalysis_2026-12-12_v1/artifacts/group_membership.csv"
+  exp001_checkpoint: "experiments/001_patchcore_baseline/checkpoints/patchcore_model.pt"
+  exp001_checkpoint_sha256: "78bd69899967330ea24dce9366a858022adeb7439f51430cf1a0499a3f7f9a8c"
+  exp001_bank_sha256: "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31"
+  exp004_m0_raw: "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/scores/raw/blok1_M0_baseline_frozen.npz"
+  exp004_m1_checkpoint: "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/checkpoints/blok1_M1_global_zscore_align.pt"
+  exp004_m1_bank_sha256: "043808395fd317c99652dcea38cd183d648397a39336a18b5616ef28b59e0a41"
+  exp004_m1_raw: "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/scores/raw/blok1_M1_global_zscore_align.npz"
+  exp004_roi_images_json: "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/logs/blok3_roi_images.json"
+
+environment:
+  python: "F:/SkripsiIndo/.venv/Scripts/python.exe"
+  device: "cuda"
+  backbone: "wide_resnet50_2"
+  backbone_weights: "Wide_ResNet50_2_Weights.IMAGENET1K_V1"
+  layers: ["layer2", "layer3"]
+  feature_dim: 1536
+  scoring: "1nn_L2"
+  input_size: 256
+  patch_grid: [32, 32]
+  patches_per_image: 1024
+  batch_size_inference: 32
+  batch_size_validation: 16
+  batch_size_adapt_extract: 16
+  cdist_chunk_size: 2048
+  num_workers: 0
+  torch_num_threads: 8
+  vram_limit_mib: 4096
+
+preprocessing:
+  pipeline: "uint8 -> float32/255 -> apply_illumination_shift -> [optional M1] -> round(clip(x,0,1)*255) uint8 -> PIL RGB -> Resize((256,256), BILINEAR) -> ToTensor -> ImageNet Normalize"
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+  m1_global_zscore_align:
+    mu_train: 0.584486945271492
+    sigma_train: 0.24465155648333686
+    eps: 1.0e-6
+    clip: [0.0, 1.0]
+
+conditions:
+  control:
+    condition_id: "reference_1.00"
+    family: "reference"
+    param: 1.00
+  targets:
+    - {condition_id: "brightness_0.60", family: "brightness", param: 0.60}
+    - {condition_id: "brightness_1.10", family: "brightness", param: 1.10}
+    - {condition_id: "brightness_1.25", family: "brightness", param: 1.25}
+    - {condition_id: "brightness_1.40", family: "brightness", param: 1.40}
+    - {condition_id: "contrast_1.30", family: "contrast", param: 1.30}
+  ad3_saturation_targets:
+    - "brightness_1.25"
+    - "brightness_1.40"
+    - "contrast_1.30"
+
+adaptation:
+  n_values: [5, 10, 20]
+  coreset_ratio: 0.10
+  coreset_dimension_reduction: 128
+  coreset_seed: 42
+  base_K: 5000
+  scheme_A:
+    name: "Scheme_A_train_subset"
+    source_split: "train.csv"
+    seeds: [42, 100, 2026]
+    calibration_split: "validation.csv"
+    calibration_n: 80
+  scheme_B:
+    name: "Scheme_B_val_disjoint"
+    source_split: "validation.csv"
+    split_seed: 42
+    val_adapt_pool_n: 20
+    val_calib_holdout_n: 60
+  strategies:
+    - "AD1_append_coreset"
+    - "AD2_fixed_budget_K5000"
+    - "AD3_M1_plus_append"
+  scope_gate:
+    max_estimated_hours: 3.5
+    if_exceeded: "R=3 seeds only on n=10; n=5 and n=20 use seed=42; AD3 optional skipped if needed"
+  cross_shift_spillover:
+    - {strategy: "AD1_append_coreset", scheme: "Scheme_A_train_subset", n: 20, seed: 42, adapt_condition: "brightness_1.25", eval_condition: "brightness_0.60"}
+    - {strategy: "AD1_append_coreset", scheme: "Scheme_A_train_subset", n: 20, seed: 42, adapt_condition: "brightness_0.60", eval_condition: "brightness_1.25"}
+
+thresholds:
+  tau_frozen_M0: 2.3677060484886168
+  tau_frozen_M1: 2.4465638756752015
+  tau_recal_percentile: 95.0
+  tau_recal_method: "linear"
+  fnr_guardrail:
+    max_fnr_absolute: 0.05
+    max_delta_fnr_vs_M0_sig: 0.02
+    sig_alpha_holm: 0.05
+
+blokB_benchmark:
+  label: "Benchmark komputasi tahap-2 (PatchCore RoI) terisolasi; BUKAN akurasi deteksi multi-objek YOLO"
+  N_values: [1, 10]
+  modes: ["sequential_batch1", "batched"]
+  warmup_iterations: 20
+  measured_iterations: 50
+  cdist_chunk_size: 2048
+  configs:
+    - {config_id: "M0_K5000", mitigation: "none", strategy: "M0_baseline_frozen", K: 5000}
+    - {config_id: "AD1_n5_K5512", mitigation: "none", strategy: "AD1_append_coreset", n: 5, K: 5512, adapt_condition: "brightness_0.60"}
+    - {config_id: "AD1_n10_K6024", mitigation: "none", strategy: "AD1_append_coreset", n: 10, K: 6024, adapt_condition: "brightness_0.60"}
+    - {config_id: "AD1_n20_K7048", mitigation: "none", strategy: "AD1_append_coreset", n: 20, K: 7048, adapt_condition: "brightness_0.60"}
+    - {config_id: "AD2_n20_K5000", mitigation: "none", strategy: "AD2_fixed_budget_K5000", n: 20, K: 5000, adapt_condition: "brightness_0.60"}
+    - {config_id: "AD3_n20_K7048", mitigation: "M1_global_zscore_align", strategy: "AD3_M1_plus_append", n: 20, K: 7048, adapt_condition: "brightness_1.25"}
+
+statistics:
+  bootstrap_resamples: 2000
+  bootstrap_seed: 42
+  ci_level: 0.95
+  mcnemar: "exact_two_sided_binomial"
+  wilcoxon: "two_sided_zero_method_wilcox"
+  holm_families:
+    - "adapted_vs_M0_on_target"
+    - "adapted_vs_M1_on_target"
+    - "adapted_vs_M0_on_reference"
+    - "sample_size_scaling"
+  tau_policies: ["p90", "p95", "p97.5", "p99"]
+  tau_validation_bootstrap_resamples: 2000
+  repeated_capture_scenarios:
+    S0_full: "all 870 test images (89 normal, 781 defective)"
+    S3a_strong_exclusion_image: "exclude 15 test normals in train-connected strong groups (74 normal, 781 defective)"
+    S3b_broad_exclusion_image: "exclude 99 test images in train-connected broad groups (25 normal, 746 defective)"
