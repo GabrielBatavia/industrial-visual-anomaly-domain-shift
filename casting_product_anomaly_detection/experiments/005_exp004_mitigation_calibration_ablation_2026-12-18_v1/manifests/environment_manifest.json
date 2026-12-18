@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-12-18T04:50:26Z",
+  "experiment_id": "EXP004_MITIGATION_CALIBRATION_ABLATION_2026-12-18_v1",
+  "python_executable": "F:\\SkripsiIndo\\.venv\\Scripts\\python.exe",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "cpu_count": 12,
+  "torch_num_threads": 8,
+  "ram_total_gib": 19.78,
+  "ram_available_gib_at_manifest": 6.39,
+  "packages": {
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "cv2": "5.0.0",
+    "PIL": "13.0.0",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "cuda": {
+    "available": true,
+    "torch_cuda_version": "12.1",
+    "cudnn_version": 90100,
+    "device": {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "major": 8,
+      "minor": 6,
+      "total_memory_bytes": 6441926656,
+      "total_memory_mib": 6143.5,
+      "multi_processor_count": 20
+    },
+    "nvidia_smi": "name, memory.total [MiB], memory.used [MiB], memory.free [MiB], driver_version\nNVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB, 1688 MiB, 4315 MiB, 581.86"
+  },
+  "config_sha256": "970f3042e71cabc85cba05f9ab1d34d50d44b98d0d4f3f74b06108761c0a6a48",
+  "protocol_sha256": "31572ae7f67e9b49f65a11fb1585afc65c36055b85307f8ed5f0ae5687a24bc4",
+  "blok3_run_finished_utc": "2026-12-18T04:50:26Z"
+}

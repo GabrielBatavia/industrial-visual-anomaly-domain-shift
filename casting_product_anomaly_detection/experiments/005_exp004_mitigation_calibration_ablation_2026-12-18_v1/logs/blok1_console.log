@@ -1,0 +1,50 @@
+EXP004 BLOK 1 start 2026-12-18T01:14:49Z variants=['M0_baseline_frozen', 'M1_global_zscore_align', 'M2_fg_masked_align', 'M3_clahe_controlled'] device=cuda
+Loading 870 test images + 80 validation images...
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+Checkpoint loaded from F:\SkripsiIndo\casting_product_anomaly_detection\experiments\001_patchcore_baseline\checkpoints\patchcore_model.pt (5000 anchor vectors).
+[M0_baseline_frozen] val done: tau_p95=2.3677060485 val_mean=2.26282 fallback=0
+[M0_baseline_frozen] [01/15] reference_1.00     mean=3.03102 min=2.11972 max=4.46403 33.5s | FPR=11.24% FNR=0.77%
+[M0_baseline_frozen] [02/15] brightness_0.60    mean=3.03586 min=2.22198 max=4.36494 36.3s | FPR=43.82% FNR=0.26%
+[M0_baseline_frozen] [03/15] brightness_0.75    mean=3.01438 min=2.15327 max=4.36597 35.6s | FPR=19.10% FNR=0.51%
+[M0_baseline_frozen] [04/15] brightness_0.90    mean=3.01338 min=2.13063 max=4.42158 36.2s | FPR=8.99% FNR=0.64%
+[M0_baseline_frozen] [05/15] brightness_1.10    mean=3.10973 min=2.14284 max=4.53275 35.9s | FPR=49.44% FNR=0.64%
+[M0_baseline_frozen] [06/15] brightness_1.25    mean=3.42429 min=2.40464 max=4.60941 36.1s | FPR=100.00% FNR=0.00%
+[M0_baseline_frozen] [07/15] brightness_1.40    mean=3.66977 min=2.98380 max=4.88653 36.0s | FPR=100.00% FNR=0.00%
+[M0_baseline_frozen] [08/15] gamma_0.70         mean=2.98692 min=2.12213 max=4.43517 45.1s | FPR=8.99% FNR=0.90%
+[M0_baseline_frozen] [09/15] gamma_0.85         mean=3.00760 min=2.09552 max=4.45972 53.2s | FPR=6.74% FNR=0.77%
+[M0_baseline_frozen] [10/15] gamma_1.15         mean=3.05451 min=2.12649 max=4.46590 53.2s | FPR=11.24% FNR=0.64%
+[M0_baseline_frozen] [11/15] gamma_1.40         mean=3.09374 min=2.17843 max=4.51661 54.7s | FPR=17.98% FNR=0.38%
+[M0_baseline_frozen] [12/15] contrast_0.70      mean=2.96582 min=2.16832 max=4.24138 44.2s | FPR=10.11% FNR=0.51%
+[M0_baseline_frozen] [13/15] contrast_0.85      mean=2.98889 min=2.11658 max=4.33947 44.3s | FPR=3.37% FNR=0.77%
+[M0_baseline_frozen] [14/15] contrast_1.15      mean=3.12367 min=2.22440 max=4.58264 45.3s | FPR=80.90% FNR=0.13%
+[M0_baseline_frozen] [15/15] contrast_1.30      mean=3.29162 min=2.46622 max=4.70245 44.8s | FPR=100.00% FNR=0.00%
+[M0_baseline_frozen] DONE total=639.0s (bank 0.0s, test 634.7s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1536
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 5000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/5000 vectors selected...
+  Coreset progress: 2000/5000 vectors selected...
+  Coreset progress: 3000/5000 vectors selected...
+  Coreset progress: 4000/5000 vectors selected...
+  Coreset progress: 5000/5000 vectors selected...
+Memory bank ready! Stored 5000 nominal anchor vectors in cuda.
+[M1_global_zscore_align] bank built in 48.4s sha=043808395fd3...
+[M1_global_zscore_align] val done: tau_p95=2.4465638757 val_mean=2.29415 fallback=0
+[M1_global_zscore_align] [01/15] reference_1.00     mean=3.05150 min=2.16221 max=4.52904 49.4s | FPR=2.25% FNR=1.15%
+[M1_global_zscore_align] [02/15] brightness_0.60    mean=3.05151 min=2.16221 max=4.52904 49.5s | FPR=2.25% FNR=1.15%
+[M1_global_zscore_align] [03/15] brightness_0.75    mean=3.05150 min=2.16221 max=4.52904 46.3s | FPR=2.25% FNR=1.15%
+[M1_global_zscore_align] [04/15] brightness_0.90    mean=3.05150 min=2.16221 max=4.52904 47.6s | FPR=2.25% FNR=1.15%
+[M1_global_zscore_align] [05/15] brightness_1.10    mean=3.07136 min=2.16069 max=4.52505 46.5s | FPR=29.21% FNR=1.02%
+[M1_global_zscore_align] [06/15] brightness_1.25    mean=3.21425 min=2.25039 max=4.59845 48.1s | FPR=97.75% FNR=0.00%
+[M1_global_zscore_align] [07/15] brightness_1.40    mean=3.36622 min=2.77702 max=4.74768 50.9s | FPR=100.00% FNR=0.00%
+[M1_global_zscore_align] [08/15] gamma_0.70         mean=3.03123 min=2.17417 max=4.58872 58.2s | FPR=2.25% FNR=1.92%
+[M1_global_zscore_align] [09/15] gamma_0.85         mean=3.03813 min=2.16513 max=4.56126 56.2s | FPR=2.25% FNR=1.79%
+[M1_global_zscore_align] [10/15] gamma_1.15         mean=3.07159 min=2.17641 max=4.48822 57.8s | FPR=4.49% FNR=1.02%
+[M1_global_zscore_align] [11/15] gamma_1.40         mean=3.10837 min=2.20258 max=4.50880 59.5s | FPR=6.74% FNR=0.90%
+[M1_global_zscore_align] [12/15] contrast_0.70      mean=3.05151 min=2.16221 max=4.52904 59.7s | FPR=2.25% FNR=1.15%
+[M1_global_zscore_align] [13/15] contrast_0.85      mean=3.05150 min=2.16221 max=4.52904 56.5s | FPR=2.25% FNR=1.15%
+[M1_global_zscore_align] [14/15] contrast_1.15      mean=3.06653 min=2.16639 max=4.53646 52.6s | FPR=16.85% FNR=0.90%
+[M1_global_zscore_align] [15/15] contrast_1.30      mean=3.17082 min=2.22663 max=4.52482 53.2s | FPR=93.26% FNR=0.00%

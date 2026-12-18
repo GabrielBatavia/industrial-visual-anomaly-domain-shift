@@ -1,0 +1,58 @@
+protocol_id: CASTING_PHASE1_FEATURE_DRIFT_20261207_V1
+status: fixed_before_new_feature_extraction
+authorization: User attachment Research Continuation Phase 1, 7 December 2026
+scope: Exploratory characterization, no training, mitigation, recalibration or new conditions
+source_root: F:/SkripsiIndo/casting_product_anomaly_detection
+output_root: F:/SkripsiIndo/Lab/research_continuation/phase1_2026-12-07_v1
+reuse:
+  predictions: experiments/004_illumination_shift_stress_test/per_image_predictions.csv
+  checkpoint: experiments/001_patchcore_baseline/checkpoints/patchcore_model.pt
+  model: src/models/patchcore.py
+  transform_and_score: scripts/run_exp003_illumination_shift.py
+  pca: Lab/runtime/visualizations/explorer/current.json verified normal-bank basis
+population: All 870 historical test image IDs, 89 normal and 781 defective
+conditions: All 15 unique historical conditions; reference once, no severity matching
+normalization: No per-condition score normalization
+threshold: 2.3677060484886168
+preprocessing: float32 RGB /255 -> historical transform -> clip -> round uint8 -> PIL bilinear256 -> tensor -> ImageNet normalization
+execution:
+  frozen_backbone: wide_resnet50_2 IMAGENET1K_V1
+  layers: [layer2, layer3]
+  memory_shape: [5000, 1536]
+  memory_sha256: aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31
+  checkpoint_sha256: 78bd69899967330ea24dce9366a858022adeb7439f51430cf1a0499a3f7f9a8c
+  batch: 32
+  order: Original test.csv order
+  cdist_chunk: 2048
+  precision: float32, original torch.cdist, no autocast
+  device: cuda
+  seed: 42
+  source_score_tolerance: 0.000001
+  failure_rule: Save discrepancy details; withhold validated publication if source scores or recorded labels disagree
+feature_estimands:
+  primary: Mean and p95 aligned-patch Euclidean displacement in 1536-dimensional final descriptors per image
+  secondary: Mean valid-patch cosine distance, relative Frobenius drift, layer2/layer3 native-grid drift
+  neighbor: Mean signed and mean absolute change of per-patch nearest-bank distances; max-score shift separately
+  pca: Reuse hash-verified training-bank PCA axes for all conditions; spatial-mean descriptors are image visualization proxies, not detector scores
+statistics:
+  seed: 20261207
+  bootstrap_resamples: 2000
+  resampling: Stratified paired image IDs, identical IDs for clean/shifted metrics
+  metrics: [auroc, average_precision, fpr, fnr, balanced_accuracy]
+  point_estimate: Observed condition-minus-reference statistic, never bootstrap mean
+  paired_tests: Exact McNemar by class; Holm over 14 shifted conditions within each class
+  score_effect: Median paired score change and paired rank-biserial signed-rank effect, descriptive
+  dependence_sensitivity: Exclude existing strong-candidate train-connected test IDs; cluster-bootstrap FPR by existing strong-candidate connected components, exploratory grouping only
+  drift_association: Within-condition and class Spearman association with absolute score change; no pooled independent-condition p-values
+case_selection:
+  policy: One largest absolute score change within each condition and transition category, plus maximum descriptor drift per class/condition; ties by original test order
+  new_maps: Actual recomputed patch distances on fixed historical validation display scale, not pixel accuracy
+  saved_pixels: Original and exact transformed uint8 before model resize; private local artifacts
+  pca_or_umap: PCA only; UMAP adds no necessary evidence
+limits:
+  - Historical test already influenced prior decisions; all continuation findings exploratory
+  - Physical-component identities and pixel masks unavailable
+  - Candidate graph is not validated physical grouping
+  - Drift-error association is not a causal mechanism or defect attribution
+  - Severe digital transformations may erase information; no objective defect visibility labels
+  - Original checkpoint lacks backbone weights and coreset-to-source indices; cached official weights verified separately

@@ -53,14 +53,20 @@ import {
 import { Live } from "./Live";
 import { Studio, Meetings } from "./Academic";
 import { Decisions, Archives, Settings } from "./Settings";
+import { Study } from "./Study";
+import { Reanalysis } from "./Reanalysis";
 const ResearchPages = lazy(() =>
   import("./Editor").then((m) => ({ default: m.ResearchPages })),
+);
+const Explain = lazy(() =>
+  import("./Explain").then((m) => ({ default: m.Explain })),
 );
 const groups = [
   [
     "Workspace",
     [
       ["/", "Overview", Home],
+      ["/study", "Study guide", BookOpen],
       ["/journey", "Research journey", History],
       ["/pages", "Research pages", FileText],
     ],
@@ -79,10 +85,12 @@ const groups = [
     [
       ["/dataset", "Dataset", Database],
       ["/theory", "Theory", BookOpen],
+      ["/explain", "Explain the research", Workflow],
       ["/methodology", "Methodology", Workflow],
       ["/literature", "Literature", Library],
       ["/experiments", "Experiments", FlaskConical],
       ["/results", "Results", ChartNoAxesCombined],
+      ["/reanalysis", "Final Research Reanalysis", ChartNoAxesCombined],
       ["/inspector", "Image inspector", ScanSearch],
       ["/review", "Scientific review", ClipboardCheck],
       ["/decisions", "Research decisions", GitPullRequest],
@@ -217,6 +225,8 @@ function App() {
             <Suspense fallback={<p role="status">Loading document editor…</p>}>
               <Routes>
                 <Route path="/" element={<Overview />} />
+                <Route path="/study" element={<Study />} />
+                <Route path="/explain" element={<Explain />} />
                 <Route path="/journey" element={<Journey />} />
                 <Route path="/pages/:id?" element={<ResearchPages />} />
                 {["live", "sessions", "logs", "resources"].map((mode) => (
@@ -237,6 +247,7 @@ function App() {
                   ),
                 )}
                 <Route path="/results" element={<Results />} />
+                <Route path="/reanalysis" element={<Reanalysis />} />
                 <Route path="/inspector" element={<Inspector />} />
                 <Route path="/review" element={<Review />} />
                 <Route path="/decisions" element={<Decisions />} />
@@ -353,7 +364,7 @@ function SearchDialog({ close }) {
 api("/ui-session")
   .then(() =>
     createRoot(document.getElementById("root")!).render(
-      <BrowserRouter>
+  <BrowserRouter useTransitions={false}>
         <App />
       </BrowserRouter>,
     ),

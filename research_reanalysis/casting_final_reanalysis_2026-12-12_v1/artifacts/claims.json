@@ -1,0 +1,128 @@
+[
+  {
+    "claim": "Ranking tinggi dapat bersamaan dengan kenaikan false alarm pada tau tetap",
+    "evidence": "observed_metrics.csv; paired_predictions.csv",
+    "result": "Delta FPR32.58pp; deltaAUROC-0.001108",
+    "status": "SUPPORTED WITHIN CURRENT SCOPE",
+    "assumptions": "Satu frozen pipeline dan historical split",
+    "limitation": "Bukan hukum baru atau validasi produksi",
+    "wording": "Pada pasangan citra yang diuji, ranking tinggi tidak menjamin keputusan source-threshold stabil."
+  },
+  {
+    "claim": "Arah FP increase bertahan pada uncertainty calibration",
+    "evidence": "threshold_effect_bounds.json",
+    "result": "Observed minimum5.62pp sepanjang domain utama",
+    "status": "SUPPORTED WITH QUALIFICATIONS",
+    "assumptions": "Rounded validation P95 bootstrap dan digital test scores",
+    "limitation": "Besarnya berubah; CI tau bukan production guarantee",
+    "wording": "Arah bertahan dalam rentang validation-derived yang ditetapkan; magnitude sensitif threshold."
+  },
+  {
+    "claim": "Temuan ditentukan pembulatan CSV",
+    "evidence": "precision_comparison.csv",
+    "result": "Historical prediction mismatch total0; ambiguous total0",
+    "status": "NOT SUPPORTED",
+    "assumptions": "Verified round5/round6 exports, canonical tau",
+    "limitation": "Full validation scores unavailable; cross-device belum diuji",
+    "wording": "Tidak ditemukan perubahan keputusan akibat precision bounds yang diuji."
+  },
+  {
+    "claim": "Efek bertahan pada heuristic dependence scenarios",
+    "evidence": "dependence_scenarios.csv",
+    "result": "DeltaFPR observed range29.73–32.58pp",
+    "status": "SUPPORTED WITH QUALIFICATIONS",
+    "assumptions": "Strong/broad candidate graphs sebagai sensitivity proxies",
+    "limitation": "Tidak mengidentifikasi physical dependence; retained population berubah",
+    "wording": "Pola utama bertahan pada skenario yang diuji, tanpa membuktikan component independence."
+  },
+  {
+    "claim": "Arah perubahan AUROC utama stabil terhadap dependensi",
+    "evidence": "dependence_scenarios.csv",
+    "result": "DeltaAUROC negatif pada full/strong, positif pada broad exclusion; semua CI meliputi nol",
+    "status": "SENSITIVE TO ANALYSIS ASSUMPTIONS",
+    "assumptions": "Heuristic exclusions mengubah evaluasi",
+    "limitation": "Sampel normal broad tinggal25; bukan equivalence test",
+    "wording": "Ranking tetap tinggi, tetapi arah perubahan kecil AUROC tidak dapat dipastikan."
+  },
+  {
+    "claim": "Feature representation stabil secara umum",
+    "evidence": "Phase1 FEATURE_DRIFT_RESULTS; FEATURE_DRIFT_SUMMARY",
+    "result": "Feature/layer drift diukur dan bervariasi antar-kondisi",
+    "status": "NOT SUPPORTED",
+    "assumptions": "Stored extraction/provenance reports",
+    "limitation": "No new full-feature extraction; PCA lossy",
+    "wording": "Keputusan positif yang stabil tidak sama dengan representasi invariant."
+  },
+  {
+    "claim": "Feature drift menyebabkan kegagalan",
+    "evidence": "Phase1 DRIFT_SCORE_ASSOCIATIONS",
+    "result": "Asosiasi exploratory, tidak intervention mediator",
+    "status": "EXPLORATORY ASSOCIATION",
+    "assumptions": "Within-class/condition analyses",
+    "limitation": "Confounding dan mathematical coupling",
+    "wording": "Drift berkaitan dengan score changes dalam observasi yang tersedia."
+  },
+  {
+    "claim": "Moving maximum mempunyai kontribusi skor",
+    "evidence": "Phase2 PATCH_SCORE_DECOMPOSITION",
+    "result": "A+B exact stored identity; dark19/29 newFP memerlukan selection increment",
+    "status": "SUPPORTED WITH QUALIFICATIONS",
+    "assumptions": "Old-location diagnostic dengan reference sama",
+    "limitation": "Bukan target-only repair atau causal mediation",
+    "wording": "Dekomposisi aljabar memisahkan perubahan di lokasi lama dan tambahan maksimum."
+  },
+  {
+    "claim": "Hard clipping diperlukan untuk semua observed failures",
+    "evidence": "Phase2 photometry.csv dan dark transitions",
+    "result": "Dark.60 hardclip0 dengan29 newFP",
+    "status": "NOT SUPPORTED",
+    "assumptions": "Definisi hard pre-boundary clipping",
+    "limitation": "Tidak menolak kontribusi clipping pada severe bright",
+    "wording": "Hard clipping bukan syarat perlu seluruh FP inflation pada stimulus yang diuji."
+  },
+  {
+    "claim": "Robustness terhadap pencahayaan fisik industri",
+    "evidence": "Digital-only operators",
+    "result": "Tidak ada physical acquisition experiment",
+    "status": "OUTSIDE CURRENT SCOPE",
+    "assumptions": "Tidak diekstrapolasi",
+    "limitation": "Camera/light/session metadata tidak ada",
+    "wording": "Studi menguji perturbasi fotometrik digital."
+  },
+  {
+    "claim": "Generalisasi ke komponen fisik baru terkonfirmasi",
+    "evidence": "Source metadata; exposed test history",
+    "result": "Serial/session/untouched component holdout unavailable",
+    "status": "INCONCLUSIVE",
+    "assumptions": "Unknown components",
+    "limitation": "Graph bukan serial",
+    "wording": "Generalisasi fisik belum ditetapkan."
+  },
+  {
+    "claim": "Mitigasi atau upper-tail aggregation unggul",
+    "evidence": "Tidak ada superiority experiment",
+    "result": "Tidak dijalankan",
+    "status": "OUTSIDE CURRENT SCOPE",
+    "assumptions": "Future authorization needed",
+    "limitation": "Test-guided hypothesis",
+    "wording": "Mitigasi masih hipotesis masa depan."
+  },
+  {
+    "claim": "Akurasi lokalisasi casting tervalidasi",
+    "evidence": "Tidak ada defect masks dalam active protocol",
+    "result": "Heatmap hanya descriptive",
+    "status": "NOT SUPPORTED",
+    "assumptions": "No spatial ground truth",
+    "limitation": "Cannot calculate defect localization accuracy",
+    "wording": "Peta menunjukkan respons model, bukan bukti lokasi cacat benar."
+  },
+  {
+    "claim": "Implementasi ekuivalen official PatchCore",
+    "evidence": "Local model vs official comparison in reassessment",
+    "result": "Feature construction/scoring differences documented",
+    "status": "NOT SUPPORTED",
+    "assumptions": "Defined Simplified PatchCore only",
+    "limitation": "Official matched baseline not run",
+    "wording": "Kesimpulan berlaku untuk pipeline Simplified PatchCore yang dijelaskan."
+  }
+]

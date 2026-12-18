@@ -1,0 +1,41 @@
+{
+  "shape": [
+    15,
+    870,
+    32,
+    32
+  ],
+  "score_error_max": 4.999694822593881e-07,
+  "prediction_mismatches": 0,
+  "patch_checks": [
+    {
+      "condition_id": "brightness_0.60",
+      "max_identity_residual": 0.0,
+      "minimum_B": 0.0,
+      "new_fp": 29,
+      "selection_needed_new_fp": 19
+    },
+    {
+      "condition_id": "brightness_1.10",
+      "max_identity_residual": 0.0,
+      "minimum_B": 0.0,
+      "new_fp": 34,
+      "selection_needed_new_fp": 29
+    },
+    {
+      "condition_id": "brightness_1.40",
+      "max_identity_residual": 0.0,
+      "minimum_B": 0.0,
+      "new_fp": 79,
+      "selection_needed_new_fp": 18
+    },
+    {
+      "condition_id": "contrast_1.30",
+      "max_identity_residual": 0.0,
+      "minimum_B": 0.0,
+      "new_fp": 79,
+      "selection_needed_new_fp": 54
+    }
+  ],
+  "inference_rerun": false
+}

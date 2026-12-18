@@ -1,0 +1,12 @@
+{
+  "browser_verify.py": "c301301aa343de146e42b2ed8e0f95283e798da8d729d456598c3497d001d4d1",
+  "browser_visual_check.py": "3e5167f0fa64e77c3e45f6a10e006cb9ad850ad33d63efd7b3034b747a3ffe93",
+  "evidence.py": "258fedece6cc106d26848296e89daf06a9bff420647fe3c03222bbb31f08dcd1",
+  "finish_package.py": "50845e6127d3027ad6d5ef9e6225f75cf40161644e352d43d7fbc24583cbbae3",
+  "publish_lab.py": "4fb0135e5c0df198066fb4d7003f8941958def29158a0bf430e6072a658ef06c",
+  "render_package.py": "4ba8f17b4a0d7d00f9d6ccda5ee1c808f7907e454000de300785e5a3509270d5",
+  "run_analysis.py": "e99b20f3f5004dea5d31707d56b51f7daea6495416128e72987f601ef49669e7",
+  "statistics_core.py": "964822c56c73593aced43061f34628300880a08948ba9134b04e9e906747341b",
+  "test_results.py": "615725afb722fd74f9577bceea957e9040acd726e3ed81fb9d2a26a7a9dbd0b4",
+  "test_statistics.py": "6cef88549568f68ec374bae535a0c5e4a1211e940b02bd531cc7c0a28def51f0"
+}

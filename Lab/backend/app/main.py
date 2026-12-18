@@ -60,8 +60,8 @@ async def lifespan(app):
 app = FastAPI(title="Lab", version="0.2.0", lifespan=lifespan, docs_url=None, redoc_url=None)
 app.add_middleware(LoopbackSecurityMiddleware)
 
-from app.api import health, dataset, results, research, inspector, workspace, live, review, academic, proposals, bundles
-for module in (health, dataset, results, research, inspector, workspace, live, review, academic, proposals, bundles):
+from app.api import health, dataset, results, research, inspector, workspace, live, review, academic, proposals, bundles, explain, explorer, phase1, phase2, reanalysis
+for module in (health, dataset, results, research, inspector, workspace, live, review, academic, proposals, bundles, explain, explorer, phase1, phase2, reanalysis):
     app.include_router(module.router)
 
 

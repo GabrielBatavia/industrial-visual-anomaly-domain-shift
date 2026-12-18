@@ -1,0 +1,28 @@
+Creating protected source manifest
+Traceback (most recent call last):
+  File "F:\SkripsiIndo\research_reanalysis\casting_final_reanalysis_2026-12-12_v1\run_analysis.py", line 123, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\SkripsiIndo\research_reanalysis\casting_final_reanalysis_2026-12-12_v1\run_analysis.py", line 14, in main
+    started=time.time();print('Creating protected source manifest',flush=True);entries=inventory()
+                                                                                       ^^^^^^^^^^^
+  File "F:\SkripsiIndo\research_reanalysis\casting_final_reanalysis_2026-12-12_v1\evidence.py", line 30, in inventory
+    if p.suffix=='.csv':entry['fields']=list(pd.read_csv(p,nrows=0).columns)
+                                             ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\SkripsiIndo\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\SkripsiIndo\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\SkripsiIndo\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\SkripsiIndo\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 3006, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\SkripsiIndo\.venv\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 107, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 735, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file

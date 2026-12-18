@@ -1,0 +1,13 @@
+{
+  "variant_id": "M3_clahe_controlled",
+  "block": "blok1",
+  "checkpoint_path": "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/checkpoints/blok1_M3_clahe_controlled.pt",
+  "memory_bank_sha256": "ff077ae43c69dd21e07aec7c151a7a664731f99c4fc09ff6126bd2436c40a798",
+  "tau_p95_validation_float64": 2.6065608143806456,
+  "val_scores_file": "scores/raw/blok1_M3_clahe_controlled.npz",
+  "train_seconds": 49.42,
+  "test_seconds": 889.66,
+  "total_seconds": 943.57,
+  "created_utc": "2026-12-18T02:30:57Z",
+  "evaluation_label": "Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set"
+}

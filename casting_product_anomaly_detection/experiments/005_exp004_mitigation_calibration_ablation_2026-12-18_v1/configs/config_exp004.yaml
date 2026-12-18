@@ -1,0 +1,175 @@
+# EXP004 CONFIG - LOCKED BEFORE TEST-SET EXECUTION (2026-12-18)
+# Protocol : EXP004_MITIGATION_CALIBRATION_ABLATION_2026-12-18_v1
+# Owner    : researcherLab (execution) under Aslab / researcherP; authorized explicitly by the researcher.
+# Isolation: new directory only; EXP001-EXP003 and research_reanalysis artifacts are read-only inputs.
+
+experiment_id: EXP004_MITIGATION_CALIBRATION_ABLATION_2026-12-18_v1
+protocol_version: v1
+locked_utc: "2026-12-18"
+evaluation_label: "Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set"
+
+paths:
+  base_dir: "F:/SkripsiIndo/casting_product_anomaly_detection"
+  exp001_checkpoint: "experiments/001_patchcore_baseline/checkpoints/patchcore_model.pt"
+  exp003_per_image_predictions: "experiments/004_illumination_shift_stress_test/per_image_predictions.csv"
+  exp003_condition_metrics: "experiments/004_illumination_shift_stress_test/condition_metrics.csv"
+  split_train: "data/splits/train.csv"
+  split_validation: "data/splits/validation.csv"
+  split_test: "data/splits/test.csv"
+  repeated_capture_group_membership: "F:/SkripsiIndo/research_reanalysis/casting_final_reanalysis_2026-12-12_v1/artifacts/group_membership.csv"
+  output_dir: "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1"
+
+environment:
+  python: "F:/SkripsiIndo/.venv/Scripts/python.exe"
+  device: "cuda"
+  backbone: "wide_resnet50_2"
+  backbone_weights: "Wide_ResNet50_2_Weights.IMAGENET1K_V1"
+  batch_size_inference: 32
+  batch_size_validation: 16
+  batch_size_bank_build: 16
+  cdist_chunk_size: 2048
+  num_workers: 0
+  torch_num_threads: 8
+  vram_budget_mib_warn: 4200
+
+seed: 42
+
+preprocessing_pipeline: "shift (float32 in [0,1]) -> mitigation M_i (float32 in [0,1]) -> np.round(clip(x,0,1)*255).astype(uint8) -> PIL.Image RGB -> transforms.Resize((256,256), BILINEAR) -> ToTensor -> Normalize(ImageNet mean/std)"
+imagenet_mean: [0.485, 0.456, 0.406]
+imagenet_std: [0.229, 0.224, 0.225]
+input_size: 256
+patch_grid: [32, 32]
+patches_per_image: 1024
+
+conditions:
+  - {condition_id: "reference_1.00", family: "reference", param: 1.00}
+  - {condition_id: "brightness_0.60", family: "brightness", param: 0.60}
+  - {condition_id: "brightness_0.75", family: "brightness", param: 0.75}
+  - {condition_id: "brightness_0.90", family: "brightness", param: 0.90}
+  - {condition_id: "brightness_1.10", family: "brightness", param: 1.10}
+  - {condition_id: "brightness_1.25", family: "brightness", param: 1.25}
+  - {condition_id: "brightness_1.40", family: "brightness", param: 1.40}
+  - {condition_id: "gamma_0.70", family: "gamma", param: 0.70}
+  - {condition_id: "gamma_0.85", family: "gamma", param: 0.85}
+  - {condition_id: "gamma_1.15", family: "gamma", param: 1.15}
+  - {condition_id: "gamma_1.40", family: "gamma", param: 1.40}
+  - {condition_id: "contrast_0.70", family: "contrast", param: 0.70}
+  - {condition_id: "contrast_0.85", family: "contrast", param: 0.85}
+  - {condition_id: "contrast_1.15", family: "contrast", param: 1.15}
+  - {condition_id: "contrast_1.30", family: "contrast", param: 1.30}
+
+blok1:
+  variants: ["M0_baseline_frozen", "M1_global_zscore_align", "M2_fg_masked_align", "M3_clahe_controlled"]
+  conditions: "all_15"
+  bank:
+    layers: ["layer2", "layer3"]
+    target_capacity: 5000
+    dimension_reduction: 128
+    random_seed: 42
+    scoring: "1nn_L2_max_patch"
+  tau_policy: "p95_linear_float64_validation_80_normal"
+  mitigations:
+    M0_baseline_frozen:
+      type: "none"
+    M1_global_zscore_align:
+      type: "global_mean_std_align"
+      mu_train: 0.584486945271492      # mean over 350 train normals of per-image global mean (float32 [0,1])
+      sigma_train: 0.24465155648333686 # mean over 350 train normals of per-image global std (ddof=0, float64 accumulation)
+      eps: 1.0e-6
+      clip: [0.0, 1.0]
+    M2_fg_masked_align:
+      type: "foreground_masked_mean_std_align"
+      fg_threshold: 0.4549019607843137  # train-normal median Otsu 116.0 / 255 (EXP002, locked)
+      fg_mu_train: 0.7079234222003392
+      fg_sigma_train: 0.1264724176483495
+      guard_min_area_frac: 0.05
+      guard_max_area_frac: 0.95
+      guard_min_fg_std: 0.02
+      eps: 1.0e-6
+      fallback: "global_mean_std_align_to_fg_targets"
+      apply_affine_scope: "all_pixels"
+      clip: [0.0, 1.0]
+    M3_clahe_controlled:
+      type: "clahe_grayscale"
+      clipLimit: 2.0
+      tileGridSize: [8, 8]
+      input_channel: "channel0_luminance_uint8_identical_RGB_channels"
+      output: "replicate_clahe_uint8_to_3_channels"
+
+blok2:
+  priority: "P1_wajib"
+  # Rule: full 15 conditions iff smoke test estimates <= 240 s per variant; otherwise lock the 9 representative conditions below.
+  conditions_full_if_est_seconds_le: 240
+  estimated_seconds_per_variant_from_exp003: 805.8
+  decision: "nine_conditions"
+  conditions:
+    - "reference_1.00"
+    - "brightness_0.60"
+    - "brightness_1.10"
+    - "brightness_1.25"
+    - "gamma_0.70"
+    - "gamma_1.40"
+    - "contrast_0.85"
+    - "contrast_1.15"
+    - "contrast_1.30"
+  layer_variants:
+    layer2: {layers: ["layer2"], dim: 512, grid: [32, 32], layer3_upsample: false}
+    layer3: {layers: ["layer3"], dim: 1024, grid: [32, 32], layer3_upsample: true, note: "layer3 16x16 di-upsample bilinear ke 32x32 sebelum AvgPool 3x3 agar grid, jumlah patch, dan K identik dengan baseline"}
+    layer2+layer3: {layers: ["layer2", "layer3"], dim: 1536, grid: [32, 32]}
+  coreset_K: [1000, 5000, 10000]
+  coreset_seed: 42
+  scoring_modes:
+    "1nn_L2": {b: 1}
+    "b9_density_reweight": {b: 9, formula: "Roth et al. 2022 Eq.7: s=(1-exp(d_min)/sum_{j=1..b}exp(d_j))*d_min ; image score = max_patch s"}
+  mbest_selection_rule: "Among M1, M2, M3: minimize mean FPR across all 15 conditions at own tau_p95; tie-break lower max FPR, higher reference_1.00 AUROC, lower variant index. Selection uses exposed test outcomes and is labelled exploratory; parameters of M1-M3 remain fixed."
+  variants_new_banks_under_M0:
+    - {variant_id: "A1_M0_layer2_K5000", base: "M0_baseline_frozen", layers: ["layer2"], scoring: "1nn_L2", K: 5000}
+    - {variant_id: "A2_M0_layer3_K5000", base: "M0_baseline_frozen", layers: ["layer3"], scoring: "1nn_L2", K: 5000}
+    - {variant_id: "A3_M0_layer23_K1000", base: "M0_baseline_frozen", layers: ["layer2", "layer3"], scoring: "1nn_L2", K: 1000}
+    - {variant_id: "A4_M0_layer23_K10000", base: "M0_baseline_frozen", layers: ["layer2", "layer3"], scoring: "1nn_L2", K: 10000}
+  scoring_only_under_M0:
+    - {variant_id: "A5_M0_b9_K5000", base: "M0_baseline_frozen", layers: ["layer2", "layer3"], scoring: "b9_density_reweight", K: 5000}
+  variants_new_banks_under_Mbest:
+    - {variant_id: "B3_Mbest_layer2_K5000", base: "Mbest", layers: ["layer2"], scoring: "1nn_L2", K: 5000}
+    - {variant_id: "B4_Mbest_layer3_K5000", base: "Mbest", layers: ["layer3"], scoring: "1nn_L2", K: 5000}
+    - {variant_id: "B5_Mbest_layer23_K1000", base: "Mbest", layers: ["layer2", "layer3"], scoring: "1nn_L2", K: 1000}
+    - {variant_id: "B6_Mbest_layer23_K10000", base: "Mbest", layers: ["layer2", "layer3"], scoring: "1nn_L2", K: 10000}
+  scoring_only_under_Mbest:
+    - {variant_id: "B2_Mbest_b9_K5000", base: "Mbest", layers: ["layer2", "layer3"], scoring: "b9_density_reweight", K: 5000}
+
+blok3:
+  priority: "P2_cepat"
+  N_values: [1, 2, 5, 10]
+  modes: ["sequential_batch1", "batched"]
+  warmup_iterations: 20
+  measured_iterations: 50
+  coreset_K: [1000, 5000, 10000]
+  mitigations: ["M0_baseline_frozen", "M1_global_zscore_align", "M2_fg_masked_align", "M3_clahe_controlled"]
+  architecture: {layers: ["layer2", "layer3"], scoring: "1nn_L2"}
+  roi_source: "10 real casting_512x512 test images fixed before measurement (5 normal + 5 defective, seed 42); N<10 takes first N in fixed order. Latency-only compute-load proxy; no accuracy claim."
+  cdist_chunk_size: 2048
+  vram_measurement: "torch.cuda.reset_peak_memory_stats() before measured loop; max_memory_allocated and max_memory_reserved after; baseline allocated recorded after model load"
+  timing: "torch.cuda.Event(enable_timing=True) for backbone and cdist GPU stages; perf_counter with torch.cuda.synchronize() per iteration for total, PIL preprocessing, H2D"
+  label: "Benchmark komputasi tahap-2 (PatchCore RoI) terisolasi; BUKAN akurasi deteksi multi-objek YOLO"
+
+statistics:
+  bootstrap_resamples: 2000
+  bootstrap_seed: 42
+  bootstrap_scheme: "image-stratified paired bootstrap: resample 89 normals and 781 defectives with replacement; identical index draws reused across compared score vectors"
+  ci_level: 0.95
+  mcnemar: "exact two-sided binomial on discordant pairs"
+  wilcoxon: "two-sided Wilcoxon signed-rank on paired score differences (scipy default zero_method='wilcox'); all-zero differences -> p=1.0"
+  holm_families: "per contrast family x test x class: shift_vs_own_ref (M1-M3 x 14 shifted conditions = 42), vs_M0_same_condition (M1-M3 x 15 conditions = 45), ablation_vs_own_baseline (new ablation variants x 9 conditions); Holm step-down within each family"
+  tau_policies: ["p90", "p95", "p97.5", "p99"]
+  tau_validation_bootstrap_resamples: 2000
+  repeated_capture_scenarios:
+    S0_full: "all 870 test images (89 normal, 781 defective)"
+    S3a_strong_exclusion_image: "exclude 15 test normals belonging to train-connected strong repeated-capture groups (remaining 74 normal, 781 defective)"
+    S3b_broad_exclusion_image: "exclude 99 test images belonging to train-connected broad groups (remaining 25 normal, 746 defective)"
+
+prohibitions:
+  - "No modification/overwrite/move/delete of EXP001-EXP004 historical artifacts, outputs/audit002, data/splits, src/models/patchcore.py, Lab/research_continuation, research_reanalysis, RESEARCH_SCOPE.md, RESEARCH_STATUS.md, or Git history."
+  - "No hyperparameter tuning or tau selection using test.csv; all tau and preprocessing statistics come from train.csv (350 normal) / validation.csv (80 normal)."
+  - "No mixing of EXP001-EXP003 metrics with EXP004 metrics without explicit variant labels."
+  - "No claim of untouched confirmatory validation, production guarantee, or multi-object YOLO accuracy."
+  - "No large files on C:\\; no redistribution of derived casting_512x512 images."

@@ -1,0 +1,10 @@
+# Next phase recommendation
+
+1. Discuss whether an empirical characterization of this specific Simplified PatchCore implementation on the historical casting split meets the S1 contribution requirement. Make the scope and contribution decision explicit before selecting an intervention.
+2. Use the paired descriptor/layer/nearest-distance evidence and selected cases to distinguish movement of representations from movement of the max-distance score and from crossing a fixed threshold. Check the class-conditional findings in RESEARCH_FINDINGS.md; do not infer a physical mechanism from PCA or correlation alone.
+3. If a stronger causal claim about clipping is required, design controls that separate clipping, mean/contrast change, quantization and visible defect loss. Existing brightness/gamma/contrast levels are not severity matched and cannot provide that isolation. This phase does not execute such new controls.
+4. Resolve physical capture grouping or acquire validated identities before claiming component-independent uncertainty or a genuinely independent holdout. Reuse candidate exclusion/cluster analyses only as sensitivity. A derived dataset sharing original photographs is not automatically independent.
+5. If method-level generalization is essential, consider a separately versioned official-implementation comparator under a fixed common split/calibration protocol. Do not silently replace this baseline or compare published AUROC values from different protocols as superiority evidence.
+6. Potential later interventions include source-normal score calibration checks or photometric preprocessing, but only under a newly approved, predeclared protocol with an independent evaluation strategy. Neither their efficacy nor EXP004 approval follows from this continuation. No robustness improvement method is implemented here.
+
+Priority is narrowing the claim and obtaining the evidence it needs, rather than adding architectures. A limited, honestly exploratory S1 analysis may not require every proposed experiment; the supervisor should decide which claims are necessary.

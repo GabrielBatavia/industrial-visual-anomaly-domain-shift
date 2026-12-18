@@ -1,0 +1,13 @@
+# Research agent instructions
+
+Read RESEARCH_SCOPE.md, RESEARCH_STATUS.md and RESEARCH_SCOPE_REGISTRY.json before research analysis, planning or writing. Then read casting_product_anomaly_detection/docs/RESEARCH_DECISION_LOG_02.md, the current reassessment index, and the relevant experiment protocol. For Lab work also read Lab/AGENTS.md and its required continuity files.
+
+When performing research analysis, methodology reviews, experiment planning, thesis writing, or scientific reassessment, use the active casting research scope by default. Historical MVTec AD 2 artifacts must not be treated as active research evidence unless the researcher explicitly requests their inclusion or a documented scientific dependency makes consultation necessary.
+
+An independent reviewer may identify a fundamental scientific limitation requiring an alternative dataset or research direction. Such a recommendation must be justified using evidence from the active research and relevant literature, rather than inferred from the presence of historical experiments.
+
+The active primary dataset is the Kaggle Casting Product dataset, selected collection casting_512x512. The method is Simplified/Modified PatchCore, not a numerical reproduction of official PatchCore. Active roots are casting_product_anomaly_detection and Lab/research_continuation/phase1_2026-12-07_v1 and phase2_2026-12-07_v1. Local experiments/visual_patchcore_illumination and registered MVTec pilot docs/results are HISTORICAL. MIMII-DUE/acoustics are inactive and outside default review. Lab is shared supporting infrastructure and may display history. External MVTec scientific literature is allowed.
+
+Do not merge metrics across pipelines, reinterpret proposals as approvals, invent an approved title, delete/move evidence, rewrite historical reports/configurations, or modify Git history. Classify unknown sources UNRESOLVED and document why. Preserve user edits and source-specific precision, labels, units and hashes. VERIFIED always states what was actually checked. Saved-score recomputation is not inference reproduction; frozen-model test reuse is exploratory and does not by itself mean label training.
+
+Read-only verification and new additive review documents are permitted when requested. New training, inference, bank reconstruction, threshold selection, mitigation, dataset acquisition or experimental changes require explicit authorization and a separate versioned protocol. This reassessment authorizes none of those. Scope/status/navigation edits explicitly requested by the researcher may change documentation while preserving original content backups; this is not authority to edit protected numerical evidence. Keep reports and source data local unless sharing is separately authorized.

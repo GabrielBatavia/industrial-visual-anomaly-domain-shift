@@ -15,7 +15,12 @@ with sync_playwright() as p:
             page.wait_for_timeout(650 if index!=10 else 1800)
             if index==11:
                 page.wait_for_selector('.slide-canvas img')
-                page.wait_for_function("Array.from(document.querySelectorAll('.slide-canvas img')).length===2 && Array.from(document.querySelectorAll('.slide-canvas img')).every(i=>i.complete&&i.naturalWidth>0)")
+                for _ in range(100):
+                    if page.locator('.slide-canvas img').evaluate_all('(images)=>images.length===2 && images.every(i=>i.complete&&i.naturalWidth>0)'):
+                        break
+                    page.wait_for_timeout(100)
+                else:
+                    raise AssertionError('Both saved map panels must finish loading')
             result=page.locator('.slide-canvas').evaluate('(el)=>({scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,title:el.querySelector("h1").textContent})')
             result.update(width=width,height=height,slide=index+1)
             measurements.append(result)

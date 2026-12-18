@@ -1,0 +1,47 @@
+{
+  "control_batches": 28,
+  "control_receipt_hashes_match": true,
+  "control_grid_metrics": [
+    {
+      "condition_id": "ctrl_b140_smooth",
+      "auroc": 0.841013393948985,
+      "fp": 87,
+      "tp": 781
+    },
+    {
+      "condition_id": "ctrl_b140_headroom",
+      "auroc": 0.9755427354731042,
+      "fp": 89,
+      "tp": 781
+    },
+    {
+      "condition_id": "ctrl_b140_mean_smooth",
+      "auroc": 0.7651095541584544,
+      "fp": 89,
+      "tp": 781
+    },
+    {
+      "condition_id": "ctrl_c130_smooth",
+      "auroc": 0.9921880619775856,
+      "fp": 34,
+      "tp": 778
+    },
+    {
+      "condition_id": "ctrl_b140_floor",
+      "auroc": 0.4252255103655642,
+      "fp": 89,
+      "tp": 781
+    },
+    {
+      "condition_id": "ctrl_ref_floor",
+      "auroc": 0.9973384741544261,
+      "fp": 10,
+      "tp": 775
+    }
+  ],
+  "dark_photometry_rows": 870,
+  "dark_max_hard_clip": 0.0,
+  "physical_illumination_test": false,
+  "expert_visibility_test": false,
+  "inference_rerun": false
+}

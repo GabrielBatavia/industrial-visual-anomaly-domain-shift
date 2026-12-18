@@ -1,0 +1,62 @@
+version: phase2_2026-12-07_v1
+status: fixed_before_new_control_evaluation
+scope: exploratory_mechanism_investigation
+authorization: User Phase 2 request; frozen inference on existing test images only
+source_images: 870
+class_counts: {normal: 89, defective: 781}
+reuse: phase1_2026-12-07_v1/artifacts/measured_arrays.npz
+frozen:
+  checkpoint_sha256: 78bd69899967330ea24dce9366a858022adeb7439f51430cf1a0499a3f7f9a8c
+  backbone_sha256: 95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8
+  memory_bytes_sha256: aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31
+  threshold: 2.3677060484886168
+  score: max of 1024 exact nearest-bank Euclidean distances
+  batch_size: 32
+  cdist_chunk: 2048
+  order: existing test.csv; last batch size 6
+  preprocessing: float32 RGB uint8/255; bounded stimulus; round*255 uint8 unless floor control; PIL RGB bilinear 256; ToTensor; ImageNet normalize
+  no_float_input_path: true
+  bridge: reference uint8 and tensors bitwise equal to AST-isolated historical dataset; reference scores/maps checked against Phase 1 within 1e-6
+controls:
+  - {id: ctrl_b140_smooth, target: brightness_1.40, stimulus: smooth_bound(1.4*I), selection: fixed}
+  - {id: ctrl_b140_headroom, target: brightness_1.40, stimulus: I+t*(1-I), selection: t=(mean(clip(1.4*I))-mean(I))/(1-mean(I)) per image}
+  - {id: ctrl_b140_mean_smooth, target: brightness_1.40, stimulus: smooth_bound(a*I), selection: 32 bisections a in [0,16] matching raw RGB target mean; no labels or scores}
+  - {id: ctrl_c130_smooth, target: contrast_1.30, stimulus: smooth_bound(mu+1.3*(I-mu)), selection: fixed}
+  - {id: ctrl_b140_floor, target: brightness_1.40, stimulus: clip(1.4*I), selection: floor instead of round at uint8 quantizer}
+  - {id: ctrl_ref_floor, target: reference_1.00, stimulus: I, selection: floor instead of round at uint8 quantizer}
+smooth_bound: x<0.2 -> 0.2*exp((x-0.2)/0.2); x>0.8 -> 1-0.2*exp(-(x-0.8)/0.2); otherwise x
+photometry:
+  source: full-resolution float32 RGB before boundary and quantization
+  model_image: actual PIL-resized uint8 RGB divided by 255; Rec.601 luma 0.299R+0.587G+0.114B
+  metrics: [mean, std, p05, median, p95, low_high_pre_boundary, hard_clipping, newly_saturated, local_std_7x7, Sobel_gradient, SSIM_11_sigma1.5, quantization_MAE, 32x32_tile_saturation_max, tile_gradient_loss_fraction]
+  newly_saturated: channel endpoint at shifted uint8 when same original channel was not at that endpoint
+  structure_limits: digital proxies, no expert defect-visibility ground truth
+patches:
+  precision: read stored float32 then compute scalar differences in float64
+  argmax: row-major first maximum; record exact tie counts
+  near_tie_eps: [0, 0.000001, 0.0001, 0.001]
+  near_tie_relocation: original and shifted epsilon-max sets have empty intersection
+  top_k: [1, 5, 10, 25, 50]
+  tie_order: descending value then ascending row-major index; include inclusive-boundary overlap sensitivity
+  decomposition_tolerance: 0.000000000001
+  spatial: displacement / (31*sqrt(2)); top50 radial dispersion and edge fraction
+statistics:
+  paired_unit: stable source image within condition and class
+  seed: 20261208
+  bootstrap_resamples: 2000
+  intervals: percentile 95%; pointwise exploratory, not simultaneous
+  primary_control_contrasts: each six controls versus its listed historical target; AUROC, FPR, FNR, balanced accuracy, class median score delta and term B
+  tests: exact paired McNemar; Holm over six controls separately within each class
+  associations: within condition and class Spearman; Holm within each named association family
+  sensitivity: strong and broad existing perceptual candidate exclusion; cluster FPR resampling under heuristic groups
+ranking_decision_categories:
+  A: absolute AUROC change <=0.01 and balanced-accuracy loss >0.02
+  B: AUROC loss >0.01 and balanced-accuracy loss >0.02
+  C: absolute AUROC change <=0.01 and absolute balanced-accuracy change <=0.02
+  other: mixed behavior outside descriptive bounds
+  D: additional warning flag for all-positive or all-negative decisions, regardless of ranking category
+  limits: descriptive bounds are not equivalence tests; uncertainty reported independently
+threshold_diagnostics:
+  source_calibration: reuse independent-review source validation bootstrap interval, five-decimal saved scores; no new calibration
+  sweep: fixed 101-point uniform source-validation score range extended to cover historical test scores, plus frozen threshold; retrospective curves only, no argmax or selected threshold
+prohibitions: [training, bank rebuilding, mitigation, aggregation changes, threshold selection or deployment, new dataset acquisition, physical causality claims]

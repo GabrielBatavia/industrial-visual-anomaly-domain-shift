@@ -1,0 +1,33 @@
+{
+  "rule": "Among M1, M2, M3: minimize mean FPR across all 15 conditions at own tau_p95; tie-break lower max FPR, higher reference_1.00 AUROC, lower variant index. Selection uses exposed test outcomes and is labelled exploratory; parameters of M1-M3 remain fixed.",
+  "created_utc": "2026-12-18T02:31:19Z",
+  "candidates": [
+    {
+      "variant_id": "M1_global_zscore_align",
+      "mean_fpr_15cond": 0.24419475655430717,
+      "max_fpr_15cond": 1.0,
+      "ref_auroc": 0.9975542735473104,
+      "ref_fpr": 0.02247191011235955,
+      "tau": 2.4465638756752015
+    },
+    {
+      "variant_id": "M2_fg_masked_align",
+      "mean_fpr_15cond": 0.4569288389513108,
+      "max_fpr_15cond": 1.0,
+      "ref_auroc": 0.9982304449783481,
+      "ref_fpr": 0.056179775280898875,
+      "tau": 2.4098824739456175
+    },
+    {
+      "variant_id": "M3_clahe_controlled",
+      "mean_fpr_15cond": 0.31235955056179776,
+      "max_fpr_15cond": 1.0,
+      "ref_auroc": 0.9924757945014315,
+      "ref_fpr": 0.07865168539325842,
+      "tau": 2.6065608143806456
+    }
+  ],
+  "selected_mbest": "M1_global_zscore_align",
+  "evaluation_label": "Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set",
+  "note": "Selection uses exposed test outcomes and is exploratory; M1-M3 parameters remain locked as configured."
+}

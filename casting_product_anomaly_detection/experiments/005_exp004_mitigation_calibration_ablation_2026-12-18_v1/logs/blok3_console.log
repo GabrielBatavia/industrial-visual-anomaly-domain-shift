@@ -1,0 +1,161 @@
+EXP004 BLOK 3 start 2026-12-18T03:56:14Z
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+[Blok3] M0_baseline_frozen K=1000 N=1 sequential_batch1: total p50=36.6ms p95=41.2ms backbone=17.9 cdist=1.6 peak_alloc=322MiB (3.9s)
+[Blok3] M0_baseline_frozen K=1000 N=2 sequential_batch1: total p50=71.7ms p95=99.4ms backbone=36.0 cdist=4.0 peak_alloc=322MiB (5.3s)
+[Blok3] M0_baseline_frozen K=1000 N=5 sequential_batch1: total p50=217.8ms p95=285.6ms backbone=115.9 cdist=11.0 peak_alloc=322MiB (15.5s)
+[Blok3] M0_baseline_frozen K=1000 N=10 sequential_batch1: total p50=424.5ms p95=485.6ms backbone=222.5 cdist=19.7 peak_alloc=322MiB (29.3s)
+[Blok3] M0_baseline_frozen K=1000 N=1 batched: total p50=42.9ms p95=66.2ms backbone=22.5 cdist=1.6 peak_alloc=322MiB (3.2s)
+[Blok3] M0_baseline_frozen K=1000 N=2 batched: total p50=67.2ms p95=89.4ms backbone=26.4 cdist=3.5 peak_alloc=337MiB (5.0s)
+[Blok3] M0_baseline_frozen K=1000 N=5 batched: total p50=151.7ms p95=174.6ms backbone=51.9 cdist=8.8 peak_alloc=392MiB (10.8s)
+[Blok3] M0_baseline_frozen K=1000 N=10 batched: total p50=301.7ms p95=327.9ms backbone=102.8 cdist=17.6 peak_alloc=477MiB (20.9s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+Checkpoint loaded from F:\SkripsiIndo\casting_product_anomaly_detection\experiments\001_patchcore_baseline\checkpoints\patchcore_model.pt (5000 anchor vectors).
+[Blok3] M0_baseline_frozen K=5000 N=1 sequential_batch1: total p50=43.6ms p95=52.2ms backbone=19.2 cdist=7.1 peak_alloc=677MiB (3.2s)
+[Blok3] M0_baseline_frozen K=5000 N=2 sequential_batch1: total p50=98.8ms p95=126.7ms backbone=48.2 cdist=13.3 peak_alloc=677MiB (7.0s)
+[Blok3] M0_baseline_frozen K=5000 N=5 sequential_batch1: total p50=230.6ms p95=290.0ms backbone=102.0 cdist=32.6 peak_alloc=677MiB (16.7s)
+[Blok3] M0_baseline_frozen K=5000 N=10 sequential_batch1: total p50=384.8ms p95=416.7ms backbone=162.8 cdist=63.7 peak_alloc=677MiB (27.1s)
+[Blok3] M0_baseline_frozen K=5000 N=1 batched: total p50=37.6ms p95=44.0ms backbone=15.8 cdist=6.4 peak_alloc=677MiB (2.8s)
+[Blok3] M0_baseline_frozen K=5000 N=2 batched: total p50=69.0ms p95=76.2ms backbone=25.6 cdist=12.2 peak_alloc=719MiB (4.9s)
+[Blok3] M0_baseline_frozen K=5000 N=5 batched: total p50=162.0ms p95=182.4ms backbone=50.8 cdist=33.4 peak_alloc=806MiB (11.4s)
+[Blok3] M0_baseline_frozen K=5000 N=10 batched: total p50=320.5ms p95=353.8ms backbone=100.6 cdist=66.8 peak_alloc=884MiB (22.6s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+[Blok3] M0_baseline_frozen K=10000 N=1 sequential_batch1: total p50=46.0ms p95=50.0ms backbone=16.5 cdist=12.8 peak_alloc=754MiB (3.3s)
+[Blok3] M0_baseline_frozen K=10000 N=2 sequential_batch1: total p50=90.4ms p95=106.9ms backbone=33.9 cdist=25.6 peak_alloc=754MiB (6.5s)
+[Blok3] M0_baseline_frozen K=10000 N=5 sequential_batch1: total p50=232.1ms p95=251.2ms backbone=85.7 cdist=65.3 peak_alloc=754MiB (16.3s)
+[Blok3] M0_baseline_frozen K=10000 N=10 sequential_batch1: total p50=478.2ms p95=526.2ms backbone=175.4 cdist=132.1 peak_alloc=754MiB (33.6s)
+[Blok3] M0_baseline_frozen K=10000 N=1 batched: total p50=46.3ms p95=56.7ms backbone=17.1 cdist=13.3 peak_alloc=754MiB (3.3s)
+[Blok3] M0_baseline_frozen K=10000 N=2 batched: total p50=83.3ms p95=96.0ms backbone=27.7 cdist=25.1 peak_alloc=814MiB (6.1s)
+[Blok3] M0_baseline_frozen K=10000 N=5 batched: total p50=198.1ms p95=218.3ms backbone=54.0 cdist=66.2 peak_alloc=940MiB (14.0s)
+[Blok3] M0_baseline_frozen K=10000 N=10 batched: total p50=388.4ms p95=421.9ms backbone=105.6 cdist=130.1 peak_alloc=1019MiB (27.5s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+[Blok3] M1_global_zscore_align K=1000 N=1 sequential_batch1: total p50=42.1ms p95=52.4ms backbone=14.8 cdist=1.6 peak_alloc=979MiB (3.1s)
+[Blok3] M1_global_zscore_align K=1000 N=2 sequential_batch1: total p50=85.8ms p95=94.4ms backbone=31.4 cdist=3.5 peak_alloc=979MiB (6.1s)
+[Blok3] M1_global_zscore_align K=1000 N=5 sequential_batch1: total p50=218.4ms p95=238.0ms backbone=80.4 cdist=9.0 peak_alloc=979MiB (15.3s)
+[Blok3] M1_global_zscore_align K=1000 N=10 sequential_batch1: total p50=431.2ms p95=463.4ms backbone=154.9 cdist=18.1 peak_alloc=979MiB (30.6s)
+[Blok3] M1_global_zscore_align K=1000 N=1 batched: total p50=45.4ms p95=55.6ms backbone=16.0 cdist=1.6 peak_alloc=979MiB (3.2s)
+[Blok3] M1_global_zscore_align K=1000 N=2 batched: total p50=88.9ms p95=117.9ms backbone=25.7 cdist=3.2 peak_alloc=994MiB (6.3s)
+[Blok3] M1_global_zscore_align K=1000 N=5 batched: total p50=186.1ms p95=215.4ms backbone=49.5 cdist=8.4 peak_alloc=1048MiB (13.3s)
+[Blok3] M1_global_zscore_align K=1000 N=10 batched: total p50=366.2ms p95=413.0ms backbone=99.8 cdist=17.4 peak_alloc=1133MiB (26.2s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+[Blok3] M1_global_zscore_align K=5000 N=1 sequential_batch1: total p50=49.3ms p95=63.1ms backbone=16.1 cdist=6.3 peak_alloc=1030MiB (3.6s)
+[Blok3] M1_global_zscore_align K=5000 N=2 sequential_batch1: total p50=97.4ms p95=116.8ms backbone=32.2 cdist=12.8 peak_alloc=1030MiB (6.9s)
+[Blok3] M1_global_zscore_align K=5000 N=5 sequential_batch1: total p50=241.9ms p95=262.3ms backbone=79.4 cdist=31.6 peak_alloc=1030MiB (17.1s)
+[Blok3] M1_global_zscore_align K=5000 N=10 sequential_batch1: total p50=487.8ms p95=528.0ms backbone=164.5 cdist=63.5 peak_alloc=1030MiB (34.3s)
+[Blok3] M1_global_zscore_align K=5000 N=1 batched: total p50=48.2ms p95=58.9ms backbone=16.2 cdist=6.2 peak_alloc=1030MiB (3.4s)
+[Blok3] M1_global_zscore_align K=5000 N=2 batched: total p50=87.2ms p95=95.5ms backbone=24.6 cdist=12.4 peak_alloc=1073MiB (6.3s)
+[Blok3] M1_global_zscore_align K=5000 N=5 batched: total p50=215.6ms p95=243.4ms backbone=51.7 cdist=34.2 peak_alloc=1160MiB (15.2s)
+[Blok3] M1_global_zscore_align K=5000 N=10 batched: total p50=425.1ms p95=460.5ms backbone=102.7 cdist=67.5 peak_alloc=1238MiB (29.9s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+[Blok3] M1_global_zscore_align K=10000 N=1 sequential_batch1: total p50=54.3ms p95=66.7ms backbone=16.5 cdist=12.7 peak_alloc=1433MiB (4.0s)
+[Blok3] M1_global_zscore_align K=10000 N=2 sequential_batch1: total p50=109.8ms p95=134.2ms backbone=33.2 cdist=25.3 peak_alloc=1433MiB (7.9s)
+[Blok3] M1_global_zscore_align K=10000 N=5 sequential_batch1: total p50=279.6ms p95=310.9ms backbone=85.1 cdist=63.2 peak_alloc=1433MiB (19.6s)
+[Blok3] M1_global_zscore_align K=10000 N=10 sequential_batch1: total p50=559.3ms p95=578.3ms backbone=167.7 cdist=126.8 peak_alloc=1433MiB (39.0s)
+[Blok3] M1_global_zscore_align K=10000 N=1 batched: total p50=54.2ms p95=68.2ms backbone=16.2 cdist=12.7 peak_alloc=1433MiB (4.0s)
+[Blok3] M1_global_zscore_align K=10000 N=2 batched: total p50=100.8ms p95=118.8ms backbone=24.1 cdist=26.3 peak_alloc=1493MiB (7.6s)
+[Blok3] M1_global_zscore_align K=10000 N=5 batched: total p50=246.0ms p95=268.4ms backbone=52.9 cdist=65.9 peak_alloc=1618MiB (17.4s)
+[Blok3] M1_global_zscore_align K=10000 N=10 batched: total p50=487.6ms p95=530.9ms backbone=103.7 cdist=130.1 peak_alloc=1697MiB (34.6s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1536
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 1000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/1000 vectors selected...
+Memory bank ready! Stored 1000 nominal anchor vectors in cuda.
+[latency bank] built latency_M2_fg_masked_align_K1000.pt in 25.5s
+[Blok3] M2_fg_masked_align K=1000 N=1 sequential_batch1: total p50=47.6ms p95=57.1ms backbone=15.4 cdist=1.8 peak_alloc=1656MiB (3.6s)
+[Blok3] M2_fg_masked_align K=1000 N=2 sequential_batch1: total p50=95.5ms p95=115.9ms backbone=29.9 cdist=3.4 peak_alloc=1656MiB (6.8s)
+[Blok3] M2_fg_masked_align K=1000 N=5 sequential_batch1: total p50=247.2ms p95=280.9ms backbone=77.6 cdist=9.0 peak_alloc=1656MiB (17.3s)
+[Blok3] M2_fg_masked_align K=1000 N=10 sequential_batch1: total p50=494.5ms p95=529.0ms backbone=160.5 cdist=18.2 peak_alloc=1656MiB (34.9s)
+[Blok3] M2_fg_masked_align K=1000 N=1 batched: total p50=48.2ms p95=63.9ms backbone=15.2 cdist=1.8 peak_alloc=1656MiB (3.5s)
+[Blok3] M2_fg_masked_align K=1000 N=2 batched: total p50=92.0ms p95=106.8ms backbone=25.8 cdist=3.3 peak_alloc=1671MiB (6.6s)
+[Blok3] M2_fg_masked_align K=1000 N=5 batched: total p50=217.1ms p95=247.8ms backbone=50.2 cdist=8.0 peak_alloc=1725MiB (15.4s)
+[Blok3] M2_fg_masked_align K=1000 N=10 batched: total p50=435.6ms p95=478.0ms backbone=98.7 cdist=17.6 peak_alloc=1810MiB (30.6s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+[Blok3] M2_fg_masked_align K=5000 N=1 sequential_batch1: total p50=55.5ms p95=62.7ms backbone=16.8 cdist=6.3 peak_alloc=1709MiB (3.9s)
+[Blok3] M2_fg_masked_align K=5000 N=2 sequential_batch1: total p50=113.4ms p95=127.8ms backbone=32.8 cdist=12.6 peak_alloc=1709MiB (8.0s)
+[Blok3] M2_fg_masked_align K=5000 N=5 sequential_batch1: total p50=279.4ms p95=302.8ms backbone=82.2 cdist=31.4 peak_alloc=1709MiB (19.6s)
+[Blok3] M2_fg_masked_align K=5000 N=10 sequential_batch1: total p50=564.2ms p95=596.1ms backbone=162.8 cdist=62.9 peak_alloc=1709MiB (39.2s)
+[Blok3] M2_fg_masked_align K=5000 N=1 batched: total p50=54.8ms p95=68.9ms backbone=16.6 cdist=6.4 peak_alloc=1709MiB (3.9s)
+[Blok3] M2_fg_masked_align K=5000 N=2 batched: total p50=101.3ms p95=122.3ms backbone=24.2 cdist=11.7 peak_alloc=1752MiB (7.2s)
+[Blok3] M2_fg_masked_align K=5000 N=5 batched: total p50=240.9ms p95=277.4ms backbone=50.9 cdist=33.6 peak_alloc=1838MiB (17.3s)
+[Blok3] M2_fg_masked_align K=5000 N=10 batched: total p50=491.3ms p95=528.0ms backbone=101.2 cdist=67.3 peak_alloc=1915MiB (34.8s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1536
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 10000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/10000 vectors selected...
+  Coreset progress: 2000/10000 vectors selected...
+  Coreset progress: 3000/10000 vectors selected...
+  Coreset progress: 4000/10000 vectors selected...
+  Coreset progress: 5000/10000 vectors selected...
+  Coreset progress: 6000/10000 vectors selected...
+  Coreset progress: 7000/10000 vectors selected...
+  Coreset progress: 8000/10000 vectors selected...
+  Coreset progress: 9000/10000 vectors selected...
+  Coreset progress: 10000/10000 vectors selected...
+Memory bank ready! Stored 10000 nominal anchor vectors in cuda.
+[latency bank] built latency_M2_fg_masked_align_K10000.pt in 67.3s
+[Blok3] M2_fg_masked_align K=10000 N=1 sequential_batch1: total p50=58.1ms p95=70.4ms backbone=15.8 cdist=12.5 peak_alloc=2110MiB (4.2s)
+[Blok3] M2_fg_masked_align K=10000 N=2 sequential_batch1: total p50=118.4ms p95=143.7ms backbone=32.9 cdist=24.9 peak_alloc=2110MiB (8.6s)
+[Blok3] M2_fg_masked_align K=10000 N=5 sequential_batch1: total p50=304.7ms p95=337.6ms backbone=83.1 cdist=61.8 peak_alloc=2110MiB (21.5s)
+[Blok3] M2_fg_masked_align K=10000 N=10 sequential_batch1: total p50=613.6ms p95=654.1ms backbone=167.7 cdist=125.2 peak_alloc=2110MiB (43.1s)
+[Blok3] M2_fg_masked_align K=10000 N=1 batched: total p50=58.9ms p95=68.5ms backbone=16.0 cdist=12.4 peak_alloc=2110MiB (4.3s)
+[Blok3] M2_fg_masked_align K=10000 N=2 batched: total p50=116.5ms p95=134.5ms backbone=25.0 cdist=25.9 peak_alloc=2171MiB (8.2s)
+[Blok3] M2_fg_masked_align K=10000 N=5 batched: total p50=275.5ms p95=307.1ms backbone=51.7 cdist=66.4 peak_alloc=2296MiB (19.5s)
+[Blok3] M2_fg_masked_align K=10000 N=10 batched: total p50=535.1ms p95=581.7ms backbone=102.5 cdist=129.9 peak_alloc=2375MiB (38.1s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1536
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 1000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/1000 vectors selected...
+Memory bank ready! Stored 1000 nominal anchor vectors in cuda.
+[latency bank] built latency_M3_clahe_controlled_K1000.pt in 21.0s
+[Blok3] M3_clahe_controlled K=1000 N=1 sequential_batch1: total p50=42.4ms p95=48.4ms backbone=14.9 cdist=1.8 peak_alloc=1980MiB (3.1s)
+[Blok3] M3_clahe_controlled K=1000 N=2 sequential_batch1: total p50=83.2ms p95=98.6ms backbone=30.1 cdist=3.5 peak_alloc=1980MiB (6.0s)
+[Blok3] M3_clahe_controlled K=1000 N=5 sequential_batch1: total p50=214.8ms p95=232.2ms backbone=77.1 cdist=9.0 peak_alloc=1980MiB (15.3s)
+[Blok3] M3_clahe_controlled K=1000 N=10 sequential_batch1: total p50=441.2ms p95=472.5ms backbone=160.2 cdist=18.4 peak_alloc=1980MiB (30.7s)
+[Blok3] M3_clahe_controlled K=1000 N=1 batched: total p50=43.2ms p95=51.0ms backbone=15.3 cdist=1.8 peak_alloc=1980MiB (3.0s)
+[Blok3] M3_clahe_controlled K=1000 N=2 batched: total p50=78.7ms p95=96.9ms backbone=23.9 cdist=3.2 peak_alloc=1995MiB (5.7s)
+[Blok3] M3_clahe_controlled K=1000 N=5 batched: total p50=191.9ms p95=213.5ms backbone=50.8 cdist=8.3 peak_alloc=2050MiB (13.5s)
+[Blok3] M3_clahe_controlled K=1000 N=10 batched: total p50=372.6ms p95=402.8ms backbone=99.9 cdist=17.0 peak_alloc=2135MiB (26.3s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+[Blok3] M3_clahe_controlled K=5000 N=1 sequential_batch1: total p50=50.1ms p95=58.8ms backbone=17.1 cdist=6.7 peak_alloc=2334MiB (3.5s)
+[Blok3] M3_clahe_controlled K=5000 N=2 sequential_batch1: total p50=97.5ms p95=122.9ms backbone=32.3 cdist=12.8 peak_alloc=2334MiB (7.1s)
+[Blok3] M3_clahe_controlled K=5000 N=5 sequential_batch1: total p50=246.0ms p95=261.6ms backbone=80.9 cdist=32.1 peak_alloc=2334MiB (17.4s)
+[Blok3] M3_clahe_controlled K=5000 N=10 sequential_batch1: total p50=485.5ms p95=526.3ms backbone=161.0 cdist=64.3 peak_alloc=2334MiB (34.4s)
+[Blok3] M3_clahe_controlled K=5000 N=1 batched: total p50=49.5ms p95=57.6ms backbone=15.8 cdist=6.4 peak_alloc=2334MiB (3.5s)
+[Blok3] M3_clahe_controlled K=5000 N=2 batched: total p50=88.4ms p95=102.4ms backbone=24.5 cdist=12.4 peak_alloc=2376MiB (6.3s)
+[Blok3] M3_clahe_controlled K=5000 N=5 batched: total p50=214.7ms p95=233.4ms backbone=51.3 cdist=33.2 peak_alloc=2463MiB (15.1s)
+[Blok3] M3_clahe_controlled K=5000 N=10 batched: total p50=431.7ms p95=467.2ms backbone=101.3 cdist=67.1 peak_alloc=2540MiB (30.0s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1536
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 10000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/10000 vectors selected...
+  Coreset progress: 2000/10000 vectors selected...
+  Coreset progress: 3000/10000 vectors selected...
+  Coreset progress: 4000/10000 vectors selected...
+  Coreset progress: 5000/10000 vectors selected...
+  Coreset progress: 6000/10000 vectors selected...
+  Coreset progress: 7000/10000 vectors selected...
+  Coreset progress: 8000/10000 vectors selected...
+  Coreset progress: 9000/10000 vectors selected...
+  Coreset progress: 10000/10000 vectors selected...
+Memory bank ready! Stored 10000 nominal anchor vectors in cuda.
+[latency bank] built latency_M3_clahe_controlled_K10000.pt in 66.2s
+[Blok3] M3_clahe_controlled K=10000 N=1 sequential_batch1: total p50=56.1ms p95=65.9ms backbone=17.1 cdist=13.6 peak_alloc=2736MiB (4.0s)
+[Blok3] M3_clahe_controlled K=10000 N=2 sequential_batch1: total p50=114.5ms p95=132.3ms backbone=35.3 cdist=25.9 peak_alloc=2737MiB (8.1s)
+[Blok3] M3_clahe_controlled K=10000 N=5 sequential_batch1: total p50=284.2ms p95=317.0ms backbone=86.0 cdist=64.7 peak_alloc=2737MiB (20.0s)
+[Blok3] M3_clahe_controlled K=10000 N=10 sequential_batch1: total p50=574.7ms p95=607.8ms backbone=175.8 cdist=128.8 peak_alloc=2737MiB (40.6s)
+[Blok3] M3_clahe_controlled K=10000 N=1 batched: total p50=57.1ms p95=72.0ms backbone=16.8 cdist=14.0 peak_alloc=2737MiB (4.1s)
+[Blok3] M3_clahe_controlled K=10000 N=2 batched: total p50=106.3ms p95=149.4ms backbone=25.5 cdist=25.9 peak_alloc=2797MiB (7.7s)
+[Blok3] M3_clahe_controlled K=10000 N=5 batched: total p50=257.5ms p95=299.9ms backbone=53.4 cdist=67.1 peak_alloc=2922MiB (18.0s)
+[Blok3] M3_clahe_controlled K=10000 N=10 batched: total p50=499.9ms p95=547.1ms backbone=105.2 cdist=131.8 peak_alloc=3000MiB (35.3s)
+EXP004 BLOK 3 finished in 1609.4s

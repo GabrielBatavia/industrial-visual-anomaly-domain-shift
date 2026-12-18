@@ -1,0 +1,37 @@
+[
+  {
+    "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\src\\models\\patchcore.py",
+    "sha256": "ec77a7be4fa5a1a17f1eec391e2e3d24a825374e680c0ec9d42a352d27ccbde2",
+    "inspection": "Source read directly; not executed as runner"
+  },
+  {
+    "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\src\\dataset\\dataset.py",
+    "sha256": "28cb0eec3c78644d390273e3070652120c5caeab88e1ddc3e64f3bafa1752c44",
+    "inspection": "Source read directly; not executed as runner"
+  },
+  {
+    "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\scripts\\run_exp003_illumination_shift.py",
+    "sha256": "1699b3124fb09c9388d71a1141a9b9321b287279f15a8ad9a682b3324e6a1885",
+    "inspection": "Source read directly; not executed as runner"
+  },
+  {
+    "path": "F:\\SkripsiIndo\\Lab\\research_continuation\\phase1_2026-12-07_v1\\analysis.py",
+    "sha256": "f5103ac48d38d4963093c6416889057fec596b224b908d24d0b10fffce312edf",
+    "inspection": "Source read directly; not executed as runner"
+  },
+  {
+    "path": "F:\\SkripsiIndo\\Lab\\research_continuation\\phase2_2026-12-07_v1\\common.py",
+    "sha256": "1bf644119bd407fd1012c7c2d7b771d493e6ebf39c8eed593f0ae88b61b6dff8",
+    "inspection": "Source read directly; not executed as runner"
+  },
+  {
+    "path": "F:\\SkripsiIndo\\Lab\\research_continuation\\phase2_2026-12-07_v1\\derive.py",
+    "sha256": "27ea011cc40feaef8b77bee002cfd57d84f791f989d5786641962f9d0e33bcb9",
+    "inspection": "Source read directly; not executed as runner"
+  },
+  {
+    "path": "F:\\SkripsiIndo\\Lab\\research_continuation\\phase2_2026-12-07_v1\\PHASE2_RESEARCH_PROTOCOL.yaml",
+    "sha256": "54058c74c61c1425dec39372d959b598b413c6c441c0413ac5283dacda8b6414",
+    "inspection": "Source read directly; not executed as runner"
+  }
+]

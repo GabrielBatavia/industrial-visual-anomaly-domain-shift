@@ -1,0 +1,18 @@
+{
+  "audit_utc": "2026-12-18T05:07:47Z",
+  "n_input_files_hashed_before": 875,
+  "n_changed_after": 0,
+  "changed_files": [],
+  "missing_files": [],
+  "exp001_checkpoint_unchanged": true,
+  "splits_unchanged": true,
+  "git_head_before": "89d461b7775c26dd67af872863667bb8f8ea27b4",
+  "git_head_after": "89d461b7775c26dd67af872863667bb8f8ea27b4",
+  "git_head_unchanged": true,
+  "git_status_new_lines": [
+    "?? casting_product_anomaly_detection/scripts/exp004/"
+  ],
+  "git_status_removed_lines": [],
+  "git_status_new_lines_outside_exp004": [],
+  "status": "PASS"
+}

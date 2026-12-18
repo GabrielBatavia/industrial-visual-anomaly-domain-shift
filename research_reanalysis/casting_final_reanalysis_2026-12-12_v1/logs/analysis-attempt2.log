@@ -1,0 +1,12 @@
+Creating protected source manifest
+Inputs verified; no model execution
+Calibration and complete threshold curves done
+Paired10k bootstrap and precision done
+S0_full_image n= 870 deltaFP= 0.3258426966292135
+S1_strong_group n= 870 deltaFP= 0.3258426966292135
+S2_broad_group n= 870 deltaFP= 0.3258426966292135
+S3a_strong_exclusion_image n= 855 deltaFP= 0.2972972972972973
+S3b_broad_exclusion_image n= 771 deltaFP= 0.31999999999999995
+S4a_strong_exclusion_group n= 855 deltaFP= 0.2972972972972973
+S4b_broad_exclusion_group n= 771 deltaFP= 0.31999999999999995
+Analysis complete; source preservation PASS

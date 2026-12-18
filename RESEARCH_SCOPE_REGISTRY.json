@@ -1,0 +1,459 @@
+{
+  "date": "2026-12-12",
+  "authority": "Explicit researcher scope correction in this chat",
+  "default_scope": "casting",
+  "entries": [
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection",
+      "relative_path": "casting_product_anomaly_detection",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Primary normal-only casting dataset, implementation and immutable experiments",
+      "relevance_to_thesis": "Primary normal-only casting dataset, implementation and immutable experiments",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\data\\manifests",
+      "relative_path": "casting_product_anomaly_detection/data/manifests",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\data\\splits",
+      "relative_path": "casting_product_anomaly_detection/data/splits",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\src",
+      "relative_path": "casting_product_anomaly_detection/src",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\configs",
+      "relative_path": "casting_product_anomaly_detection/configs",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\experiments\\001_patchcore_baseline",
+      "relative_path": "casting_product_anomaly_detection/experiments/001_patchcore_baseline",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\experiments\\002_baseline_reproduction",
+      "relative_path": "casting_product_anomaly_detection/experiments/002_baseline_reproduction",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\experiments\\003_photometric_bias_analysis",
+      "relative_path": "casting_product_anomaly_detection/experiments/003_photometric_bias_analysis",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\experiments\\004_illumination_shift_stress_test",
+      "relative_path": "casting_product_anomaly_detection/experiments/004_illumination_shift_stress_test",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\outputs\\audit002",
+      "relative_path": "casting_product_anomaly_detection/outputs/audit002",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\independent_review",
+      "relative_path": "casting_product_anomaly_detection/independent_review",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\docs",
+      "relative_path": "casting_product_anomaly_detection/docs",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Casting evidence; historical wording may require qualification",
+      "relevance_to_thesis": "Casting evidence; historical wording may require qualification",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\Lab\\research_continuation\\phase1_2026-12-07_v1",
+      "relative_path": "Lab/research_continuation/phase1_2026-12-07_v1",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Frozen-model feature characterization",
+      "relevance_to_thesis": "Frozen-model feature characterization",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": [
+        "casting_product_anomaly_detection"
+      ]
+    },
+    {
+      "path": "F:\\SkripsiIndo\\Lab\\research_continuation\\phase2_2026-12-07_v1",
+      "relative_path": "Lab/research_continuation/phase2_2026-12-07_v1",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Diagnostic controls and dependence analysis",
+      "relevance_to_thesis": "Diagnostic controls and dependence analysis",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": [
+        "casting_product_anomaly_detection",
+        "Lab/research_continuation/phase1_2026-12-07_v1"
+      ]
+    },
+    {
+      "path": "F:\\SkripsiIndo\\Lab",
+      "relative_path": "Lab",
+      "research_track": "shared",
+      "status": "SUPPORTING",
+      "purpose": "Monitoring, protected evidence viewers and research history",
+      "relevance_to_thesis": "Monitoring, protected evidence viewers and research history",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": [
+        "casting_product_anomaly_detection",
+        "Lab/research_continuation/phase1_2026-12-07_v1",
+        "Lab/research_continuation/phase2_2026-12-07_v1"
+      ]
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs",
+      "relative_path": "docs",
+      "research_track": "shared",
+      "status": "SUPPORTING",
+      "purpose": "Container: classify children rather than infer activity from folder name",
+      "relevance_to_thesis": "Container: classify children rather than infer activity from folder name",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\experiments",
+      "relative_path": "experiments",
+      "research_track": "shared",
+      "status": "SUPPORTING",
+      "purpose": "Container: no assumption that all experiments are active",
+      "relevance_to_thesis": "Container: no assumption that all experiments are active",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\experiments\\visual_patchcore_illumination",
+      "relative_path": "experiments/visual_patchcore_illumination",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Inactive pilot, retained numerical evidence",
+      "relevance_to_thesis": "Inactive pilot, retained numerical evidence",
+      "inspect_by_default": false,
+      "consult_when": "Explicit reactivation or documented dependency only",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\dataset_audit\\sheet_metal_inventory.json",
+      "relative_path": "docs/dataset_audit/sheet_metal_inventory.json",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\dataset_audit\\sheet_metal_inventory.md",
+      "relative_path": "docs/dataset_audit/sheet_metal_inventory.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\ASPECT_RATIO_ILLUMINATION_ABLATION_ID.md",
+      "relative_path": "docs/reports/ASPECT_RATIO_ILLUMINATION_ABLATION_ID.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\CONTROLLED_GEOMETRY_ILLUMINATION_AUDIT_ID.md",
+      "relative_path": "docs/reports/CONTROLLED_GEOMETRY_ILLUMINATION_AUDIT_ID.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\EVIDENCE_MANIFEST.md",
+      "relative_path": "docs/reports/EVIDENCE_MANIFEST.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\implementation_audit_and_reproducibility_report.md",
+      "relative_path": "docs/reports/implementation_audit_and_reproducibility_report.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\limitations_and_next_steps_id.md",
+      "relative_path": "docs/reports/limitations_and_next_steps_id.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\pilot_findings_id.md",
+      "relative_path": "docs/reports/pilot_findings_id.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\PRE_SUPERVISOR_RESEARCH_REVIEW_ID.md",
+      "relative_path": "docs/reports/PRE_SUPERVISOR_RESEARCH_REVIEW_ID.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\slides_outline_id.md",
+      "relative_path": "docs/reports/slides_outline_id.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\SUPERVISOR_SLIDES_OUTLINE_ID.md",
+      "relative_path": "docs/reports/SUPERVISOR_SLIDES_OUTLINE_ID.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\reports\\SUPERVISOR_SPEAKING_SCRIPT_ID.md",
+      "relative_path": "docs/reports/SUPERVISOR_SPEAKING_SCRIPT_ID.md",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\results\\ablation_metrics_all.csv",
+      "relative_path": "docs/results/ablation_metrics_all.csv",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\results\\ablation_predictions_all.csv",
+      "relative_path": "docs/results/ablation_predictions_all.csv",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\results\\factorial_metrics_all.csv",
+      "relative_path": "docs/results/factorial_metrics_all.csv",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\results\\factorial_predictions_all.csv",
+      "relative_path": "docs/results/factorial_predictions_all.csv",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\results\\paired_illumination_stress_summary.csv",
+      "relative_path": "docs/results/paired_illumination_stress_summary.csv",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\docs\\results\\VERIFIED_RESULTS_TABLE.csv",
+      "relative_path": "docs/results/VERIFIED_RESULTS_TABLE.csv",
+      "research_track": "MVTec AD 2",
+      "status": "HISTORICAL",
+      "purpose": "Historical pilot documentation/results; not casting evidence",
+      "relevance_to_thesis": "Historical pilot documentation/results; not casting evidence",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\references",
+      "relative_path": "casting_product_anomaly_detection/references",
+      "research_track": "literature",
+      "status": "EXTERNAL_REFERENCE",
+      "purpose": "Scientific literature; consult irrespective of local historical track status",
+      "relevance_to_thesis": "Scientific literature; consult irrespective of local historical track status",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\data\\raw\\casting_data",
+      "relative_path": "casting_product_anomaly_detection/data/raw/casting_data",
+      "research_track": "casting-source-alternative",
+      "status": "HISTORICAL",
+      "purpose": "Excluded augmented source collection, not an independent holdout",
+      "relevance_to_thesis": "Excluded augmented source collection, not an independent holdout",
+      "inspect_by_default": false,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\data\\raw\\casting_512x512",
+      "relative_path": "casting_product_anomaly_detection/data/raw/casting_512x512",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "Selected primary 1,300-image source collection",
+      "relevance_to_thesis": "Selected primary 1,300-image source collection",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review or explicitly requested",
+      "dependencies": []
+    }
+  ],
+  "unresolved": [
+    "Official approved thesis title",
+    "Formal university novelty requirements",
+    "Physical component/session identity",
+    "Independent untouched casting confirmation data"
+  ],
+  "external_references": [
+    {
+      "title": "The MVTec AD 2 Dataset",
+      "status": "EXTERNAL_REFERENCE",
+      "url": "https://arxiv.org/abs/2503.21622",
+      "local_experiments_status": "HISTORICAL"
+    }
+  ]
+}

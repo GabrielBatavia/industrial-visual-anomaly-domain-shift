@@ -1,0 +1,4 @@
+  File "F:\SkripsiIndo\research_reanalysis\casting_final_reanalysis_2026-12-12_v1\render_package.py", line 79
+    (cal['order_ranks'][0']} dan X{cal['order_ranks'][1'])
+                        ^^^^^^^^^^^^^^^^
+SyntaxError: f-string: invalid syntax. Perhaps you forgot a comma?

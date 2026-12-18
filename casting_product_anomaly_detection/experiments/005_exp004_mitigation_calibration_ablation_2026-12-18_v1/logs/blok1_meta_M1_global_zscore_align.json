@@ -1,0 +1,13 @@
+{
+  "variant_id": "M1_global_zscore_align",
+  "block": "blok1",
+  "checkpoint_path": "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/checkpoints/blok1_M1_global_zscore_align.pt",
+  "memory_bank_sha256": "043808395fd317c99652dcea38cd183d648397a39336a18b5616ef28b59e0a41",
+  "tau_p95_validation_float64": 2.4465638756752015,
+  "val_scores_file": "scores/raw/blok1_M1_global_zscore_align.npz",
+  "train_seconds": 39.44,
+  "test_seconds": 700.49,
+  "total_seconds": 743.38,
+  "created_utc": "2026-12-18T01:59:08Z",
+  "evaluation_label": "Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set"
+}

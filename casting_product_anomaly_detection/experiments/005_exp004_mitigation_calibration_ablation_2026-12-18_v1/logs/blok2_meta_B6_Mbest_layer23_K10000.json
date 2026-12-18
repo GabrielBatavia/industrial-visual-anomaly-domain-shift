@@ -1,0 +1,22 @@
+{
+  "variant_id": "B6_Mbest_layer23_K10000",
+  "block": "blok2",
+  "kind": "new_bank",
+  "base_configured": "Mbest",
+  "base_mitigation_effective": "M1_global_zscore_align",
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "feature_dim": 1536,
+  "scoring": "1nn_L2",
+  "K": 10000,
+  "tau_p95_validation_float64": 2.2792933702468874,
+  "memory_bank_sha256": "39bdf3d9b0317cf246332ec442eb162fdc4d4abe43653891fa84e808ffa06e24",
+  "checkpoint_path": "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/checkpoints/blok2_B6_Mbest_layer23_K10000.pt",
+  "train_seconds": 84.19,
+  "test_seconds": 575.58,
+  "total_seconds": 664.95,
+  "created_utc": "2026-12-18T03:45:32Z",
+  "evaluation_label": "Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set"
+}

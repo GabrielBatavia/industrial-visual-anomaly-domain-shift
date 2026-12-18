@@ -1,0 +1,7 @@
+[2026-12-18T09:46:30.7498643+08:00] chain runner 2 started; waiting for blok1 rerun marker
+[2026-12-18T10:31:02.6098906+08:00] blok1 finished marker seen
+[2026-12-18T10:31:02.6374011+08:00] blok1 raw npz count: 4
+[2026-12-18T10:31:02.6444424+08:00] starting blok2
+[2026-12-18T11:54:11.8686858+08:00] blok2 exit code 
+[2026-12-18T11:54:11.8857415+08:00] skipping blok3 because blok2 failed
+[2026-12-18T11:54:11.8930076+08:00] chain runner 2 done

@@ -1,0 +1,22 @@
+{
+  "variant_id": "A4_M0_layer23_K10000",
+  "block": "blok2",
+  "kind": "new_bank",
+  "base_configured": "M0_baseline_frozen",
+  "base_mitigation_effective": "M0_baseline_frozen",
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "feature_dim": 1536,
+  "scoring": "1nn_L2",
+  "K": 10000,
+  "tau_p95_validation_float64": 2.2776370882987975,
+  "memory_bank_sha256": "5b3353a747963694672869ed74e9e65a8e38097d72ff39b73d2d6603d27392c0",
+  "checkpoint_path": "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/checkpoints/blok2_A4_M0_layer23_K10000.pt",
+  "train_seconds": 69.91,
+  "test_seconds": 512.15,
+  "total_seconds": 586.34,
+  "created_utc": "2026-12-18T03:02:14Z",
+  "evaluation_label": "Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set"
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "name": "01_validation_distribution",
+    "caption": "Source: artifacts/validation_scores.csv; n=80 normal validation images; anomaly score units; descriptive; dashed line=original P95 tau.",
+    "files": [
+      "figures/01_validation_distribution.png",
+      "figures/01_validation_distribution.svg"
+    ]
+  },
+  {
+    "name": "02_validation_upper_tail",
+    "caption": "Source: artifacts/validation_scores.csv; n=80 normal validation images; anomaly score units; descriptive; dashed line=original P95 tau.",
+    "files": [
+      "figures/02_validation_upper_tail.png",
+      "figures/02_validation_upper_tail.svg"
+    ]
+  },
+  {
+    "name": "03_calibration_bootstrap",
+    "caption": "Source: artifacts/calibration_bootstrap.csv; n=80; B=20,000; seed2026121201; percentile95% CI; conditional image-IID, not production guarantee.",
+    "files": [
+      "figures/03_calibration_bootstrap.png",
+      "figures/03_calibration_bootstrap.svg"
+    ]
+  },
+  {
+    "name": "04_class_score_distributions",
+    "caption": "Source: artifacts/paired_predictions.csv; same870 source IDs; actual score ECDF; dashed=original tau; descriptive, not factory prevalence.",
+    "files": [
+      "figures/04_class_score_distributions.png",
+      "figures/04_class_score_distributions.svg"
+    ]
+  },
+  {
+    "name": "05_threshold_curves",
+    "caption": "Source: artifacts/threshold_sensitivity.csv; n=89 normal+781 defective; fixed score arrays; retrospective sensitivity only; original tau dashed.",
+    "files": [
+      "figures/05_threshold_curves.png",
+      "figures/05_threshold_curves.svg"
+    ]
+  },
+  {
+    "name": "06_threshold_curves",
+    "caption": "Source: artifacts/threshold_sensitivity.csv; n=89 normal+781 defective; fixed score arrays; retrospective sensitivity only; original tau dashed.",
+    "files": [
+      "figures/06_threshold_curves.png",
+      "figures/06_threshold_curves.svg"
+    ]
+  },
+  {
+    "name": "07_delta_fpr_threshold",
+    "caption": "Source: artifacts/threshold_sensitivity.csv; n=89 paired normal images; validation-only domain; retrospective sensitivity; no threshold selected.",
+    "files": [
+      "figures/07_delta_fpr_threshold.png",
+      "figures/07_delta_fpr_threshold.svg"
+    ]
+  },
+  {
+    "name": "08_precision_discrepancy",
+    "caption": "Source: artifacts/precision_per_image.csv; n=13,050=15x870 repeated observations; numerical comparison, not independent samples.",
+    "files": [
+      "figures/08_precision_discrepancy.png",
+      "figures/08_precision_discrepancy.svg"
+    ]
+  },
+  {
+    "name": "09_precision_ambiguity",
+    "caption": "Source: artifacts/precision_comparison.csv;89 normal+781 defective each; rounding bound±0.5e-6; original tau fixed; no arbitrary jitter.",
+    "files": [
+      "figures/09_precision_ambiguity.png",
+      "figures/09_precision_ambiguity.svg"
+    ]
+  },
+  {
+    "name": "10_paired_transition_matrices",
+    "caption": "Source: artifacts/paired_predictions.csv; actual matched IDs;0=normal prediction,1=anomaly prediction; original fixed tau; descriptive.",
+    "files": [
+      "figures/10_paired_transition_matrices.png",
+      "figures/10_paired_transition_matrices.svg"
+    ]
+  },
+  {
+    "name": "11_secondary_effect_forest",
+    "caption": "Source: artifacts/paired_uncertainty.csv; n=89 normal,10,000 paired stratified resamples; pointwise intervals, not simultaneous or confirmation.",
+    "files": [
+      "figures/11_secondary_effect_forest.png",
+      "figures/11_secondary_effect_forest.svg"
+    ]
+  },
+  {
+    "name": "12_dependence_intervals",
+    "caption": "Source: artifacts/dependence_scenarios.csv; retained counts in table;10,000 paired draws; heuristic groups, unknown physical IDs; pointwise conditional intervals.",
+    "files": [
+      "figures/12_dependence_intervals.png",
+      "figures/12_dependence_intervals.svg"
+    ]
+  },
+  {
+    "name": "13_group_sizes",
+    "caption": "Source: artifacts/similarity_groups.csv; strong=63 reviewed edges,broad=772 pHash<=4; groups are heuristic, not physical components.",
+    "files": [
+      "figures/13_group_sizes.png",
+      "figures/13_group_sizes.svg"
+    ]
+  },
+  {
+    "name": "14_cross_split_candidates",
+    "caption": "Source: artifacts/graph_summary.csv;1,300 source IDs; candidate edges are not confirmed leakage; thresholds frozen before outcomes.",
+    "files": [
+      "figures/14_cross_split_candidates.png",
+      "figures/14_cross_split_candidates.svg"
+    ]
+  },
+  {
+    "name": "15_scenario_effect_stability",
+    "caption": "Source: artifacts/dependence_scenarios.csv; original tau; exclusions change evaluated population; all observations remain previously exposed.",
+    "files": [
+      "figures/15_scenario_effect_stability.png",
+      "figures/15_scenario_effect_stability.svg"
+    ]
+  },
+  {
+    "name": "16_sample_retention",
+    "caption": "Source: artifacts/dependence_scenarios.csv; no retraining or split replacement; broad exclusion leaves few normal images, limiting precision.",
+    "files": [
+      "figures/16_sample_retention.png",
+      "figures/16_sample_retention.svg"
+    ]
+  }
+]

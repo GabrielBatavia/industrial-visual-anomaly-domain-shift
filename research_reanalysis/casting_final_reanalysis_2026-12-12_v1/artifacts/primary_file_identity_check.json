@@ -1,0 +1,7 @@
+{
+  "primary_images": 1300,
+  "file_hashes_match_dataset_manifest": true,
+  "pixel_phash_redecode": "Not rerun; prior direct reassessment results and their unchanged sources retained",
+  "screened_saved_phash_pairs": 844350,
+  "candidates": 772
+}

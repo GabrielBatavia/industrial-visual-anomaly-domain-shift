@@ -15,6 +15,8 @@ import {
 } from "./common";
 import Plot from "./Plot";
 import { ExperimentProposals } from "./Proposals";
+import { referenceHref, SourceLink } from "./EvidenceLinks";
+import { MethodologyFlow } from "./explain/science/MethodologyFlow";
 
 export function Overview() {
   const { data: d, error } = useResource("/overview");
@@ -26,6 +28,19 @@ export function Overview() {
           <h1>Research overview</h1>
           <p className="lead">{d.working_title}</p>
           <Notice>{d.research_question}</Notice>
+          <section
+            className="study-entry"
+            lang="id"
+            aria-label="Mulai belajar penelitian"
+          >
+            <h2>Mulai dari pertanyaan, lalu telusuri buktinya</h2>
+            <p>
+              Pelajari alasan pemilihan topik, data, model, eksperimen, dan
+              batas kesimpulan sebelum menyiapkan bimbingan atau menulis
+              skripsi.
+            </p>
+            <Link to="/study">Buka panduan memahami penelitian</Link>
+          </section>
           <div className="overview-evidence">
             <div>
               <h2>Baseline evidence</h2>
@@ -110,6 +125,7 @@ export function Overview() {
 
 export function Journey() {
   const { data, error } = useResource("/journey");
+  const sources = useResource("/settings");
   return (
     <>
       <h1>Research journey</h1>
@@ -134,15 +150,64 @@ export function Journey() {
                   record={s}
                   keys={[
                     "scientific_question",
+                    "methods_investigated",
                     "work_performed",
                     "key_results",
                     "problems_encountered",
                     "decisions_made",
                     "decision_reasons",
-                    "supporting_evidence",
                     "remaining_limitations",
+                    "related_documents",
+                    "status",
                   ]}
                 />
+                <h3>Open supporting sources</h3>
+                <ul className="source-links">
+                  {s.supporting_evidence.map((path: string) => {
+                    const to = referenceHref(
+                      path,
+                      sources.data?.approved_roots ?? [],
+                      s.phase_code === "Phase E" ? "casting_active" : undefined,
+                    );
+                    return (
+                      <li key={path}>
+                        {to ? (
+                          <Link to={to}>{path}</Link>
+                        ) : (
+                          <span>
+                            {path}
+                            <small>
+                              Reference retained; no unambiguous approved viewer
+                              root.
+                            </small>
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+                {s.related_experiments.length > 0 && (
+                  <>
+                    <h3>Related experiments</h3>
+                    <ul>
+                      {s.related_experiments.map((id: string) => (
+                        <li key={id}>
+                          {id.startsWith("HIST_") ? (
+                            <span>
+                              {id} (historical benchmark; see Experiments)
+                            </span>
+                          ) : (
+                            <Link
+                              to={"/experiments?q=" + encodeURIComponent(id)}
+                            >
+                              {id}
+                            </Link>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </Details>
             </div>
           </article>
@@ -506,19 +571,55 @@ function CandidateGraph() {
 }
 
 export function Results() {
-  const [tab, setTab] = useState("exp003");
+  const [params, setParams] = useSearchParams();
+  const requestedTab = params.get("tab") ?? "exp003";
+  const tab = ["exp001", "exp002", "exp003"].includes(requestedTab)
+    ? requestedTab
+    : "exp003";
   const { data, error } = useResource("/results/" + tab);
-  const [condition, setCondition] = useState("brightness_0.60");
+  const requestedCondition = params.get("condition") ?? "brightness_0.60";
+  const condition = data?.conditions?.some(
+    (c) => c.condition_id === requestedCondition,
+  )
+    ? requestedCondition
+    : "brightness_0.60";
+  const change = (key: string, value: string) => {
+    const next = new URLSearchParams(params);
+    next.set(key, value);
+    setParams(next);
+  };
   return (
     <>
       <h1>Results explorer</h1>
+      <p>
+        <Link
+          to={
+            tab === "exp001"
+              ? "/explain?section=flow&flow=protocol"
+              : tab === "exp002"
+                ? "/explain?section=compare"
+                : "/explain?section=results&condition=" +
+                  encodeURIComponent(condition)
+          }
+        >
+          {tab === "exp001"
+            ? "Explain the baseline protocol and its metrics"
+            : tab === "exp002"
+              ? "Explain association versus paired robustness analysis"
+              : "Explain this result: ranking, threshold crossings and decision stability"}
+        </Link>
+      </p>
       <p className="lead">
         Ranking, score changes and fixed-threshold decisions answer different
         questions.
       </p>
       <div className="tabs">
         {["exp001", "exp002", "exp003"].map((t) => (
-          <button aria-pressed={tab === t} key={t} onClick={() => setTab(t)}>
+          <button
+            aria-pressed={tab === t}
+            key={t}
+            onClick={() => change("tab", t)}
+          >
             {t.toUpperCase()}
           </button>
         ))}
@@ -534,7 +635,7 @@ export function Results() {
                   Condition
                   <select
                     value={condition}
-                    onChange={(e) => setCondition(e.target.value)}
+                    onChange={(e) => change("condition", e.target.value)}
                   >
                     {data.conditions.map((c) => (
                       <option key={c.condition_id}>{c.condition_id}</option>
@@ -563,6 +664,7 @@ export function Results() {
               </>
             ) : tab === "exp001" ? (
               <>
+                <BaselineUncertainty data={data} />
                 <Fields
                   record={data.metrics}
                   keys={Object.keys(data.metrics)}
@@ -605,6 +707,7 @@ export function Results() {
                         y: data.curves.pr?.precision,
                         type: "scatter",
                         mode: "lines",
+                        line: { shape: "vh" },
                       },
                     ]}
                     layout={{
@@ -614,6 +717,17 @@ export function Results() {
                     }}
                   />
                 </div>
+                <p className="muted" lang="id">
+                  Kurva memakai seluruh distinct threshold dari skor tersimpan;
+                  ties digabung. Garis ROC menghubungkan titik empiris. PR
+                  memakai langkah precision per kenaikan recall. Average
+                  Precision (AP) dari artefak bukan luas trapezoidal kurva PR.
+                  Sumber:{" "}
+                  <SourceLink path="experiments/001_patchcore_baseline/predictions.csv">
+                    predictions.csv EXP001
+                  </SourceLink>
+                  .
+                </p>
                 <Plot
                   data={Object.entries(data.score_distributions).map(
                     ([name, x]) => ({
@@ -672,6 +786,80 @@ export function Results() {
         )}
       </State>
     </>
+  );
+}
+function BaselineUncertainty({ data }) {
+  const interval = data.uncertainty?.fpr_wilson95;
+  const validInterval =
+    Array.isArray(interval) &&
+    interval.length === 2 &&
+    interval.every(
+      (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1,
+    ) &&
+    interval[0] <= interval[1];
+  const counts = data.metrics.confusion_matrix;
+  return (
+    <section
+      lang="id"
+      className="baseline-context"
+      aria-labelledby="baseline-context-title"
+    >
+      <h2 id="baseline-context-title">
+        Baca false alarms bersama ketidakpastiannya
+      </h2>
+      <p>
+        {counts ? (
+          <>
+            Baseline menolak{" "}
+            <strong>
+              {counts.false_positives} dari{" "}
+              {counts.false_positives + counts.true_negatives} gambar normal
+              test
+            </strong>{" "}
+            (FPR {pct(data.metrics.false_positive_rate)}).
+          </>
+        ) : (
+          "Confusion counts tidak tersedia."
+        )}{" "}
+        Threshold berasal dari {data.threshold.validation_samples_count} gambar
+        normal validation; P95 bukan jaminan FPR 5% pada data baru.
+      </p>
+      {validInterval ? (
+        <>
+          <p>
+            Wilson 95% interval FPR yang tersimpan:{" "}
+            <strong>
+              {pct(interval[0])} sampai {pct(interval[1])}
+            </strong>
+            .
+          </p>
+          <p>
+            <strong>Asumsi sumber:</strong>{" "}
+            {data.uncertainty.assumptions ??
+              "Tidak tercatat; interpretasi interval perlu diperiksa."}
+          </p>
+          <p>
+            Interval ini tidak menyelesaikan ketergantungan komponen fisik atau
+            membuktikan satu penyebab perubahan FPR.
+          </p>
+        </>
+      ) : (
+        <p role="status">
+          Interval ketidakpastian tersimpan tidak tersedia atau tidak valid.
+          Tidak ada nilai pengganti yang dihitung.
+        </p>
+      )}
+      <p>
+        <SourceLink
+          path={
+            data.uncertainty_source ??
+            "independent_review/evidence/uncertainty.json"
+          }
+        >
+          Periksa uncertainty.json reviewer dan semua asumsinya
+        </SourceLink>
+      </p>
+    </section>
   );
 }
 function ConditionDetail({ id }: { id: string }) {
@@ -756,6 +944,15 @@ export function Inspector() {
   return (
     <>
       <h1>Image inspector</h1>
+      {image && (
+        <p>
+          <Link
+            to={`/explain?section=transform&image=${encodeURIComponent(image)}&family=${data?.selected_condition?.family === "gamma" ? "gamma" : data?.selected_condition?.family === "contrast" ? "contrast" : "brightness"}&parameter=${data?.selected_condition?.param ?? 1}`}
+          >
+            Explain the photometric transformation on this image
+          </Link>
+        </p>
+      )}
       <div className="toolbar">
         <label>
           Image ID
@@ -1001,27 +1198,47 @@ function DeltaIntervals({ conditions, rows }) {
 }
 
 export function Review() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const { data, error, reload } = useResource("/review");
-  const [tab, setTab] = useState("findings"),
-    [severity, setSeverity] = useState(""),
-    [q, setQ] = useState("");
-  const [message, setMessage] = useState("");
-  useEffect(() => {
-    const id = params.get("record");
-    if (id) {
-      setQ(id);
-      setTab(
-        data?.proposed_findings?.some((r) => r.finding_id === id)
-          ? "proposed_findings"
-          : data?.proposed_claims?.some((r) => r.claim_id === id)
-            ? "proposed_claims"
-            : data?.claims?.some((r) => r.claim_id === id)
-              ? "claims"
-              : "findings",
-      );
+  const tabs = [
+    "findings",
+    "proposed_findings",
+    "claims",
+    "proposed_claims",
+    "insights",
+    "questions",
+    "responses",
+  ];
+  const id = params.get("record");
+  const inferredTab = data?.proposed_findings?.some((r) => r.finding_id === id)
+    ? "proposed_findings"
+    : data?.proposed_claims?.some((r) => r.claim_id === id)
+      ? "proposed_claims"
+      : data?.claims?.some((r) => r.claim_id === id)
+        ? "claims"
+        : "findings";
+  const tab = tabs.includes(params.get("tab") ?? "")
+    ? params.get("tab")!
+    : inferredTab;
+  const severity = params.get("severity") ?? "";
+  const q = params.get("q") ?? id ?? "";
+  const rows = (data?.[tab] ?? []).filter(
+    (r) =>
+      (!severity || r.severity === severity) &&
+      JSON.stringify(r).toLowerCase().includes(q.toLowerCase()),
+  );
+  function change(key: string, value: string) {
+    const next = new URLSearchParams(params);
+    next.delete("record");
+    next.set("tab", tab);
+    value ? next.set(key, value) : next.delete(key);
+    if (key === "tab") {
+      next.delete("q");
+      next.delete("severity");
     }
-  }, [params.get("record"), data]);
+    setParams(next, { replace: key !== "tab" });
+  }
+  const [message, setMessage] = useState("");
   async function respond(id) {
     const text = window.prompt(
       "Researcher response (the original reviewer verdict remains unchanged)",
@@ -1046,16 +1263,12 @@ export function Review() {
         separate records.
       </p>
       <div className="tabs">
-        {[
-          "findings",
-          "proposed_findings",
-          "claims",
-          "proposed_claims",
-          "insights",
-          "questions",
-          "responses",
-        ].map((t) => (
-          <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
+        {tabs.map((t) => (
+          <button
+            key={t}
+            aria-pressed={tab === t}
+            onClick={() => change("tab", t)}
+          >
             {t}
           </button>
         ))}
@@ -1063,13 +1276,13 @@ export function Review() {
       <div className="toolbar">
         <label>
           Search review
-          <input value={q} onChange={(e) => setQ(e.target.value)} />
+          <input value={q} onChange={(e) => change("q", e.target.value)} />
         </label>
         <label>
           Severity
           <select
             value={severity}
-            onChange={(e) => setSeverity(e.target.value)}
+            onChange={(e) => change("severity", e.target.value)}
           >
             <option value="">All severities</option>
             {[
@@ -1086,47 +1299,52 @@ export function Review() {
       </div>
       {message && <p role="status">{message}</p>}
       <State data={data} error={error}>
-        {data?.[tab]
-          ?.filter(
-            (r) =>
-              (!severity || r.severity === severity) &&
-              JSON.stringify(r).toLowerCase().includes(q.toLowerCase()),
-          )
-          .map((r, i) => (
-            <Details
-              key={i}
-              title={
-                <>
-                  {r.finding_id ?? r.claim_id ?? r.insight_id ?? r.qa_id}{" "}
-                  {r.severity && (
-                    <span className="status-label">{r.severity}</span>
-                  )}{" "}
-                  {r.title ??
-                    r.original_claim ??
-                    r.statement ??
-                    r.question ??
-                    r.response_text}
-                </>
-              }
-            >
-              <Fields
-                record={r}
-                keys={Object.keys(r).filter((k) => k !== "title")}
-              />
-              {["findings", "proposed_findings"].includes(tab) && (
-                <button onClick={() => respond(r.finding_id)}>
-                  Add researcher response
-                </button>
-              )}
-            </Details>
-          ))}
+        <p className="muted" role="status">
+          {rows.length} matching records
+        </p>
+        {rows.length === 0 && (
+          <p className="empty">
+            No matching review records.{" "}
+            <button onClick={() => setParams({ tab }, { replace: true })}>
+              Reset review filters
+            </button>
+          </p>
+        )}
+        {rows.map((r, i) => (
+          <Details
+            key={i}
+            title={
+              <>
+                {r.finding_id ?? r.claim_id ?? r.insight_id ?? r.qa_id}{" "}
+                {r.severity && (
+                  <span className="status-label">{r.severity}</span>
+                )}{" "}
+                {r.title ??
+                  r.original_claim ??
+                  r.statement ??
+                  r.question ??
+                  r.response_text}
+              </>
+            }
+          >
+            <Fields
+              record={r}
+              keys={Object.keys(r).filter((k) => k !== "title")}
+            />
+            {["findings", "proposed_findings"].includes(tab) && (
+              <button onClick={() => respond(r.finding_id)}>
+                Add researcher response
+              </button>
+            )}
+          </Details>
+        ))}
       </State>
     </>
   );
 }
 
 export function Knowledge({ kind }: { kind: string }) {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const endpoints = {
     theory: ["/theory", "concepts"],
     methodology: ["/methodology", "stages"],
@@ -1140,10 +1358,35 @@ export function Knowledge({ kind }: { kind: string }) {
   useEffect(() => {
     setQ(params.get("q") ?? "");
   }, [params.get("q")]);
-  const [level, setLevel] = useState("level1_conceptual");
+  const requestedLevel = params.get("level") ?? "level1_conceptual";
+  const level = [
+    "level1_conceptual",
+    "level2_mathematical",
+    "level3_implementation",
+  ].includes(requestedLevel)
+    ? requestedLevel
+    : "level1_conceptual";
+  const rows = (data?.[key] ?? []).filter((r) =>
+    JSON.stringify(r).toLowerCase().includes(q.toLowerCase()),
+  );
   return (
     <>
       <h1>{kind[0].toUpperCase() + kind.slice(1)}</h1>
+      {["theory", "methodology", "experiments"].includes(kind) && (
+        <p>
+          <Link
+            to={
+              kind === "experiments"
+                ? "/explain?section=flow&flow=research"
+                : kind === "methodology"
+                  ? "/explain?section=flow&flow=patchcore"
+                  : "/explain?section=compare"
+            }
+          >
+            Explore the methods step by step
+          </Link>
+        </p>
+      )}
       {kind === "experiments" && <ExperimentProposals />}
       <div className="toolbar">
         <label>
@@ -1153,7 +1396,15 @@ export function Knowledge({ kind }: { kind: string }) {
         {kind === "theory" && (
           <label>
             Explanation level
-            <select value={level} onChange={(e) => setLevel(e.target.value)}>
+            <select
+              value={level}
+              onChange={(e) => {
+                const next = new URLSearchParams(params);
+                next.set("level", e.target.value);
+                next.set("q", q);
+                setParams(next);
+              }}
+            >
               <option value="level1_conceptual">Conceptual</option>
               <option value="level2_mathematical">Mathematical</option>
               <option value="level3_implementation">
@@ -1165,110 +1416,107 @@ export function Knowledge({ kind }: { kind: string }) {
       </div>
       <State data={data} error={error}>
         {editStatus && <p role="status">{editStatus}</p>}
+        <p className="muted" role="status">
+          {rows.length} matching records
+        </p>
+        {rows.length === 0 && (
+          <p className="empty">
+            No matching {kind} records.{" "}
+            <button
+              onClick={() => {
+                setQ("");
+                const next = new URLSearchParams(params);
+                next.delete("q");
+                setParams(next, { replace: true });
+              }}
+            >
+              Reset {kind} search
+            </button>
+          </p>
+        )}
         {kind === "methodology" && data && (
-          <nav className="pipeline" aria-label="Methodology stages">
-            {data.stages
-              .filter((r) =>
-                JSON.stringify(r).toLowerCase().includes(q.toLowerCase()),
-              )
-              .map((r) => (
+          <MethodologyFlow
+            stages={rows}
+            params={params}
+            setParams={setParams}
+          />
+        )}
+        {rows.map((r) => (
+          <Details
+            id={kind === "methodology" ? "method-stage-" + r.id : undefined}
+            key={r.id ?? r.experiment_id}
+            title={
+              <>
+                {r.experiment_id ?? r.stage_order ?? ""} {r.title}
+              </>
+            }
+            open={kind === "methodology"}
+          >
+            {kind === "theory" ? (
+              <>
+                <p>{r[level]}</p>
                 <button
-                  key={r.id}
-                  onClick={() => {
-                    const target = document.getElementById(
-                      "method-stage-" + r.id,
-                    ) as HTMLDetailsElement;
-                    if (target) {
-                      target.open = true;
-                      target.scrollIntoView({ block: "start" });
+                  onClick={async () => {
+                    const value = window.prompt(
+                      "Edit this explanation. Original scientific evidence remains unchanged.",
+                      r[level],
+                    );
+                    if (value === null) return;
+                    try {
+                      await api("/theory/" + r.id, "PATCH", {
+                        expected_revision: r.current_revision,
+                        [level]: value,
+                      });
+                      reload();
+                      setEditStatus("Explanation saved as a new revision.");
+                    } catch (e) {
+                      setEditStatus(e.message);
                     }
                   }}
                 >
-                  {r.stage_order}. {r.title}
+                  Edit selected explanation
                 </button>
-              ))}
-          </nav>
-        )}
-        {data?.[key]
-          ?.filter((r) =>
-            JSON.stringify(r).toLowerCase().includes(q.toLowerCase()),
-          )
-          .map((r) => (
-            <Details
-              id={kind === "methodology" ? "method-stage-" + r.id : undefined}
-              key={r.id ?? r.experiment_id}
-              title={
-                <>
-                  {r.experiment_id ?? r.stage_order ?? ""} {r.title}
-                </>
-              }
-              open={kind === "methodology"}
-            >
-              {kind === "theory" ? (
-                <>
-                  <p>{r[level]}</p>
-                  <button
-                    onClick={async () => {
-                      const value = window.prompt(
-                        "Edit this explanation. Original scientific evidence remains unchanged.",
-                        r[level],
-                      );
-                      if (value === null) return;
-                      try {
-                        await api("/theory/" + r.id, "PATCH", {
-                          expected_revision: r.current_revision,
-                          [level]: value,
-                        });
-                        reload();
-                        setEditStatus("Explanation saved as a new revision.");
-                      } catch (e) {
-                        setEditStatus(e.message);
+                {level === "level2_mathematical" &&
+                  r.equations?.map((eq, i) => (
+                    <Equation
+                      key={i}
+                      value={
+                        typeof eq === "string"
+                          ? eq
+                          : (eq.latex ?? JSON.stringify(eq))
                       }
-                    }}
-                  >
-                    Edit selected explanation
-                  </button>
-                  {level === "level2_mathematical" &&
-                    r.equations?.map((eq, i) => (
-                      <Equation
-                        key={i}
-                        value={
-                          typeof eq === "string"
-                            ? eq
-                            : (eq.latex ?? JSON.stringify(eq))
-                        }
-                      />
-                    ))}
-                  <Fields
-                    record={r}
-                    keys={["code_references", "limitations_note"]}
-                  />
-                  <div className="toolbar">
-                    {r.code_references?.map((ref, i) => (
-                      <Link
-                        key={i}
-                        to={
-                          "/archives?root=" +
-                          encodeURIComponent(ref.root_id ?? "casting_active") +
-                          "&path=" +
-                          encodeURIComponent(ref.path)
-                        }
-                      >
-                        Read source: {ref.path}
-                      </Link>
-                    ))}
-                  </div>
-                </>
-              ) : (
+                    />
+                  ))}
                 <Fields
                   record={r}
-                  keys={Object.keys(r).filter(
-                    (k) => !["id", "title"].includes(k),
-                  )}
+                  keys={["code_references", "limitations_note"]}
                 />
-              )}
-            </Details>
-          ))}
+                <div className="toolbar">
+                  {r.code_references?.map((ref, i) => (
+                    <Link
+                      key={i}
+                      to={
+                        "/archives?root=" +
+                        encodeURIComponent(ref.root_id ?? "casting_active") +
+                        "&path=" +
+                        encodeURIComponent(ref.path)
+                      }
+                    >
+                      Read source: {ref.path}
+                    </Link>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <Fields
+                record={r}
+                keys={Object.keys(r).filter(
+                  (k) => !["id", "title"].includes(k),
+                )}
+              />
+            )}
+          </Details>
+        ))}
         {kind === "methodology" && data && (
           <>
             <h2>Original, official and local PatchCore</h2>

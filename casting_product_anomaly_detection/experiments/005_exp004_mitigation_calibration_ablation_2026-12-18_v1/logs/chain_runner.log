@@ -1,0 +1,6 @@
+[2026-12-18T09:29:14.4981489+08:00] chain runner started; waiting for blok1 marker
+[2026-12-18T09:41:45.9187993+08:00] blok1 no longer writing; continuing anyway
+[2026-12-18T09:41:45.9245108+08:00] starting blok2
+[2026-12-18T09:42:00.4517540+08:00] blok2 exit code 
+[2026-12-18T09:42:00.4572882+08:00] skipping blok3 because blok2 failed
+[2026-12-18T09:42:00.4613014+08:00] chain runner done

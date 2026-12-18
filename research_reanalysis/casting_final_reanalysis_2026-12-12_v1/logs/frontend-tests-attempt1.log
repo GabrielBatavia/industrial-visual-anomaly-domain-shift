@@ -1,0 +1,54 @@
+
+> lab-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 F:/SkripsiIndo/Lab/frontend
+
+ ❯ src/Reanalysis.test.tsx (3 tests | 3 failed) 11ms
+     × keeps the original threshold distinct from hypothetical changes 7ms
+     × provides an honest empty state and resets pair filters 1ms
+     × handles missing evidence visibly 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/Reanalysis.test.tsx > Final reanalysis viewer > keeps the original threshold distinct from hypothetical changes
+ReferenceError: document is not defined
+ ❯ Proxy.render node_modules/@testing-library/react/dist/pure.js:265:5
+ ❯ src/Reanalysis.test.tsx:15:5
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/Reanalysis.test.tsx > Final reanalysis viewer > provides an honest empty state and resets pair filters
+ReferenceError: document is not defined
+ ❯ Proxy.render node_modules/@testing-library/react/dist/pure.js:265:5
+ ❯ src/Reanalysis.test.tsx:22:5
+     20|   });
+     21|   it('provides an honest empty state and resets pair filters',()=>{
+     22|     render(<MemoryRouter><Reanalysis/></MemoryRouter>);
+       |     ^
+     23|     fireEvent.change(screen.getByRole('combobox',{name:'Reanalysis gro…
+     24|     expect(screen.getByText(/0 of 870 matched/)).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/Reanalysis.test.tsx > Final reanalysis viewer > handles missing evidence visibly
+ReferenceError: document is not defined
+ ❯ Proxy.render node_modules/@testing-library/react/dist/pure.js:265:5
+ ❯ src/Reanalysis.test.tsx:30:5
+     28|   it('handles missing evidence visibly',()=>{
+     29|     resource.mockReturnValue({data:null,error:'Source changed'});
+     30|     render(<MemoryRouter><Reanalysis/></MemoryRouter>);
+       |     ^
+     31|     expect(screen.getByRole('alert').textContent).toContain('Source ch…
+     32|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  3 failed | 23 passed (26)
+   Start at  13:31:59
+   Duration  18.94s (transform 1.53s, setup 0ms, import 9.66s, tests 389ms, environment 65.92s)
+

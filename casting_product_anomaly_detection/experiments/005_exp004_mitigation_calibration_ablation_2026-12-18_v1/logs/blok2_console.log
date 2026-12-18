@@ -1,0 +1,224 @@
+EXP004 BLOK 2 start 2026-12-18T02:31:18Z
+[Mbest] selected=M1_global_zscore_align | M1_global_zscore_align: meanFPR=24.42% maxFPR=100.00% refAUROC=0.99755 | M2_fg_masked_align: meanFPR=45.69% maxFPR=100.00% refAUROC=0.99823 | M3_clahe_controlled: meanFPR=31.24% maxFPR=100.00% refAUROC=0.99248
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 512
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 5000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/5000 vectors selected...
+  Coreset progress: 2000/5000 vectors selected...
+  Coreset progress: 3000/5000 vectors selected...
+  Coreset progress: 4000/5000 vectors selected...
+  Coreset progress: 5000/5000 vectors selected...
+Memory bank ready! Stored 5000 nominal anchor vectors in cuda.
+[A1_M0_layer2_K5000] bank built in 43.9s dim=512 K=5000 base=M0_baseline_frozen
+[A1_M0_layer2_K5000] val done: tau_p95=1.5188351154 fallback=0
+[A1_M0_layer2_K5000] [01/9] reference_1.00     mean=1.83584 min=1.36670 max=2.71957 37.8s | FPR=3.37% FNR=1.79%
+[A1_M0_layer2_K5000] [02/9] brightness_0.60    mean=1.80770 min=1.40314 max=2.67214 39.7s | FPR=8.99% FNR=1.41%
+[A1_M0_layer2_K5000] [03/9] brightness_1.10    mean=1.91948 min=1.39185 max=2.74743 38.6s | FPR=53.93% FNR=1.02%
+[A1_M0_layer2_K5000] [04/9] brightness_1.25    mean=2.17669 min=1.50263 max=2.81938 38.8s | FPR=98.88% FNR=0.00%
+[A1_M0_layer2_K5000] [05/9] gamma_0.70         mean=1.79997 min=1.37357 max=2.61478 51.0s | FPR=0.00% FNR=2.30%
+[A1_M0_layer2_K5000] [06/9] gamma_1.40         mean=1.88026 min=1.41246 max=2.82888 51.1s | FPR=12.36% FNR=1.02%
+[A1_M0_layer2_K5000] [07/9] contrast_0.85      mean=1.79469 min=1.35886 max=2.65877 43.3s | FPR=0.00% FNR=2.69%
+[A1_M0_layer2_K5000] [08/9] contrast_1.15      mean=1.93889 min=1.48156 max=2.78042 41.3s | FPR=88.76% FNR=0.00%
+[A1_M0_layer2_K5000] [09/9] contrast_1.30      mean=2.12364 min=1.69865 max=2.84880 41.6s | FPR=100.00% FNR=0.00%
+[A1_M0_layer2_K5000] DONE total=430.2s (train 43.9s, test 383.3s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1024
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 5000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/5000 vectors selected...
+  Coreset progress: 2000/5000 vectors selected...
+  Coreset progress: 3000/5000 vectors selected...
+  Coreset progress: 4000/5000 vectors selected...
+  Coreset progress: 5000/5000 vectors selected...
+Memory bank ready! Stored 5000 nominal anchor vectors in cuda.
+[A2_M0_layer3_K5000] bank built in 43.7s dim=1024 K=5000 base=M0_baseline_frozen
+[A2_M0_layer3_K5000] val done: tau_p95=1.9259892344 fallback=0
+[A2_M0_layer3_K5000] [01/9] reference_1.00     mean=2.39231 min=1.59213 max=3.69731 40.6s | FPR=3.37% FNR=3.07%
+[A2_M0_layer3_K5000] [02/9] brightness_0.60    mean=2.41230 min=1.69407 max=3.76213 39.1s | FPR=8.99% FNR=0.77%
+[A2_M0_layer3_K5000] [03/9] brightness_1.10    mean=2.42629 min=1.61261 max=3.74924 38.4s | FPR=23.60% FNR=2.18%
+[A2_M0_layer3_K5000] [04/9] brightness_1.25    mean=2.55100 min=1.73377 max=3.85309 41.0s | FPR=95.51% FNR=0.13%
+[A2_M0_layer3_K5000] [05/9] gamma_0.70         mean=2.36294 min=1.60975 max=3.68941 49.7s | FPR=2.25% FNR=3.97%
+[A2_M0_layer3_K5000] [06/9] gamma_1.40         mean=2.43568 min=1.64652 max=3.75243 48.6s | FPR=7.87% FNR=1.28%
+[A2_M0_layer3_K5000] [07/9] contrast_0.85      mean=2.36585 min=1.59824 max=3.61986 42.7s | FPR=2.25% FNR=3.07%
+[A2_M0_layer3_K5000] [08/9] contrast_1.15      mean=2.44233 min=1.67812 max=3.75650 43.9s | FPR=7.87% FNR=1.92%
+[A2_M0_layer3_K5000] [09/9] contrast_1.30      mean=2.53020 min=1.78834 max=3.81952 43.5s | FPR=69.66% FNR=0.26%
+[A2_M0_layer3_K5000] DONE total=434.2s (train 43.7s, test 387.5s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1536
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 1000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/1000 vectors selected...
+Memory bank ready! Stored 1000 nominal anchor vectors in cuda.
+[A3_M0_layer23_K1000] bank built in 20.7s dim=1536 K=1000 base=M0_baseline_frozen
+[A3_M0_layer23_K1000] val done: tau_p95=2.8918504596 fallback=0
+[A3_M0_layer23_K1000] [01/9] reference_1.00     mean=3.26244 min=2.64090 max=4.52763 38.2s | FPR=3.37% FNR=10.12%
+[A3_M0_layer23_K1000] [02/9] brightness_0.60    mean=3.24777 min=2.64679 max=4.45192 38.3s | FPR=5.62% FNR=8.07%
+[A3_M0_layer23_K1000] [03/9] brightness_1.10    mean=3.32974 min=2.68932 max=4.59605 37.8s | FPR=42.70% FNR=6.15%
+[A3_M0_layer23_K1000] [04/9] brightness_1.25    mean=3.60852 min=2.82811 max=4.66162 37.7s | FPR=97.75% FNR=0.77%
+[A3_M0_layer23_K1000] [05/9] gamma_0.70         mean=3.21643 min=2.62070 max=4.51692 50.0s | FPR=1.12% FNR=12.80%
+[A3_M0_layer23_K1000] [06/9] gamma_1.40         mean=3.31991 min=2.70475 max=4.52398 49.5s | FPR=7.87% FNR=5.76%
+[A3_M0_layer23_K1000] [07/9] contrast_0.85      mean=3.21312 min=2.58707 max=4.45249 41.5s | FPR=0.00% FNR=11.27%
+[A3_M0_layer23_K1000] [08/9] contrast_1.15      mean=3.35142 min=2.72286 max=4.65717 41.2s | FPR=40.45% FNR=3.71%
+[A3_M0_layer23_K1000] [09/9] contrast_1.30      mean=3.51847 min=2.87639 max=4.82488 41.6s | FPR=98.88% FNR=0.00%
+[A3_M0_layer23_K1000] DONE total=399.4s (train 20.7s, test 375.9s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1536
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 10000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/10000 vectors selected...
+  Coreset progress: 2000/10000 vectors selected...
+  Coreset progress: 3000/10000 vectors selected...
+  Coreset progress: 4000/10000 vectors selected...
+  Coreset progress: 5000/10000 vectors selected...
+  Coreset progress: 6000/10000 vectors selected...
+  Coreset progress: 7000/10000 vectors selected...
+  Coreset progress: 8000/10000 vectors selected...
+  Coreset progress: 9000/10000 vectors selected...
+  Coreset progress: 10000/10000 vectors selected...
+Memory bank ready! Stored 10000 nominal anchor vectors in cuda.
+[A4_M0_layer23_K10000] bank built in 69.9s dim=1536 K=10000 base=M0_baseline_frozen
+[A4_M0_layer23_K10000] val done: tau_p95=2.2776370883 fallback=0
+[A4_M0_layer23_K10000] [01/9] reference_1.00     mean=2.96467 min=1.89794 max=4.46403 51.8s | FPR=6.74% FNR=1.02%
+[A4_M0_layer23_K10000] [02/9] brightness_0.60    mean=2.97433 min=2.08560 max=4.30716 51.2s | FPR=13.48% FNR=0.26%
+[A4_M0_layer23_K10000] [03/9] brightness_1.10    mean=3.04866 min=1.95834 max=4.53275 51.6s | FPR=44.94% FNR=0.64%
+[A4_M0_layer23_K10000] [04/9] brightness_1.25    mean=3.37732 min=2.25173 max=4.60941 51.6s | FPR=98.88% FNR=0.00%
+[A4_M0_layer23_K10000] [05/9] gamma_0.70         mean=2.92079 min=1.90818 max=4.43517 62.3s | FPR=5.62% FNR=1.41%
+[A4_M0_layer23_K10000] [06/9] gamma_1.40         mean=3.02851 min=1.96897 max=4.51661 66.9s | FPR=11.24% FNR=0.64%
+[A4_M0_layer23_K10000] [07/9] contrast_0.85      mean=2.92272 min=1.92427 max=4.33947 60.6s | FPR=3.37% FNR=1.02%
+[A4_M0_layer23_K10000] [08/9] contrast_1.15      mean=3.06278 min=2.09365 max=4.58264 63.6s | FPR=49.44% FNR=0.26%
+[A4_M0_layer23_K10000] [09/9] contrast_1.30      mean=3.23706 min=2.36542 max=4.70245 52.4s | FPR=100.00% FNR=0.00%
+[A4_M0_layer23_K10000] DONE total=586.3s (train 69.9s, test 512.2s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+Checkpoint loaded from F:\SkripsiIndo\casting_product_anomaly_detection\experiments\001_patchcore_baseline\checkpoints\patchcore_model.pt (5000 anchor vectors).
+[A5_M0_b9_K5000] scoring-only reuse bank of M0_baseline_frozen sha=aeeb755bbfa1...
+[A5_M0_b9_K5000] val done: tau_p95=2.1389551044 fallback=0
+[A5_M0_b9_K5000] [01/9] reference_1.00     mean=2.74366 min=1.91662 max=4.17436 44.3s | FPR=12.36% FNR=0.64%
+[A5_M0_b9_K5000] [02/9] brightness_0.60    mean=2.74459 min=1.99990 max=3.95139 44.3s | FPR=44.94% FNR=0.26%
+[A5_M0_b9_K5000] [03/9] brightness_1.10    mean=2.81637 min=1.93935 max=4.20765 44.1s | FPR=49.44% FNR=0.64%
+[A5_M0_b9_K5000] [04/9] brightness_1.25    mean=3.09786 min=2.18387 max=4.38009 44.0s | FPR=100.00% FNR=0.00%
+[A5_M0_b9_K5000] [05/9] gamma_0.70         mean=2.70254 min=1.91911 max=4.07568 53.7s | FPR=8.99% FNR=0.90%
+[A5_M0_b9_K5000] [06/9] gamma_1.40         mean=2.80084 min=1.96202 max=4.29604 48.2s | FPR=21.35% FNR=0.38%
+[A5_M0_b9_K5000] [07/9] contrast_0.85      mean=2.70372 min=1.91050 max=4.09889 43.7s | FPR=6.74% FNR=0.90%
+[A5_M0_b9_K5000] [08/9] contrast_1.15      mean=2.82863 min=2.02055 max=4.22976 44.4s | FPR=79.78% FNR=0.13%
+[A5_M0_b9_K5000] [09/9] contrast_1.30      mean=2.97766 min=2.23797 max=4.33630 44.4s | FPR=100.00% FNR=0.00%
+[A5_M0_b9_K5000] DONE total=416.1s (train 0.0s, test 411.1s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 512
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 5000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/5000 vectors selected...
+  Coreset progress: 2000/5000 vectors selected...
+  Coreset progress: 3000/5000 vectors selected...
+  Coreset progress: 4000/5000 vectors selected...
+  Coreset progress: 5000/5000 vectors selected...
+Memory bank ready! Stored 5000 nominal anchor vectors in cuda.
+[B3_Mbest_layer2_K5000] bank built in 38.9s dim=512 K=5000 base=M1_global_zscore_align
+[B3_Mbest_layer2_K5000] val done: tau_p95=1.5377141714 fallback=0
+[B3_Mbest_layer2_K5000] [01/9] reference_1.00     mean=1.85387 min=1.38215 max=2.79831 48.5s | FPR=3.37% FNR=1.79%
+[B3_Mbest_layer2_K5000] [02/9] brightness_0.60    mean=1.85388 min=1.38215 max=2.79831 40.9s | FPR=3.37% FNR=1.79%
+[B3_Mbest_layer2_K5000] [03/9] brightness_1.10    mean=1.86667 min=1.38099 max=2.80594 45.2s | FPR=28.09% FNR=1.66%
+[B3_Mbest_layer2_K5000] [04/9] brightness_1.25    mean=1.94266 min=1.44179 max=2.82830 47.7s | FPR=97.75% FNR=0.00%
+[B3_Mbest_layer2_K5000] [05/9] gamma_0.70         mean=1.83557 min=1.40704 max=2.78846 64.7s | FPR=10.11% FNR=1.79%
+[B3_Mbest_layer2_K5000] [06/9] gamma_1.40         mean=1.91532 min=1.39385 max=2.80459 62.8s | FPR=6.74% FNR=1.15%
+[B3_Mbest_layer2_K5000] [07/9] contrast_0.85      mean=1.85387 min=1.38215 max=2.79831 51.6s | FPR=3.37% FNR=1.79%
+[B3_Mbest_layer2_K5000] [08/9] contrast_1.15      mean=1.86563 min=1.39857 max=2.79542 54.0s | FPR=21.35% FNR=1.41%
+[B3_Mbest_layer2_K5000] [09/9] contrast_1.30      mean=1.94128 min=1.46685 max=2.82769 51.3s | FPR=93.26% FNR=0.00%
+[B3_Mbest_layer2_K5000] DONE total=509.1s (train 38.9s, test 466.9s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1024
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 5000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/5000 vectors selected...
+  Coreset progress: 2000/5000 vectors selected...
+  Coreset progress: 3000/5000 vectors selected...
+  Coreset progress: 4000/5000 vectors selected...
+  Coreset progress: 5000/5000 vectors selected...
+Memory bank ready! Stored 5000 nominal anchor vectors in cuda.
+[B4_Mbest_layer3_K5000] bank built in 46.6s dim=1024 K=5000 base=M1_global_zscore_align
+[B4_Mbest_layer3_K5000] val done: tau_p95=1.8974489927 fallback=0
+[B4_Mbest_layer3_K5000] [01/9] reference_1.00     mean=2.39655 min=1.61773 max=3.73953 50.7s | FPR=1.12% FNR=1.79%
+[B4_Mbest_layer3_K5000] [02/9] brightness_0.60    mean=2.39655 min=1.61773 max=3.73953 48.5s | FPR=1.12% FNR=1.79%
+[B4_Mbest_layer3_K5000] [03/9] brightness_1.10    mean=2.40644 min=1.61642 max=3.73385 49.9s | FPR=14.61% FNR=2.18%
+[B4_Mbest_layer3_K5000] [04/9] brightness_1.25    mean=2.50502 min=1.66822 max=3.80380 49.2s | FPR=97.75% FNR=0.13%
+[B4_Mbest_layer3_K5000] [05/9] gamma_0.70         mean=2.38425 min=1.62664 max=3.78675 60.9s | FPR=1.12% FNR=2.56%
+[B4_Mbest_layer3_K5000] [06/9] gamma_1.40         mean=2.42689 min=1.65089 max=3.69609 62.5s | FPR=10.11% FNR=0.64%
+[B4_Mbest_layer3_K5000] [07/9] contrast_0.85      mean=2.39655 min=1.61773 max=3.73953 53.3s | FPR=1.12% FNR=1.79%
+[B4_Mbest_layer3_K5000] [08/9] contrast_1.15      mean=2.40540 min=1.62505 max=3.74526 53.0s | FPR=7.87% FNR=1.41%
+[B4_Mbest_layer3_K5000] [09/9] contrast_1.30      mean=2.47841 min=1.71017 max=3.73645 55.3s | FPR=82.02% FNR=0.26%
+[B4_Mbest_layer3_K5000] DONE total=534.2s (train 46.6s, test 483.4s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1536
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 1000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/1000 vectors selected...
+Memory bank ready! Stored 1000 nominal anchor vectors in cuda.
+[B5_Mbest_layer23_K1000] bank built in 29.0s dim=1536 K=1000 base=M1_global_zscore_align
+[B5_Mbest_layer23_K1000] val done: tau_p95=2.8594376445 fallback=0
+[B5_Mbest_layer23_K1000] [01/9] reference_1.00     mean=3.28731 min=2.63833 max=4.71222 50.3s | FPR=6.74% FNR=3.71%
+[B5_Mbest_layer23_K1000] [02/9] brightness_0.60    mean=3.28732 min=2.63833 max=4.71222 45.8s | FPR=6.74% FNR=3.71%
+[B5_Mbest_layer23_K1000] [03/9] brightness_1.10    mean=3.30448 min=2.63833 max=4.71622 47.0s | FPR=29.21% FNR=3.46%
+[B5_Mbest_layer23_K1000] [04/9] brightness_1.25    mean=3.42569 min=2.65229 max=4.84636 47.3s | FPR=97.75% FNR=0.38%
+[B5_Mbest_layer23_K1000] [05/9] gamma_0.70         mean=3.26497 min=2.64580 max=4.65687 56.2s | FPR=8.99% FNR=5.38%
+[B5_Mbest_layer23_K1000] [06/9] gamma_1.40         mean=3.32968 min=2.68951 max=4.74807 54.2s | FPR=16.85% FNR=1.92%
+[B5_Mbest_layer23_K1000] [07/9] contrast_0.85      mean=3.28731 min=2.63833 max=4.71222 45.6s | FPR=6.74% FNR=3.71%
+[B5_Mbest_layer23_K1000] [08/9] contrast_1.15      mean=3.30069 min=2.66029 max=4.70976 45.9s | FPR=22.47% FNR=3.46%
+[B5_Mbest_layer23_K1000] [09/9] contrast_1.30      mean=3.37673 min=2.75946 max=4.76249 48.6s | FPR=87.64% FNR=0.26%
+[B5_Mbest_layer23_K1000] DONE total=473.9s (train 29.0s, test 440.9s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+
+--- Constructing Memory Bank from Normal Images (device: cuda) ---
+Extracted raw memory bank: 358400 patches, feature dim: 1536
+Patch feature spatial grid: 32x32 = 1024 patches/image
+Subsampling memory bank via Minimax Greedy Coreset: 358400 -> 10000 anchors (ratio: 0.10, dim_red: 128)...
+  Coreset progress: 1000/10000 vectors selected...
+  Coreset progress: 2000/10000 vectors selected...
+  Coreset progress: 3000/10000 vectors selected...
+  Coreset progress: 4000/10000 vectors selected...
+  Coreset progress: 5000/10000 vectors selected...
+  Coreset progress: 6000/10000 vectors selected...
+  Coreset progress: 7000/10000 vectors selected...
+  Coreset progress: 8000/10000 vectors selected...
+  Coreset progress: 9000/10000 vectors selected...
+  Coreset progress: 10000/10000 vectors selected...
+Memory bank ready! Stored 10000 nominal anchor vectors in cuda.
+[B6_Mbest_layer23_K10000] bank built in 84.2s dim=1536 K=10000 base=M1_global_zscore_align
+[B6_Mbest_layer23_K10000] val done: tau_p95=2.2792933702 fallback=0
+[B6_Mbest_layer23_K10000] [01/9] reference_1.00     mean=2.97918 min=1.93769 max=4.47610 61.7s | FPR=2.25% FNR=0.77%
+[B6_Mbest_layer23_K10000] [02/9] brightness_0.60    mean=2.97918 min=1.93769 max=4.47610 60.4s | FPR=2.25% FNR=0.77%
+[B6_Mbest_layer23_K10000] [03/9] brightness_1.10    mean=3.00089 min=1.93799 max=4.47619 60.4s | FPR=33.71% FNR=0.77%
+[B6_Mbest_layer23_K10000] [04/9] brightness_1.25    mean=3.15010 min=2.18935 max=4.59845 60.8s | FPR=96.63% FNR=0.00%
+[B6_Mbest_layer23_K10000] [05/9] gamma_0.70         mean=2.96010 min=1.96535 max=4.48965 70.8s | FPR=5.62% FNR=1.54%
+[B6_Mbest_layer23_K10000] [06/9] gamma_1.40         mean=3.03722 min=1.98899 max=4.50880 71.4s | FPR=10.11% FNR=0.51%
+[B6_Mbest_layer23_K10000] [07/9] contrast_0.85      mean=2.97918 min=1.93769 max=4.47610 66.0s | FPR=2.25% FNR=0.77%
+[B6_Mbest_layer23_K10000] [08/9] contrast_1.15      mean=2.99669 min=1.94010 max=4.47581 62.5s | FPR=16.85% FNR=0.77%
+[B6_Mbest_layer23_K10000] [09/9] contrast_1.30      mean=3.09808 min=2.03723 max=4.52482 61.5s | FPR=93.26% FNR=0.00%
+[B6_Mbest_layer23_K10000] DONE total=664.9s (train 84.2s, test 575.6s)
+Initializing wide_resnet50_2 backbone with ImageNet-1K weights...
+[B2_Mbest_b9_K5000] scoring-only reuse bank of M1_global_zscore_align sha=043808395fd3...
+[B2_Mbest_b9_K5000] val done: tau_p95=2.2099361777 fallback=0
+[B2_Mbest_b9_K5000] [01/9] reference_1.00     mean=2.76123 min=1.95467 max=4.25849 56.7s | FPR=3.37% FNR=1.02%
+[B2_Mbest_b9_K5000] [02/9] brightness_0.60    mean=2.76124 min=1.95467 max=4.25849 62.1s | FPR=3.37% FNR=1.02%
+[B2_Mbest_b9_K5000] [03/9] brightness_1.10    mean=2.78024 min=1.95351 max=4.25864 54.7s | FPR=30.34% FNR=1.02%
+[B2_Mbest_b9_K5000] [04/9] brightness_1.25    mean=2.91009 min=2.05009 max=4.36958 50.3s | FPR=97.75% FNR=0.00%
+[B2_Mbest_b9_K5000] [05/9] gamma_0.70         mean=2.74271 min=1.97479 max=4.19051 60.0s | FPR=4.49% FNR=1.92%
+[B2_Mbest_b9_K5000] [06/9] gamma_1.40         mean=2.81216 min=2.00081 max=4.28928 64.1s | FPR=10.11% FNR=0.77%
+[B2_Mbest_b9_K5000] [07/9] contrast_0.85      mean=2.76123 min=1.95467 max=4.25849 54.1s | FPR=3.37% FNR=1.02%
+[B2_Mbest_b9_K5000] [08/9] contrast_1.15      mean=2.77463 min=1.96297 max=4.25812 51.5s | FPR=16.85% FNR=0.77%
+[B2_Mbest_b9_K5000] [09/9] contrast_1.30      mean=2.86557 min=2.02747 max=4.30432 56.0s | FPR=93.26% FNR=0.00%
+[B2_Mbest_b9_K5000] DONE total=515.1s (train 0.0s, test 509.6s)
+EXP004 BLOK 2 finished in 4968.8s

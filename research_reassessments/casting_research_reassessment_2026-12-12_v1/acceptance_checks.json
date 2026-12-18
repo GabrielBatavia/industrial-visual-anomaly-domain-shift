@@ -1,0 +1,10 @@
+{
+  "required_reports": 16,
+  "missing_reports": [],
+  "broken_document_links": [],
+  "unexpected_preservation_changes": [],
+  "missing_preserved_files": [],
+  "expensive_experiments_launched": false,
+  "ui_source_changed": false,
+  "verdict": "REFINE SUBSTANTIALLY"
+}

@@ -1,0 +1,90 @@
+Traceback (most recent call last):
+  File "F:\SkripsiIndo\research_reanalysis\casting_final_reanalysis_2026-12-12_v1\browser_verify.py", line 57, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\SkripsiIndo\research_reanalysis\casting_final_reanalysis_2026-12-12_v1\browser_verify.py", line 13, in main
+    expect(page.get_by_role('heading',name='Final Research Reanalysis',exact=True)).to_be_visible()
+  File "F:\SkripsiIndo\Lab\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 14844, in to_be_visible
+    self._sync(
+  File "F:\SkripsiIndo\Lab\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "F:\SkripsiIndo\Lab\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+  File "F:\SkripsiIndo\Lab\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "F:\SkripsiIndo\Lab\.venv\Lib\site-packages\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" get_by_role("heading", name="Final Research Reanalysis", exact=True) with timeout 5000ms
+  - waiting for get_by_role("heading", name="Final Research Reanalysis", exact=True)
+
+Aria snapshot:
+- complementary:
+  - link "Lab Personal Research Workspace":
+    - /url: /
+  - button "Collapse sidebar"
+  - button "Search workspace Ctrl K"
+  - navigation "Main navigation":
+    - heading "Workspace" [level=2]
+    - link "Overview":
+      - /url: /
+    - link "Study guide":
+      - /url: /study
+    - link "Research journey":
+      - /url: /journey
+    - link "Research pages":
+      - /url: /pages
+    - heading "Laboratory" [level=2]
+    - link "Live lab":
+      - /url: /live
+    - link "Agent sessions":
+      - /url: /sessions
+    - link "Terminal logs":
+      - /url: /logs
+    - link "System resources":
+      - /url: /resources
+    - heading "Scientific research" [level=2]
+    - link "Dataset":
+      - /url: /dataset
+    - link "Theory":
+      - /url: /theory
+    - link "Explain the research":
+      - /url: /explain
+    - link "Methodology":
+      - /url: /methodology
+    - link "Literature":
+      - /url: /literature
+    - link "Experiments":
+      - /url: /experiments
+    - link "Results":
+      - /url: /results
+    - link "Final Research Reanalysis":
+      - /url: /reanalysis
+    - link "Image inspector":
+      - /url: /inspector
+    - link "Scientific review":
+      - /url: /review
+    - link "Research decisions":
+      - /url: /decisions
+    - heading "Academic" [level=2]
+    - link "Presentation studio":
+      - /url: /presentations
+    - link "Supervisor meetings":
+      - /url: /meetings
+    - link "Documents and archives":
+      - /url: /archives
+    - heading "Settings" [level=2]
+    - link "Settings and integration":
+      - /url: /settings
+  - text: Single project � Localhost only Monitoring mode
+- banner:
+  - button "Collapse sidebar" [expanded]
+  - link "Lab":
+    - /url: /
+  - text: / Final Research Reanalysis Protected research � Read only
+- main:
+  - status: Loading research evidence�

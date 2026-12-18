@@ -1,0 +1,65 @@
+{
+  "test": "smoke_test_exp004",
+  "created_utc": "2026-12-18T01:13:51Z",
+  "evaluation_label": "Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set",
+  "status": "PASSED",
+  "checks": {
+    "cuda_available": true,
+    "n_val": true,
+    "n_test": true,
+    "m0_memory_bank_sha256_matches_exp001": true,
+    "flex_concat_matches_patchcore": true,
+    "m0_tau_matches_frozen_within_1e-6": true,
+    "val_scores_float64": true,
+    "m0_val_matches_exp001_csv": true,
+    "vram_peak_reserved_below_4096_mib": true,
+    "m0_reproduces_exp003_reference_no_flips": true,
+    "m0_reproduces_exp003_reference_max_diff_le_1e-4": true,
+    "m0_reproduces_exp001_predictions_no_flips": true,
+    "coreset_determinism_seed42_bitwise": true,
+    "blok2_decision_matches_config": true,
+    "all_passed": true
+  },
+  "details": {
+    "exp001_checkpoint_sha256": "78bd69899967330ea24dce9366a858022adeb7439f51430cf1a0499a3f7f9a8c",
+    "config_sha256": "970f3042e71cabc85cba05f9ab1d34d50d44b98d0d4f3f74b06108761c0a6a48",
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "m0_memory_bank_sha256": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31",
+    "m0_expected_bank_sha256": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31",
+    "m0_bank_shape": [
+      5000,
+      1536
+    ],
+    "vram_after_m0_load_mib": 295.1,
+    "flex_vs_patchcore_concat_max_abs_diff": 0.0,
+    "m0_val_scores_dtype": "float64",
+    "m0_tau_recomputed": 2.3677060484886168,
+    "tau_frozen_reference": 2.3677060484886168,
+    "m0_tau_abs_diff": 0.0,
+    "m0_val_max_abs_diff_vs_exp001_rounded5": 0.0,
+    "vram_peak_allocated_mib_smoke": 1207.1,
+    "vram_peak_reserved_mib_smoke": 2026.0,
+    "seconds_val_80": 2.55,
+    "seconds_reference_870": 34.09,
+    "m0_reference_max_abs_diff_vs_exp003_rounded6": 4.989776609676255e-07,
+    "m0_reference_flips_vs_exp003": 0,
+    "m0_reference_max_abs_diff_vs_exp001_predictions": 0.0,
+    "m0_reference_flips_vs_exp001_predictions": 0,
+    "coreset_determinism_subset": "24 train images, K=300, M1, seed=42, two independent fits",
+    "coreset_hashes": [
+      "a6f027e0a649b107e9239c38b6e166aae914f963aab9ae9a33ee41d655528992",
+      "a6f027e0a649b107e9239c38b6e166aae914f963aab9ae9a33ee41d655528992"
+    ],
+    "estimate": {
+      "seconds_per_condition_m0": 34.09,
+      "estimated_seconds_15_conditions_one_variant": 511.4,
+      "threshold_full15_seconds_per_variant": 240,
+      "blok2_decision_from_smoke": "nine_conditions_locked",
+      "blok2_conditions_in_config": 9,
+      "reference_bank_fit_seconds_exp001_reproB": 33.05,
+      "rough_total_estimate_minutes": 101.6,
+      "rough_total_estimate_note": "Smoke-based rough estimate: 4 variants x 15 conditions (Blok1) + 8 new-bank ablation variants x 9 conditions (Blok2) + 12 bank builds + ~20 min Blok3; excludes analysis."
+    }
+  },
+  "total_seconds": 50.28
+}

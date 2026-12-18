@@ -1,0 +1,37 @@
+# Retrospective final reanalysis protocol
+
+Frozen before new sensitivity outcomes, 12 December 2026 (Asia/Taipei). This is a retrospective specification over an already exposed test set, not prospective preregistration. Its SHA-256 is recorded in the input manifest. No inference, training, bank reconstruction, intervention or test-optimal threshold selection is authorized.
+
+## Question and effects
+
+Does the previously identified separation between ranking and decisions persist under source-calibration, stored-precision and candidate-dependence sensitivity? Primary comparison: brightness_0.60 minus reference_1.00. Primary estimands: delta FPR (report in percentage points) and delta image AUROC. Secondary: FNR, sensitivity, specificity, balanced accuracy, score changes and actual paired transitions. Full secondary inventory: all remaining 13 historical shifted conditions and six Phase 2 controls versus reference, without discarding unfavorable results. Parameters/families retain their historical definitions.
+
+Population: 870 existing test images, 89 normal and 781 defective. Digital views and 1,024 patches per image are not independent samples. Check membership/labels by canonical ID. Model/bank/tau identity is checked against stored manifests and hashes; no new execution verifies historical physical acquisition. Frozen original threshold: 2.3677060484886168; decision is score >= tau.
+
+## Calibration and precision
+
+Reconstruct np.percentile(validation,95,method='linear') and source export conventions before analysis. If all 80 original full-precision validation scores are unavailable, use the five-decimal CSV with a verified round-to-nearest envelope of ±0.000005; mark exact original reconstruction BLOCKED. A later reproduction's scores cannot silently replace original calibration outputs.
+
+Calibration bootstrap: 20,000 image-IID draws of size80, seed2026121201; repeat with seed2026121202 for Monte Carlo endpoint stability and compare four 5,000-draw blocks. Report percentile95% CI and quantile summaries. Conditional on sampled validation images; physical calibration dependence remains unidentifiable. Additional order-statistic95% equal-tail interval for the population0.95 quantile uses Binomial(80,.95), with unbounded endpoints if no finite order statistic supports a bound. Continuous IID assumptions are explicit. No population5% FPR guarantee.
+
+Primary threshold sensitivity domain: closed envelope covering canonical tau, bootstrap95% endpoints, and ±5e-6 validation-rounding uncertainty at those endpoints. Evaluate201 equally spaced thresholds plus canonical tau and endpoints. Secondary domain: complete validation minimum–maximum with201 equally spaced values plus tau. Both domains depend exclusively on source validation/canonical calibration. All21 conditions are retained. AUROC is computed once per condition and cannot vary with threshold. Additionally inspect all empirical decision steps within the fixed domain to bound the *whole* primary delta-FPR curve (not to choose a threshold). Record extrema only, never deploy/select their locations.
+
+Precision: treat float32 maxima from stored Phase1 grids (and stored control grids) as exact recorded outputs of their execution, not recomputation of CNN features. Compare with historical6-decimal CSV and baseline5-decimal CSV by ID. Audit max absolute error, cross-class ranking discordance, ties, AUROC and decisions. Classify rounded scores as definitely below tau, definitely >=tau or ambiguous under the documented half-unit envelope. Audit alternative rounded-threshold representations separately. Unknown precision is BLOCKED, never assigned arbitrary noise. Paired condition score errors are not independent physical uncertainty.
+
+## Paired and dependence uncertainty
+
+Image bootstrap:10,000 class-stratified paired draws, seed2026121203. Identical bootstrap weights are used across compared conditions and metrics. Percentile95% pointwise intervals, observed effects as point estimates. Finite-sample/near-boundary bootstrap limitations disclosed. Four block endpoint estimates diagnose simulation variability. Exact McNemar supplements binary outcomes within class. Raw primary p-values are descriptive; Holm correction across20 condition comparisons separately for normal and defective classes is also reported. No confirmatory alpha claim, equivalence claim or industrial meaningfulness margin is invented.
+
+Graph definitions are frozen from AUDIT002: strong edges are rows classified exactly 'Strong candidate for repeated capture of the same component'; broad edges are all pHash<=4 reviewed candidates. Rebuild undirected connected components on all1,300 source IDs, including singletons. Preserve transitive chaining, mixed-class and cross-split groups. These are heuristic similarity groups, not serial IDs.
+
+Scenarios: S0 full test/image bootstrap; S1 full test/strong-graph cluster bootstrap; S2 full test/broad-graph cluster bootstrap; S3a remove test images in a strong component connected to any train image/image bootstrap; S3b analogous broad exclusion/image bootstrap; S4a/S4b apply strong/broad cluster bootstrap to their respective retained populations. Exclusion changes population but does not refit or clean the historical bank. Calibration-connected exclusions are not silently added.
+
+Cluster bootstrap:10,000 draws of G test-containing components with replacement from G, seed2026121204 plus scenario index. Include all test members of a drawn group together, across classes when mixed. Do not stratify mixed-label components by class. Compute image-weighted rate ratios and weighted AUC for each draw; denominators may vary. Report invalid single-class draws and omit them from interval computation; if >5% invalid or <20 groups, label interval unreliable and retain counts. Source-image and cluster estimands/weighting assumptions are described separately. Pairing remains intact across conditions. Primary effects get intervals in every scenario; secondary conditions get full observed scenario estimates and image-bootstrap intervals in S0.
+
+## Interpretation and failure rules
+
+Report direction and observed magnitudes at canonical tau and throughout calibration-supported domain; near-zero delta AUROC is not equivalence. If direction changes, CI crosses zero, retention is small, or bounds widen, state sensitivity/inconclusiveness. No approved practical significance margin exists. Robustness to heuristic scenarios does not identify hidden capture dependence. Validation threshold uncertainty, conditional test uncertainty, numerical uncertainty and physical dependence must never be combined into a single production interval. Missing artifacts fail loudly and produce a BLOCKED analysis rather than fabricated substitution. Preserve all negative results and original artifacts.
+
+## Delivery design
+
+Scientific scripts and source-hash checks run offline in the existing root Python environment. After results and software fixtures pass, publish a hash-bound read-only Lab page using existing Plot, DataTable, Notice and layout. Five sections: calibration/sensitivity (hypothetical slider clearly distinct from tau), paired IDs/scores and existing case links, pointwise uncertainty, dependence/retention, claim/source explorer. Reuse current neutral/blue document design. No charts without table equivalents, no new model endpoints, no UI redesign, no commit. This implements the user's detailed approved brief; no new design approval is required.

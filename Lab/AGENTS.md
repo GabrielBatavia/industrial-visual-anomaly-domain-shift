@@ -13,3 +13,8 @@ For software implementation sessions, use Lab Bridge if available and mark harml
 Pages require expected_revision on update. Handle HTTP 409 by preserving the local proposal and fetching the current revision; never silently force overwrite. Scientific blocks store identifiers and metric keys, not independently editable result numbers. Source viewers are read only. Imported reviewer verdicts stay intact; add researcher responses separately.
 
 Run relevant backend, frontend and browser checks listed in README.md. Use non-scientific fixtures; tests keep databases under runtime/tests. Verify protected hashes after work. Record actual commands, results, defects, limitations and next steps in the four continuity files. Do not mark an untested feature complete. Avoid opening private application internals from other agents or scraping their transcripts.
+
+
+## Active research scope, 12 December 2026
+
+Canonical boundary: ../RESEARCH_SCOPE.md and ../RESEARCH_SCOPE_REGISTRY.json. Casting is ACTIVE; local MVTec AD 2 and acoustic tracks are HISTORICAL. The Overview casting heading and Journey historical labels already distinguish them; no UI redesign or route change is needed. This task explicitly authorizes additive governance/navigation documents and preservation backups, without changing protected numerical artifacts or historical reports. Read ../RESEARCH_STATUS.md for the independent review.

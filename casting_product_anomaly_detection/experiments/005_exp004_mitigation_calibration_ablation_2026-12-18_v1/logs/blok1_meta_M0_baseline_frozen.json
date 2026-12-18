@@ -1,0 +1,13 @@
+{
+  "variant_id": "M0_baseline_frozen",
+  "block": "blok1",
+  "checkpoint_path": "experiments/001_patchcore_baseline/checkpoints/patchcore_model.pt",
+  "memory_bank_sha256": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31",
+  "tau_p95_validation_float64": 2.3677060484886168,
+  "val_scores_file": "scores/raw/blok1_M0_baseline_frozen.npz",
+  "train_seconds": 0.0,
+  "test_seconds": 634.73,
+  "total_seconds": 639.01,
+  "created_utc": "2026-12-18T01:25:31Z",
+  "evaluation_label": "Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set"
+}

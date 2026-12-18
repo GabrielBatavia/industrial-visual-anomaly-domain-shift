@@ -15,7 +15,7 @@ router = APIRouter(prefix="/api/results", tags=["results"])
 
 
 def _compute_roc_pr_curves(scores: np.ndarray, labels: np.ndarray) -> Dict[str, Any]:
-    """Compute exact step ROC and PR curves from precomputed scores without ML dependencies."""
+    """Return every distinct saved-score threshold, grouping ties together."""
     if len(scores) == 0 or len(np.unique(labels)) < 2:
         return {"roc": None, "pr": None, "unavailable_reason": "Single-class subset; ROC/PR undefined."}
 
@@ -44,18 +44,9 @@ def _compute_roc_pr_curves(scores: np.ndarray, labels: np.ndarray) -> Dict[str, 
     pr_recall = np.r_[0.0, recall]
     pr_precision = np.r_[1.0, precision]
 
-    # Downsample gracefully for compact chart JSON while preserving endpoints
-    def _thin(arr_x: np.ndarray, arr_y: np.ndarray, max_pts: int = 220) -> tuple[list[float], list[float]]:
-        if len(arr_x) <= max_pts:
-            return [round(float(v), 6) for v in arr_x], [round(float(v), 6) for v in arr_y]
-        idx = np.unique(np.linspace(0, len(arr_x) - 1, max_pts, dtype=int))
-        return [round(float(arr_x[i]), 6) for i in idx], [round(float(arr_y[i]), 6) for i in idx]
-
-    roc_x, roc_y = _thin(fpr, tpr)
-    pr_x, pr_y = _thin(pr_recall, pr_precision)
     return {
-        "roc": {"fpr": roc_x, "tpr": roc_y},
-        "pr": {"recall": pr_x, "precision": pr_y},
+        "roc": {"fpr": fpr.tolist(), "tpr": tpr.tolist()},
+        "pr": {"recall": pr_recall.tolist(), "precision": pr_precision.tolist()},
         "n_pos": pos_total,
         "n_neg": neg_total,
         "min_threshold": float(thresholds.min()),
@@ -68,6 +59,8 @@ def get_exp001_results():
     metrics_json, _ = safe_read_json("casting_active", "experiments/001_patchcore_baseline/metrics.json")
     thresh_json, _ = safe_read_json("casting_active", "experiments/001_patchcore_baseline/threshold.json")
     indep_json, _ = safe_read_json("casting_active", "independent_review/evidence/baseline_independent_metrics.json")
+    uncertainty_source = "independent_review/evidence/uncertainty.json"
+    uncertainty_json, uncertainty_error = safe_read_json("casting_active", uncertainty_source)
     if not isinstance(metrics_json,dict) or not isinstance(thresh_json,dict):
         raise HTTPException(409,"Baseline source metrics or calibration file is missing, invalid or still being written. No substitute values were generated.")
 
@@ -92,6 +85,9 @@ def get_exp001_results():
     return {
         "metrics": metrics_json,
         "independent_metrics": indep_json,
+        "uncertainty": uncertainty_json if isinstance(uncertainty_json, dict) else None,
+        "uncertainty_source": uncertainty_source,
+        "uncertainty_unavailable_reason": None if isinstance(uncertainty_json, dict) else (uncertainty_error or "Saved uncertainty artifact is not a JSON object."),
         "threshold": thresh_json,
         "validation_scores": [dict(r) for r in val_rows],
         "curves": curves,

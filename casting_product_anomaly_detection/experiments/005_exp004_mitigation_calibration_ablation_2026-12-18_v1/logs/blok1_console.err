@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "F:\SkripsiIndo\casting_product_anomaly_detection\scripts\exp004\run_exp004_mitigation.py", line 147, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "F:\SkripsiIndo\casting_product_anomaly_detection\scripts\exp004\run_exp004_mitigation.py", line 134, in main
+    run_variant(vid, cfg, device, test_imgs, y_test, val_imgs, timer)
+  File "F:\SkripsiIndo\casting_product_anomaly_detection\scripts\exp004\run_exp004_mitigation.py", line 91, in run_variant
+    scoring=np.array(scoring), b=np.array(1), layers=np.array(layers), K=np.array(5000),
+                                                              ^^^^^^
+UnboundLocalError: cannot access local variable 'layers' where it is not associated with a value

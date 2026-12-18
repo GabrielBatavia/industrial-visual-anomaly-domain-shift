@@ -97,7 +97,8 @@ def test_security_host_origin_tokens_paths_and_agent_approval(client):
         assert client.get('/api/artifacts/read',params={'root_id':root,'path':path}).status_code==403
     for path in ['/api/execute','/api/kill','/api/train','/api/experiments/start']:
         assert client.post(path,json={}).status_code in {404,405}
-    assert canonicalize_path('D:/SkripsiIndo/casting_product_anomaly_detection')==canonicalize_path(settings.casting_root)
+    # Exercise SUBST resolution without depending on an alias in this Windows session.
+    assert canonicalize_path('D:/SkripsiIndo/casting_product_anomaly_detection',subst_map={'D:':Path('F:/')})==canonicalize_path(settings.casting_root)
 
 
 def test_durable_outbox_duplicate_and_late_delivery(client):

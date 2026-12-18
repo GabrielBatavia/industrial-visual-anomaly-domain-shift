@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": [
+    "Slider updates hypothetical results, keyboard works, original tau reset",
+    "Actual paired normal29 newFP; empty state and reset",
+    "All20 shifted/control conditions retain870 paired IDs",
+    "Reports and21 existing SPA routes remain reachable",
+    "Rendered charts and no global overflow at1440px",
+    "Rendered charts and no global overflow at900px",
+    "Rendered charts and no global overflow at390px"
+  ],
+  "page_errors": []
+}

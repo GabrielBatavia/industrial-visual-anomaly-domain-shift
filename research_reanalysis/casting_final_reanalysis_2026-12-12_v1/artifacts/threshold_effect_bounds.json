@@ -1,0 +1,22 @@
+[
+  {
+    "domain": "calibration95",
+    "lower": 2.329275,
+    "upper": 2.485835,
+    "delta_fpr_min": 0.056179775280898875,
+    "delta_fpr_max": 0.4606741573033708,
+    "all_positive": true,
+    "exact_empirical_step_check": true,
+    "threshold_not_selected": true
+  },
+  {
+    "domain": "validation_support",
+    "lower": 2.12196,
+    "upper": 2.56269,
+    "delta_fpr_min": 0.011235955056179803,
+    "delta_fpr_max": 0.6629213483146068,
+    "all_positive": true,
+    "exact_empirical_step_check": true,
+    "threshold_not_selected": true
+  }
+]

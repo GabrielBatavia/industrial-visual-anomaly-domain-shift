@@ -1,0 +1,13 @@
+{
+  "tracked_files": 748,
+  "changed": [
+    "experiments\\visual_patchcore_illumination\\README.md"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "authorized_documentation_changes": [
+    "experiments/visual_patchcore_illumination/README.md"
+  ],
+  "policy": "Full SHA256 of selected scientific text/tables/source/checkpoints/NPZ; excludes environments, original raw media and general Lab runtime. Primary1300 raw files independently checked against manifest.",
+  "no_claim_of_full_disk_hash": true
+}

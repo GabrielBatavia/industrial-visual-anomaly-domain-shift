@@ -1,0 +1,17 @@
+# Interactive scientific explainability
+
+Approved scope: the user's enhancement brief and existing DESIGN.md. Keep the document canvas, Inter, blue accent and quiet interactions. No new assets, hosting, dependencies or model execution. Brainstorming/front-end design guidance is applied within this already specified direction; no new approval loop or git commit is needed.
+
+Add `/explain` with four English sections: method flows, photometric transformations, result interpretation and method comparison. Use query parameters for shareable section/flow/step/condition/image/family/parameter/threshold state. Add contextual links from Results, Methodology, Theory and the existing study guide; preserve the Indonesian guide.
+
+Method flows use clickable numbered stages with actual dependencies and input/output, rationale, limitations and source links. Cover Simplified PatchCore, normal-only fit/calibration/test, EXP003 and EXP001→EXP002→EXP003→review. Diagram dimensions describe documented implementation, not newly extracted features.
+
+Transform controls read an actual registered primary image. Reuse Lab's deterministic transform and PIL resize path. Return original/transformed previews, full-resolution intensity histograms, mapping curve, clipping fractions and mean/SD. Bound parameters and image choices. Label all generated pixels and summaries reconstructed, not experimental inference. Identify whether a matching saved condition exists; arbitrary slider settings never acquire measured scores or heatmaps.
+
+Result interpretation reads one consistent SQLite transaction of saved predictions. Default decisions use the recorded original/shifted labels, not rounded-score rethresholding. Show fixed-threshold class distributions, paired-score scatter, transition Sankey with button/table alternatives, denominators, source AUROC, vulnerable normals and evidence drill-down. Optional threshold exploration derives labels from six-decimal CSV scores and is explicitly exploratory, with no persistence; AUROC remains the source-recorded ranking value. Explain supported conclusions and causal/generalization/calibration limits. No inferential statistics are invented.
+
+Comparison facets distinguish paper, current official code and local implementation, especially patch aggregation, coreset, Euclidean versus squared-L2 scores, and paper density reweighting versus the official default code path. Also compare normal-only detector fitting with supervised binary classification and baseline evaluation with paired robustness analysis. Cite primary sources and protected implementation/review files.
+
+Backend: two read-only endpoints under `/api/explain`: bounded transform reconstruction and condition interpretation. Frontend: focused Explain components/data, existing Plot/State/DataTable. No migration, source-cache rewrite or existing editor changes. New endpoint reads do not solve the separately tracked cache-generation freshness finding AUD-09.
+
+Validation: pixel identity with existing saved-condition preview, histogram counts and formula boundaries, strict clipping versus saturation, source decisions/transitions, exploratory threshold semantics, AUROC independence, API error cases, browser interactions/deep links/keyboard/responsive layouts, existing regression suites and protected-manifest before/after comparison. Preserve the known authorized `run.cmd` discrepancy; require zero new differences, not a false raw-zero report.

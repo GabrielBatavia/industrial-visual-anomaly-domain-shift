@@ -1,0 +1,11 @@
+# Confirmation readiness
+
+Independent physical-casting confirmation is not currently established from available evidence. Repartitioning inspected historical images, excluding candidates or using a derivative annotation set cannot create an untouched holdout.
+
+Minimum additional evidence is a trusted acquisition ledger linking images to actual component serial IDs and capture sessions, with batch/material and camera/exposure/light settings where available; expert review of defect presence/visibility under the target conditions; and a genuinely uninspected evaluation set of disjoint physical components. New collection/acquisition is outside this authorization and requires a documented purpose, overlap/license review and separate approval.
+
+A feasible future strategy is to freeze a development/confirmation protocol before looking at new outcomes. Group all views and transformations of each verified component, assign entire components (and, where possible, acquisition sessions/batches) to development versus held-out evaluation, use only normal development calibration images to set tau, and keep defect test labels out of parameter/threshold selection. Include enough independent normal components for the desired FPR precision, with a justified sample-size calculation; 89 historical normal images are not 89 verified components. Bootstrap at the highest credible acquisition-group level and report component/session denominators.
+
+If physical IDs cannot be recovered, use strong and broad pHash connected components as separate, explicitly heuristic grouping assumptions. Freeze those groupings before any future fitting. Such grouped resplitting would require a newly authorized bank fit and is an exploratory dependence study, not independent confirmation. Do not silently overwrite the old split/bank. Cross-label broad components must be reviewed rather than automatically merged as identical parts.
+
+Until these requirements are met, scientific claims should remain about controlled digital stress tests on the historical dataset and one frozen Simplified PatchCore implementation. Physical-domain robustness, localization accuracy, official PatchCore equivalence and new-algorithm superiority are not established.

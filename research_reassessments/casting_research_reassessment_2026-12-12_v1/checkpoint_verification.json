@@ -1,0 +1,20 @@
+{
+  "path": "casting_product_anomaly_detection\\experiments\\001_patchcore_baseline\\checkpoints\\patchcore_model.pt",
+  "sha256": "78bd69899967330ea24dce9366a858022adeb7439f51430cf1a0499a3f7f9a8c",
+  "memory_shape": [
+    5000,
+    1536
+  ],
+  "memory_bytes_sha256": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31",
+  "metadata_keys": [
+    "backbone_name",
+    "layers",
+    "input_size",
+    "coreset_ratio",
+    "random_seed",
+    "feature_dim",
+    "patch_spatial_shape",
+    "memory_bank"
+  ],
+  "inference_rerun": false
+}

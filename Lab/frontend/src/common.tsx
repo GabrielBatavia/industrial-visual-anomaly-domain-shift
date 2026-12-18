@@ -34,23 +34,25 @@ export async function api(
   return data;
 }
 export function useResource(path: string, interval = 0) {
-  const [data, setData] = useState<any>(null),
-    [error, setError] = useState(""),
-    [version, setVersion] = useState(0);
+  const [result, setResult] = useState<{
+    path: string;
+    data: any;
+    error: string;
+  }>({ path, data: null, error: "" });
+  const [version, setVersion] = useState(0);
   useEffect(() => {
     let active = true;
-    setData(null);
-    setError("");
+    setResult({ path, data: null, error: "" });
     const run = () =>
       api(path)
         .then((d) => {
           if (active) {
-            setData(d);
-            setError("");
+            setResult({ path, data: d, error: "" });
           }
         })
         .catch((e) => {
-          if (active) setError(e.message);
+          if (active)
+            setResult((previous) => ({ ...previous, error: e.message }));
         });
     run();
     const timer = interval ? setInterval(run, interval) : null;
@@ -59,7 +61,12 @@ export function useResource(path: string, interval = 0) {
       if (timer) clearInterval(timer);
     };
   }, [path, version, interval]);
-  return { data, error, reload: () => setVersion((v) => v + 1) };
+  const current = result.path === path ? result : { data: null, error: "" };
+  return {
+    data: current.data,
+    error: current.error,
+    reload: () => setVersion((v) => v + 1),
+  };
 }
 export function State({
   data,

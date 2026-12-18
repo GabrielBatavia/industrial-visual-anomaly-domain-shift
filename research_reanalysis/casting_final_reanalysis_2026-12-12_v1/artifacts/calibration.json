@@ -1,0 +1,86 @@
+{
+  "n": 80,
+  "tau_original": 2.3677060484886168,
+  "quantile_from_csv": 2.367703,
+  "difference_csv_minus_original": -3.0484886166526337e-06,
+  "csv_quantile_rounding_envelope": [
+    2.3676980000000003,
+    2.367708
+  ],
+  "min": 2.12196,
+  "max": 2.56269,
+  "quantiles": {
+    "0": 2.12196,
+    "25": 2.2227,
+    "50": 2.262155,
+    "75": 2.2966325,
+    "90": 2.331004,
+    "95": 2.367703,
+    "97.5": 2.391108749999999,
+    "100": 2.56269
+  },
+  "unique_scores": 80,
+  "ties": 0,
+  "above_tau": 4,
+  "empirical_step": 0.0125,
+  "quantile_zero_based_index": 75.05,
+  "bracketing_order_statistics_1based": [
+    76,
+    77
+  ],
+  "bracketing_values": [
+    2.36756,
+    2.37042
+  ],
+  "bracketing_spacing": 0.0028600000000000847,
+  "bootstrap_B": 20000,
+  "bootstrap_ci95": [
+    2.32928,
+    2.48583
+  ],
+  "bootstrap_repeat_ci95": [
+    2.32928,
+    2.48583
+  ],
+  "mc_endpoint_difference": [
+    0.0,
+    0.0
+  ],
+  "block_ci": [
+    [
+      2.3293635,
+      2.48583
+    ],
+    [
+      2.32928,
+      2.48583
+    ],
+    [
+      2.32928,
+      2.48583
+    ],
+    [
+      2.32928,
+      2.48583
+    ]
+  ],
+  "order_statistic_interval": [
+    2.33095,
+    2.56269
+  ],
+  "order_ranks": [
+    72,
+    80
+  ],
+  "order_statistic_coverage": 0.9650815311091006,
+  "primary_threshold_domain": [
+    2.329275,
+    2.485835
+  ],
+  "secondary_domain": [
+    2.12196,
+    2.56269
+  ],
+  "exact_original_calibration_reconstruction": "BLOCKED: original unrounded80 validation outputs not located; CSV rounded5dp",
+  "assumption": "Image-IID, continuous model for order-stat interval; component identity unknown"
+}

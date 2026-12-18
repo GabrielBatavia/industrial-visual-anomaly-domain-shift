@@ -1,0 +1,7 @@
+{
+  "rows": 13050,
+  "max_saved_score_difference": 0.0,
+  "prediction_mismatches": 0,
+  "inference_rerun": false,
+  "meaning": "Saved CSV consistency, not independent inference reproduction"
+}

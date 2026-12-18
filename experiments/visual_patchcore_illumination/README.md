@@ -66,3 +66,10 @@ experiments/visual_patchcore_illumination/
 # Jalankan pipeline orchestrator:
 & "D:\SkripsiIndo\.venv\Scripts\python.exe" "D:\SkripsiIndo\experiments\visual_patchcore_illumination\src\pilot_orchestrator.py"
 ```
+
+
+## Scope notice, 12 December 2026
+
+**ARCHIVED RESEARCH TRACK — NOT PART OF THE ACTIVE CASTING THESIS**
+
+This local MVTec AD 2 pilot is preserved for reproducibility and research history. Its metrics, objectives, localization and ANOVA analyses are not current casting results. Consult it only on explicit request or for a documented dependency. Reactivation requires a researcher decision. No numerical evidence or experiment configuration was changed. See ../../RESEARCH_SCOPE.md.

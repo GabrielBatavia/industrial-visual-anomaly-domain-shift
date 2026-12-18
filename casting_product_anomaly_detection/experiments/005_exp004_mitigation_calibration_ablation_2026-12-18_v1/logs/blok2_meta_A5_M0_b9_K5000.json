@@ -1,0 +1,22 @@
+{
+  "variant_id": "A5_M0_b9_K5000",
+  "block": "blok2",
+  "kind": "scoring_only",
+  "base_configured": "M0_baseline_frozen",
+  "base_mitigation_effective": "M0_baseline_frozen",
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "feature_dim": 1536,
+  "scoring": "b9_density_reweight",
+  "K": 5000,
+  "tau_p95_validation_float64": 2.1389551043510435,
+  "memory_bank_sha256": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31",
+  "checkpoint_path": "experiments/001_patchcore_baseline/checkpoints/patchcore_model.pt",
+  "train_seconds": 0.0,
+  "test_seconds": 411.12,
+  "total_seconds": 416.08,
+  "created_utc": "2026-12-18T03:09:10Z",
+  "evaluation_label": "Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set"
+}

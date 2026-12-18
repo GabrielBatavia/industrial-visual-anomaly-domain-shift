@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "selection": "5 random normal + 5 random defective test images (numpy default_rng(42)), order fixed",
+  "image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_1863",
+    "casting_512x512_ok_front_cast_ok_0_7342",
+    "casting_512x512_ok_front_cast_ok_0_1392",
+    "casting_512x512_ok_front_cast_ok_0_6390",
+    "casting_512x512_ok_front_cast_ok_0_3465",
+    "casting_512x512_def_front_cast_def_0_5640",
+    "casting_512x512_def_front_cast_def_0_2220",
+    "casting_512x512_def_front_cast_def_0_9435",
+    "casting_512x512_def_front_cast_def_0_5119",
+    "casting_512x512_def_front_cast_def_0_4815"
+  ],
+  "labels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "created_utc": "2026-12-18T04:25:01Z"
+}
