@@ -457,6 +457,49 @@
 
 ---
 
+## Catatan Lanjutan 19 (20 Des 2026, Malam WITA): Usulan Rencana Opsional Opsi #2 `PaDiM-style` vs `Simplified PatchCore`; Status Usulan, Belum Diotorisasi
+
+- **Status dan sifat entri:** ini **bukan keputusan persetujuan** dan tidak mengubah langkah resmi proyek. `ResearcherE` menerbitkan dokumen usulan berjudul **“Rencana opsional Opsi #2 · PaDiM dan Simplified PatchCore”** (Step 1: desain dan teori) sebagai **usulan untuk Prof. Rosa**. Belum ada persetujuan peneliti atau pembimbing, belum ada otorisasi Step 2, dan belum ada eksekusi. Dokumen tersebut menyatakan seluruh kegiatan lanjutan adalah skenario Step 2 yang memerlukan otorisasi eksplisit.
+- **Batas perubahan:** pembuatan dokumen ini tidak mengubah Keputusan Lanjutan 18 (Opsi A untuk `PROPOSAL_SKRIPSI_v1.docx`, naskah `v2.1`, audit QA `LOLOS` `24/24`), tidak membuka kembali fase eksperimen `EXP001`-`EXP006` yang dikunci pada Keputusan Lanjutan 16, dan tidak mengubah bukti numerik terproteksi. `ResearcherE` menyatakan tidak membuka atau menulis berkas di `F:\SkripsiIndo` dan tidak menjalankan model.
+- **Berkas:** `C:\Users\GabrielBatavia\OpenBot\Shared\RENCANA_OPSIONAL_OPSI2_PADIM_2026-12-20.md` (`26.603` byte, SHA-256 `310274C4B9112D91A53C19686D8FB0DA5488CC986A2424B524E5644B1085503B`, terbit `20:06:43` WITA). Salinan transfer otomatis di `Shared\Transfers\generated\0e49a48a-45fe-4eeb-b452-2b05923d507b\` tidak diperlakukan sebagai dokumen kedua.
+
+### 19.1 Isi Usulan Step 1 (Desain dan Teori)
+
+| Aspek | Isi usulan `ResearcherE` |
+| :--- | :--- |
+| **Pertanyaan** | Apakah pergeseran dari skor yang masih mampu mengurutkan citra menjadi keputusan dengan banyak alarm palsu bertahan bila model kenormalan diganti, memakai embedding beku yang sama? Usulan memperluas bukti antar dua aturan skor pada setting casting yang sama. |
+| **Dua lengan pembanding** | **PaDiM-style dengan embedding terkendali** (satu Gaussian per posisi grid, kovarians penuh dengan ridge, jarak Mahalanobis via Cholesky) vs **Simplified PatchCore** \(d=550, K=5.000\) (jarak 1-NN global ke bank coreset). |
+| **Embedding dan fitur** | WideResNet-50-2 dengan bobot ImageNet yang sama, input \(256\times256\) jalur PIL bilinear, layer `layer2+layer3` → 1.536-d → pemilihan 550 kanal sekali dengan seed 42; grid \(32\times32\); agregasi `max` antarpatch; jadikan embedding, indeks kanal, urutan, dtype, mode inferensi, dan waktu masuknya informasi setara untuk kedua lengan. JL 128-d hanya untuk memilih coreset PatchCore. |
+| **Model normal PaDiM-style** | \(\hat\Sigma_q=C_q+\lambda_q I\), dengan usulan awal \(\lambda_q=\max(10^{-6}, 0{,}01\,\mathrm{tr}(C_q)/d)\), \(d=550\), dan \(n=330\) atau 350; faktorisasi Cholesky tanpa ekstraksi invers eksplisit. Ridge dan aturan pemilihan dimensi/kanal harus dibekukan sebelum uji. |
+| **Data dan peran** | `train_350` seluruh 350 normal sebagai basis primer; replikasi internal `train_base_330` sebagai komplemen `train_adapt_20_s42`. Kalibrasi 60 normal dari `val_calib_holdout`; evaluasi pada `Previously Exposed Test Set n=870` (89 normal, 781 defek) dengan ID dan kondisi berpasangan. Pool adaptasi 20 citra hanya untuk cabang adaptasi opsional yang perlu otorisasi dan praregistrasi terpisah. |
+| **Enam kondisi uji** | \(\mathcal C_6=\) `reference_1.00`, `brightness_0.60`, `brightness_1.10`, `brightness_1.25`, `brightness_1.40`, `contrast_1.30`. Tidak ada rotasi tambahan pada desain primer; `b1.10` disebut sebagai kondisi transisi dengan sebagian klip. |
+| **Tiga kebijakan ambang** | Dari 60 normal kalibrasi, \(k=\lceil(n+1)(1-\alpha)\rceil\) → \(k=58\) (p5) dan \(55\) (p10), \(\tau=\mathrm{nextafter}(S_{(k)},+\infty)\). Kebijakan: `T_conf_target` (60 normal pada kondisi target), `T_conf_ref_frozen` (ambang referensi dibekukan ke seluruh C6), `T_conf_joint_C6` (kuantil dari maksimum skor per citra di C6). p5 taraf primer, p10 sensitivitas terkunci. |
+| **Hipotesis utama** | (1) Pada `b0.60`, kenaikan FPR pada ambang referensi beku dibandingkan perubahan AUROC, dengan selisih-atas-selisih dan usulan toleransi ekuivalensi ±0,01 AUROC yang masih perlu disetujui; (2) FNR pada `ROC_diag_oracle_fpr5` di `b1.40`, arah selisih ke referensi, dan FNR/FPR ambang target non-oracle; (3) kelayakan satu ambang \(I_{\mathcal C_6}\) pada empat pasangan \((\alpha,\beta)\) dan kebijakan bersama non-oracle. Kriteria “relatif terjaga” harus dikunci sebelum uji. |
+| **Metrik dan inferensi usulan** | Jumlah FP/FN, FPR (FP/89), FNR (FN/781), AUROC tingkat citra, BA, perubahan poin persentase, partisi kohort, dan CI berpasangan. Usulan 2.000 replika *cluster bootstrap* mengikuti graf identitas citra; keluarga dua endpoint dengan Holm bila uji formal dipakai; McNemar hanya diagnostik. Semua batas ketergantungan dan status statistik deskriptif-bersyarat pada graf proksi dipertahankan. |
+
+- **Estimasi sumber daya (usulan teori, belum diukur):** per basis, faktor Cholesky float32 \(P=1.024, d=550\) sekitar `1.181,64 MiB`, rerata `2,15 MiB`, total faktor+rerata sekitar `1,16 GiB`; anggaran perencanaan `2,0–3,5 GiB` VRAM (gerbang `<4 GiB reserved`), `3–6 GiB` RAM dengan asumsi sistem `16 GiB`, ruang kerja `2–3 GiB` per basis (`5–6 GiB` bebas untuk dua basis), dan durasi `10–25 menit` per pasangan per basis (`20–50 menit` untuk dua basis berurutan) di RTX 3050 Laptop 6 GB. Semua angka adalah estimasi desain yang harus diukur pada uji kelayakan non-uji bila Step 2 diotorisasi.
+- **Cabang opsional yang belum diotorisasi:** M1/adaptasi berpasangan, d=100 sebagai sensitivitas terkunci, `TTA`, cabang adaptasi, atau perluasan klaim pose/lokalisasi. Usulan menekankan tidak memakai label uji, tidak memilih dimensi/seed dari AUROC uji, dan tidak menyebut hasil Step 2 sebelum ada otorisasi serta eksekusi.
+- **Posisi terhadap naskah:** usulan menyatakan v2.1 tetap jawaban atas pertanyaan utama yang sudah diaudit. Perluasan lintas metode hanya dibawa sebagai lembar opsi bila diminta; bila disetujui setelah Sempro dan hasil diperiksa, tempatnya adalah lampiran/subbab eksploratori terpisah dengan status dan rujukan silang sendiri. Opsi A dan angka `EXP001`-`EXP006` tetap menjadi acuan terpisah.
+
+### 19.2 Status Otorisasi dan Langkah Berikutnya
+
+| Hal | Status saat pencatatan (20 Des 2026, 21:00 WITA) |
+| :--- | :--- |
+| Keputusan peneliti/pembimbing atas Opsi #2 | **Belum ada**; dokumen berstatus usulan untuk Prof. Rosa. |
+| Otorisasi Step 2 (implementasi, pelatihan, inferensi, uji) | **Belum ada**; wajib eksplisit dan terpisah bila hendak dijalankan. |
+| Perubahan langkah resmi | **Tidak ada**; Opsi A dan naskah `v2.1` tetap berlaku, `EXP001`-`EXP006` tetap terkunci. |
+| Perubahan berkas di `F:\SkripsiIndo` | **Tidak ada** sejak commit log Keputusan 18 (`3e2d933`, 19:23 WITA) hingga pencatatan ini; satu-satunya perubahan adalah penambahan entri log ini. |
+| Tindak lanjut | Tunggu keputusan peneliti/pembimbing; bila Opsi #2 disetujui, tetapkan protokol, otorisasi, lokasi artefak, dan pembekuan konfigurasi secara terpisah sebelum eksekusi. |
+
+### 19.3 Pencatatan & Integritas
+
+- Entri ini **murni aditif** terhadap isi log sebelum baris peta berkas; baris peta baru untuk usulan Opsi #2 ditambahkan di akhir tabel peta.
+- Backup log sebelum entri: `backup_RESEARCH_DECISION_LOG_03_before_kep19_2026-12-20.md` di folder agen Notulen (`C:\Users\GabrielBatavia\OpenBot\Agents\agent-1ff685b3-32de-4d74-a6aa-c0771ea2252f\`), `92.757` byte, SHA-256 `A79555054F7A460C71C5D01982B7355450E108009A12C5632CF76E508FDB6B17`, identik dengan log sebelum entri.
+- Tidak ada perubahan pada `RESEARCH_STATUS.md`, `RESEARCH_SCOPE_REGISTRY.json`, `PROPOSAL_SKRIPSI_v1.docx`, `docs/thesis_draft_v1/`, kode, konfigurasi, tabel, figur, atau bukti numerik `EXP001`-`EXP006`. Folder `006_exp005_memory_bank_adaptation_v1/scores/` tetap tidak dilacak dan tidak disentuh.
+- **Verifikasi dokumen usulan:** berkas `Shared\RENCANA_OPSIONAL_OPSI2_PADIM_2026-12-20.md` berukuran `26.603` byte dan SHA-256 `310274C4B9112D91A53C19686D8FB0DA5488CC986A2424B524E5644B1085503B`; tidak ada berkas baru lain di `Shared` atau `F:\SkripsiIndo` antara `19:24` dan `21:00` WITA selain salinan transfer otomatis dokumen tersebut. Status ini dicatat dari pembacaan langsung dokumen usulan, bukan sebagai persetujuan.
+
+---
+
 ## Ringkasan Peta Berkas Log & Audit Aktif
 | Kategori | Lokasi Berkas | Ringkasan Isi |
 | :--- | :--- | :--- |
@@ -470,3 +513,4 @@
 | **Hasil, Audit & Penutupan `EXP006`** | `experiments/007_exp006_mechanistic_b4_v1/` (protokol, konfigurasi, manifest, 17 tabel, 4 pasang figur, analisis, log), `C:\Users\GabrielBatavia\OpenBot\Shared\AUDIT_HASIL_EXP006_2026-12-20.md`, `REVIEW_HASIL_EXP006_2026-12-20.md`, `LAPORAN_HASIL_EXP006_2026-12-20.md`, `KONSULTASI_DOSPEM_EXP006_2026-12-20.md`, `NOTULEN_EXP006_SELESAI_2026-12-20.md` | `EXP006` terkunci, dieksekusi penuh, `LOLOS` QA & `DITERIMA` Penguji dengan 7 batasan klaim; Dospem mengunci fase eksperimen `EXP001`-`EXP006` dan mengarahkan integrasi naskah `v2.0`. |
 | **Integrasi Naskah `v2.0` & Audit Akhir** | `docs/thesis_draft_v1/` (7 berkas `v2.0`), `C:\Users\GabrielBatavia\OpenBot\Shared\AUDIT_THESIS_V2_2026-12-20.md`, `CHALLENGE_RESEARCHERE_2026-12-20.md`, `RINGKASAN_PROPOSAL_DAN_V2_2026-12-20.md` | Integrasi `EXP001`-`EXP006` oleh `researcherP`: challenge `ResearcherE`, validasi silang `Penguji`, 7 batasan klaim + 3 catatan QA; audit QA `LOLOS`; prasyarat finalisasi `PROPOSAL_SKRIPSI_v1.docx` (lihat Keputusan Lanjutan 17). |
 | **Revisi Naskah `v2.1`, Opsi A & Audit Putaran 4** | `docs/thesis_draft_v1/` (7 berkas `v2.1`), `C:\Users\GabrielBatavia\OpenBot\Shared\BEDAH_V2_DAN_PAPER_RESEARCHERE_2026-12-20.md`, `ARAHAN_DOSPEM_PUTARAN2_2026-12-20.md`, `TANGGAPAN_PENGUJI_PUTARAN2_2026-12-20.md`, `SINTESIS_V2_1_RESEARCHERE_2026-12-20.md`, `LAPORAN_REVISI_V2_1_2026-12-20.md`, `AUDIT_THESIS_V2_1_2026-12-20.md` | Diskusi imersif 4 putaran: bedah `v2.0` + 8 paper baru (`ResearcherE`), debat `Dospem`/`Penguji`, sintesis `v2.1`, eksekusi `researcherP`; audit QA `LOLOS` `24/24` sitasi. Peneliti menetapkan **Opsi A** (`PROPOSAL_SKRIPSI_v1.docx` tetap prospektif). |
+| **Usulan Opsi #2 `PaDiM-style` vs `Simplified PatchCore` (belum disetujui)** | `C:\Users\GabrielBatavia\OpenBot\Shared\RENCANA_OPSIONAL_OPSI2_PADIM_2026-12-20.md` | Usulan Step 1 desain/teori `ResearcherE` untuk Prof. Rosa: embedding beku sama, Gaussian per posisi + ridge/Cholesky vs 1-NN global PatchCore \(d=550, K=5.000\); enam kondisi C6, tiga kebijakan ambang dari 60 normal kalibrasi, dan estimasi sumber daya. **Status usulan, belum diotorisasi; tidak mengubah Opsi A, `v2.1`, atau fase `EXP001`-`EXP006` yang terkunci** (Catatan Lanjutan 19). |
