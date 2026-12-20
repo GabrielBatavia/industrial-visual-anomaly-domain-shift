@@ -1,0 +1,45 @@
+{
+  "bank_id": "B4_AD1_B_brightness_1p10_n5_s42",
+  "scheme": "B",
+  "arch": "B4_AD1",
+  "role": "adapted",
+  "base_bank_id": "B4_350",
+  "base_bank_sha256": "a4c964ea73f06c03b08ee83f0be227a432040761f054803f6c5ba7426713fffb",
+  "adapt_condition": "brightness_1.10",
+  "n": 5,
+  "seed": 42,
+  "adapt_source_split": "val_adapt_pool",
+  "adapt_image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_9108",
+    "casting_512x512_ok_front_cast_ok_0_6258",
+    "casting_512x512_ok_front_cast_ok_0_3842",
+    "casting_512x512_ok_front_cast_ok_0_1853",
+    "casting_512x512_ok_front_cast_ok_0_8751"
+  ],
+  "K_base": 5000,
+  "K_add": 2048,
+  "K_total": 7048,
+  "layers": [
+    "layer3"
+  ],
+  "feature_dim": 1024,
+  "use_m1": true,
+  "m1_params": {
+    "mu_train": 0.584486945271492,
+    "sigma_train": 0.24465155648333686,
+    "eps": 1e-06,
+    "clip": [
+      0.0,
+      1.0
+    ]
+  },
+  "coreset_dimension_reduction": 128,
+  "coreset_seed": 42,
+  "coreset_jl_device": "cpu",
+  "new_anchors_sha256": "e41aa89cfb8ff6dc1305357e51c645f56fed9099abd3d82cb7e32bb60d2953f4",
+  "bank_sha256": "07c106335afe8273c859b31867adbe7a21c0fd73d1e97d735611ccd64541053e",
+  "build_seconds": 1.113,
+  "created_utc": "2026-12-19T16:52:47Z",
+  "target_condition": "brightness_1.10",
+  "primary": false
+}

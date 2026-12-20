@@ -1,0 +1,161 @@
+# EXP006 CONFIG - LOCKED PROTOCOL v1 (2026-12-20)
+# Protocol : EXP006_MECHANISTIC_CALIBRATION_B4_ADAPTATION_v1
+# Authorized explicitly by researcher (2026-12-20) under Aslab / researcherP.
+# Isolated outputs: experiments/007_exp006_mechanistic_b4_v1/ only.
+
+experiment_id: EXP006_MECHANISTIC_CALIBRATION_B4_ADAPTATION_v1
+protocol_version: v1
+locked_utc: "2026-12-20"
+authorized_local: "2026-12-20 (explicit researcher authorization: Alu izinkan)"
+evaluation_label: "Simulasi Adaptasi Terkontrol - Evaluasi Diagnostik-Eksploratori Mekanistik pada Previously Exposed Test Set (n=870)"
+protocol_sha256: "760e58bed3c61d3b5b2a79858a37d332a1f80105193293ac8abe094926bfa1ba"
+
+paths:
+  base_dir: "F:/SkripsiIndo/casting_product_anomaly_detection"
+  root_dir: "F:/SkripsiIndo"
+  output_dir: "experiments/007_exp006_mechanistic_b4_v1"
+  split_train: "data/splits/train.csv"
+  split_validation: "data/splits/validation.csv"
+  split_test: "data/splits/test.csv"
+  split_config: "data/splits/split_config.json"
+  repeated_capture_group_membership: "F:/SkripsiIndo/research_reanalysis/casting_final_reanalysis_2026-12-12_v1/artifacts/group_membership.csv"
+  exp001_checkpoint: "experiments/001_patchcore_baseline/checkpoints/patchcore_model.pt"
+  exp004_m1_checkpoint: "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/checkpoints/blok1_M1_global_zscore_align.pt"
+  exp004_b4_checkpoint: "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/checkpoints/blok2_B4_Mbest_layer3_K5000.pt"
+  exp004_val_scores: "experiments/005_exp004_mitigation_calibration_ablation_2026-12-18_v1/scores/val_scores_float64.npz"
+  exp005_subsets: "experiments/006_exp005_memory_bank_adaptation_v1/manifests/ADAPTATION_SUBSETS_MANIFEST.json"
+  exp001_bank_sha256: "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31"
+  exp004_m1_bank_sha256: "043808395fd317c99652dcea38cd183d648397a39336a18b5616ef28b59e0a41"
+  exp004_b4_checkpoint_sha256: "5ae4cc648a3f91bfff03f6bc9076e4f507cb00d73c69a178e7941b97612d28a4"
+  exp004_b4_bank_sha256: "a4c964ea73f06c03b08ee83f0be227a432040761f054803f6c5ba7426713fffb"
+
+environment:
+  python: "F:/SkripsiIndo/.venv/Scripts/python.exe"
+  device: "cuda"
+  backbone: "wide_resnet50_2"
+  backbone_weights: "Wide_ResNet50_2_Weights.IMAGENET1K_V1"
+  input_size: 256
+  patch_grid: [32, 32]
+  patches_per_image: 1024
+  batch_size_adapt_extract: 16
+  batch_size_validation: 16
+  batch_size_inference: 32
+  cdist_chunk_size: 2048
+  num_workers: 0
+  torch_num_threads: 8
+  vram_limit_mib: 4096
+  seed: 42
+
+preprocessing:
+  pipeline: "uint8 -> float32/255 -> apply_illumination_shift -> [optional M1 global z-score alignment] -> round(clip*255).astype(uint8) -> PIL RGB -> Resize(256,256,BILINEAR) -> ToTensor -> ImageNet Normalize"
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+  m1_global_zscore_align_350:
+    mu_train: 0.584486945271492
+    sigma_train: 0.24465155648333686
+    eps: 1.0e-6
+    clip: [0.0, 1.0]
+  m1_global_zscore_align_330:
+    # Recomputed purely from train_base_330 (330 images) with the EXP004 M1 formula.
+    mu_train: 0.5845926953987641
+    sigma_train: 0.24476103285948436
+    eps: 1.0e-6
+    clip: [0.0, 1.0]
+
+conditions:
+  control: {condition_id: "reference_1.00", family: "reference", param: 1.00}
+  targets:
+    - {condition_id: "brightness_0.60", family: "brightness", param: 0.60}
+    - {condition_id: "brightness_1.10", family: "brightness", param: 1.10}
+    - {condition_id: "brightness_1.25", family: "brightness", param: 1.25}
+    - {condition_id: "brightness_1.40", family: "brightness", param: 1.40}
+    - {condition_id: "contrast_1.30", family: "contrast", param: 1.30}
+  C4: ["reference_1.00", "brightness_0.60", "brightness_1.10", "contrast_1.30"]
+  C6: ["reference_1.00", "brightness_0.60", "brightness_1.10", "brightness_1.25", "brightness_1.40", "contrast_1.30"]
+  opposite_map:
+    brightness_0.60: "brightness_1.25"
+    brightness_1.10: "brightness_0.60"
+    brightness_1.25: "brightness_0.60"
+    brightness_1.40: "brightness_0.60"
+    contrast_1.30: "brightness_0.60"
+  cross_clip_map:
+    contrast_1.30: "brightness_1.40"
+    brightness_1.40: "contrast_1.30"
+    brightness_1.25: "contrast_1.30"
+    brightness_1.10: "brightness_1.40"
+
+data_scheme:
+  scheme_A:
+    name: "Scheme_A_controlled_330_plus_20"
+    base_n: 330
+    adapt_n: 20
+    adapt_seed: 42
+    extra_n20_seeds: [100, 2026]
+    adapt_split: "train.csv"
+  scheme_B:
+    name: "Scheme_B_350_plus_20"
+    base_n: 350
+    adapt_n: 20
+    adapt_seed: 42
+    adapt_split: "validation.csv val_adapt_pool"
+  n_values: [5, 10, 20]
+  base_K: 5000
+  append_K: 2048
+  total_K: 7048
+  coreset_dimension_reduction: 128
+  coreset_seed: 42
+  coreset_jl_device: "cpu"
+
+architecture:
+  M0: {layers: ["layer2", "layer3"], dim: 1536, use_m1: false, scoring: "1nn_L2"}
+  M1: {layers: ["layer2", "layer3"], dim: 1536, use_m1: true, scoring: "1nn_L2"}
+  AD3: {layers: ["layer2", "layer3"], dim: 1536, use_m1: true, strategy: "AD3_M1_plus_append"}
+  B4: {layers: ["layer3"], dim: 1024, use_m1: true, scoring: "1nn_L2"}
+  B4_AD1: {layers: ["layer3"], dim: 1024, use_m1: true, strategy: "AD1_append_coreset"}
+
+locked_constants:
+  r1: 0.5817
+  r2_scheme_A: 0.8413
+  r2_scheme_B: 0.8414
+  r_tolerance: 1.0e-4
+  mask_area_frac_min: 0.10
+  mask_area_frac_max: 0.80
+  mask_occupancy_threshold: 0.50
+  epsilon_fnr: 0.0200
+  locked_margins_scheme_B: {M0: 0.0371, M1: 0.0487, AD3: 0.0487, B4: 0.0415}
+  alpha_primary: 0.05
+  alpha_secondary: 0.10
+
+blocks:
+  block1:
+    k_p5: 58
+    k_p10: 55
+    n_calib: 60
+  block2:
+    arms: ["target", "clean", "opposite"]
+    cross_clip_architectures: ["M1", "B4"]
+  block3:
+    permutations_B: 1000
+    permutation_seed: 42
+    topM: 192
+  block4:
+    primary_n: 20
+    primary_seed: 42
+    target_n_values: [5, 10, 20]
+    target_seeds: [42, 100, 2026]
+    B_scheme_seeds: [42]
+    primary_alpha: 0.05
+    secondary_alpha: 0.10
+
+statistics:
+  bootstrap_resamples: 2000
+  bootstrap_seed: 42
+  ci_level: 0.95
+  mcnemar: "exact_two_sided_binomial"
+  holm_alpha_primary: 0.05
+
+prohibitions:
+  - "No modification of experiments/001_* through 006_*, scripts/exp004, scripts/exp005, data/splits, src, Lab/research_continuation, research_reanalysis, or Git history."
+  - "No access to test.csv for scoring or metrics before LOCKED_MARGINS_EXP006.json is written."
+  - "No redistribution of raw, shifted, cropped, or heatmap-overlay casting_512x512 images (CC BY-NC-ND 4.0)."
+  - "No untouched-confirmatory, high-probability population FPR, pixel-localization, or universal information-limit claims."

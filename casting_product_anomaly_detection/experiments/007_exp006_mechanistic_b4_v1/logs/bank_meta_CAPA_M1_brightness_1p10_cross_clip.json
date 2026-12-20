@@ -1,0 +1,61 @@
+{
+  "bank_id": "CAPA_M1_brightness_1p10_cross_clip",
+  "scheme": "A",
+  "arch": "M1",
+  "role": "adapted",
+  "base_bank_id": "M1_330",
+  "base_bank_sha256": "c5b6a0254b334e7c1ff3a6b4077c3e58385db9b2de73ce264755db744d38fbc3",
+  "adapt_condition": "brightness_1.40",
+  "n": 20,
+  "seed": 42,
+  "adapt_source_split": "train_adapt_20",
+  "adapt_image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_9239",
+    "casting_512x512_ok_front_cast_ok_0_9494",
+    "casting_512x512_ok_front_cast_ok_0_2514",
+    "casting_512x512_ok_front_cast_ok_0_5818",
+    "casting_512x512_ok_front_cast_ok_0_9584",
+    "casting_512x512_ok_front_cast_ok_0_3304",
+    "casting_512x512_ok_front_cast_ok_0_305",
+    "casting_512x512_ok_front_cast_ok_0_6424",
+    "casting_512x512_ok_front_cast_ok_0_8208",
+    "casting_512x512_ok_front_cast_ok_0_4943",
+    "casting_512x512_ok_front_cast_ok_0_9850",
+    "casting_512x512_ok_front_cast_ok_0_7836",
+    "casting_512x512_ok_front_cast_ok_0_3138",
+    "casting_512x512_ok_front_cast_ok_0_8076",
+    "casting_512x512_ok_front_cast_ok_0_7151",
+    "casting_512x512_ok_front_cast_ok_0_3736",
+    "casting_512x512_ok_front_cast_ok_0_833",
+    "casting_512x512_ok_front_cast_ok_0_4405",
+    "casting_512x512_ok_front_cast_ok_0_1083",
+    "casting_512x512_ok_front_cast_ok_0_7573"
+  ],
+  "K_base": 5000,
+  "K_add": 2048,
+  "K_total": 7048,
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "feature_dim": 1536,
+  "use_m1": true,
+  "m1_params": {
+    "mu_train": 0.5845926953987641,
+    "sigma_train": 0.24476103285948436,
+    "eps": 1e-06,
+    "clip": [
+      0.0,
+      1.0
+    ]
+  },
+  "coreset_dimension_reduction": 128,
+  "coreset_seed": 42,
+  "coreset_jl_device": "cpu",
+  "new_anchors_sha256": "3d75e45b9f1ef8ebcba10c38f3f1500c952a156478e2521fb7d654015e4ca0bb",
+  "bank_sha256": "b93e23fa0c6c9b3e94ed76cd4aafd0990dab853770396edad38dc66b702b5f97",
+  "build_seconds": 2.192,
+  "created_utc": "2026-12-19T16:44:58Z",
+  "target_condition": "brightness_1.10",
+  "arm": "cross_clip"
+}

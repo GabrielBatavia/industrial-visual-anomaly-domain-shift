@@ -1,0 +1,18 @@
+{
+  "bank_id": "B4_350",
+  "scheme": "B",
+  "arch": "B4",
+  "role": "base",
+  "base_kind": "historical",
+  "source_checkpoint": "experiments\\005_exp004_mitigation_calibration_ablation_2026-12-18_v1\\checkpoints\\blok2_B4_Mbest_layer3_K5000.pt",
+  "checkpoint_sha256": "5ae4cc648a3f91bfff03f6bc9076e4f507cb00d73c69a178e7941b97612d28a4",
+  "bank_sha256": "a4c964ea73f06c03b08ee83f0be227a432040761f054803f6c5ba7426713fffb",
+  "k": 5000,
+  "layers": [
+    "layer3"
+  ],
+  "feature_dim": 1024,
+  "use_m1": true,
+  "provenance": "legacy_unknown",
+  "created_utc": "2026-12-19T16:48:02Z"
+}

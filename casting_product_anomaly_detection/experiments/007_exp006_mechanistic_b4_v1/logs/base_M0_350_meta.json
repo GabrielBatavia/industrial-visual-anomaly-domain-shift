@@ -1,0 +1,19 @@
+{
+  "bank_id": "M0_350",
+  "scheme": "B",
+  "arch": "M0",
+  "role": "base",
+  "base_kind": "historical",
+  "source_checkpoint": "experiments\\001_patchcore_baseline\\checkpoints\\patchcore_model.pt",
+  "checkpoint_sha256": "78bd69899967330ea24dce9366a858022adeb7439f51430cf1a0499a3f7f9a8c",
+  "bank_sha256": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31",
+  "k": 5000,
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "feature_dim": 1536,
+  "use_m1": false,
+  "provenance": "legacy_unknown",
+  "created_utc": "2026-12-19T16:48:02Z"
+}

@@ -1,0 +1,61 @@
+{
+  "bank_id": "AD3_A_brightness_0p60_n20_s2026",
+  "scheme": "A",
+  "arch": "AD3",
+  "role": "adapted",
+  "base_bank_id": "M1_330",
+  "base_bank_sha256": "c5b6a0254b334e7c1ff3a6b4077c3e58385db9b2de73ce264755db744d38fbc3",
+  "adapt_condition": "brightness_0.60",
+  "n": 20,
+  "seed": 2026,
+  "adapt_source_split": "train_adapt_20",
+  "adapt_image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_1344",
+    "casting_512x512_ok_front_cast_ok_0_1074",
+    "casting_512x512_ok_front_cast_ok_0_3897",
+    "casting_512x512_ok_front_cast_ok_0_6826",
+    "casting_512x512_ok_front_cast_ok_0_8496",
+    "casting_512x512_ok_front_cast_ok_0_6474",
+    "casting_512x512_ok_front_cast_ok_0_4944",
+    "casting_512x512_ok_front_cast_ok_0_3736",
+    "casting_512x512_ok_front_cast_ok_0_7573",
+    "casting_512x512_ok_front_cast_ok_0_9389",
+    "casting_512x512_ok_front_cast_ok_0_7049",
+    "casting_512x512_ok_front_cast_ok_0_5447",
+    "casting_512x512_ok_front_cast_ok_0_352",
+    "casting_512x512_ok_front_cast_ok_0_7831",
+    "casting_512x512_ok_front_cast_ok_0_9850",
+    "casting_512x512_ok_front_cast_ok_0_2989",
+    "casting_512x512_ok_front_cast_ok_0_3138",
+    "casting_512x512_ok_front_cast_ok_0_9732",
+    "casting_512x512_ok_front_cast_ok_0_4965",
+    "casting_512x512_ok_front_cast_ok_0_5150"
+  ],
+  "K_base": 5000,
+  "K_add": 2048,
+  "K_total": 7048,
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "feature_dim": 1536,
+  "use_m1": true,
+  "m1_params": {
+    "mu_train": 0.5845926953987641,
+    "sigma_train": 0.24476103285948436,
+    "eps": 1e-06,
+    "clip": [
+      0.0,
+      1.0
+    ]
+  },
+  "coreset_dimension_reduction": 128,
+  "coreset_seed": 42,
+  "coreset_jl_device": "cpu",
+  "new_anchors_sha256": "1c9c2b087589b19b94765c7cfdcb219ec3c95bc5dbebf2ce7ac90d3a5313bb92",
+  "bank_sha256": "1106a5f8dd2af9d078d84be15f4a0c40f4d56b55302dc381a7367030f43d1775",
+  "build_seconds": 2.532,
+  "created_utc": "2026-12-19T16:50:24Z",
+  "target_condition": "brightness_0.60",
+  "primary": false
+}

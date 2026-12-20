@@ -1,0 +1,61 @@
+{
+  "bank_id": "AD3_B_brightness_1p10_n20_s42",
+  "scheme": "B",
+  "arch": "AD3",
+  "role": "adapted",
+  "base_bank_id": "M1_350",
+  "base_bank_sha256": "043808395fd317c99652dcea38cd183d648397a39336a18b5616ef28b59e0a41",
+  "adapt_condition": "brightness_1.10",
+  "n": 20,
+  "seed": 42,
+  "adapt_source_split": "val_adapt_pool",
+  "adapt_image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_9108",
+    "casting_512x512_ok_front_cast_ok_0_6258",
+    "casting_512x512_ok_front_cast_ok_0_3842",
+    "casting_512x512_ok_front_cast_ok_0_1853",
+    "casting_512x512_ok_front_cast_ok_0_8751",
+    "casting_512x512_ok_front_cast_ok_0_6149",
+    "casting_512x512_ok_front_cast_ok_0_2614",
+    "casting_512x512_ok_front_cast_ok_0_5854",
+    "casting_512x512_ok_front_cast_ok_0_477",
+    "casting_512x512_ok_front_cast_ok_0_5604",
+    "casting_512x512_ok_front_cast_ok_0_2697",
+    "casting_512x512_ok_front_cast_ok_0_327",
+    "casting_512x512_ok_front_cast_ok_0_4799",
+    "casting_512x512_ok_front_cast_ok_0_8579",
+    "casting_512x512_ok_front_cast_ok_0_2138",
+    "casting_512x512_ok_front_cast_ok_0_7117",
+    "casting_512x512_ok_front_cast_ok_0_2100",
+    "casting_512x512_ok_front_cast_ok_0_265",
+    "casting_512x512_ok_front_cast_ok_0_981",
+    "casting_512x512_ok_front_cast_ok_0_1755"
+  ],
+  "K_base": 5000,
+  "K_add": 2048,
+  "K_total": 7048,
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "feature_dim": 1536,
+  "use_m1": true,
+  "m1_params": {
+    "mu_train": 0.584486945271492,
+    "sigma_train": 0.24465155648333686,
+    "eps": 1e-06,
+    "clip": [
+      0.0,
+      1.0
+    ]
+  },
+  "coreset_dimension_reduction": 128,
+  "coreset_seed": 42,
+  "coreset_jl_device": "cpu",
+  "new_anchors_sha256": "cb127ac29acee6183a2ff5c477a1b669c67f9c47546c4470cab6e77a0540b250",
+  "bank_sha256": "2068c3426c25eb1f72ffbf4b9684edfe263c6d7b23e4325b29f7c6c9a0c4f098",
+  "build_seconds": 2.678,
+  "created_utc": "2026-12-19T16:52:20Z",
+  "target_condition": "brightness_1.10",
+  "primary": true
+}

@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-20T08:03:15Z",
+  "evaluation_label": "Simulasi Adaptasi Terkontrol - Evaluasi Diagnostik-Eksploratori Mekanistik pada Previously Exposed Test Set (n=870)",
+  "block2_n_pairs": 30,
+  "block2_status_counts": {
+    "DIDUKUNG": 20,
+    "INKONKLUSIF": 6,
+    "GUGUR": 4
+  },
+  "block3_n_rows": 76,
+  "block4_n_summary_rows": 1500,
+  "elapsed_seconds": 59.38
+}

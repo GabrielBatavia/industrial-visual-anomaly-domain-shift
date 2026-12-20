@@ -1,0 +1,19 @@
+{
+  "bank_id": "M1_350",
+  "scheme": "B",
+  "arch": "M1",
+  "role": "base",
+  "base_kind": "historical",
+  "source_checkpoint": "experiments\\005_exp004_mitigation_calibration_ablation_2026-12-18_v1\\checkpoints\\blok1_M1_global_zscore_align.pt",
+  "checkpoint_sha256": "4d04c59d9926f0bc5053642e256284932dd81d831f4abc570df854d71dfd5a87",
+  "bank_sha256": "043808395fd317c99652dcea38cd183d648397a39336a18b5616ef28b59e0a41",
+  "k": 5000,
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "feature_dim": 1536,
+  "use_m1": true,
+  "provenance": "legacy_unknown",
+  "created_utc": "2026-12-19T16:48:02Z"
+}

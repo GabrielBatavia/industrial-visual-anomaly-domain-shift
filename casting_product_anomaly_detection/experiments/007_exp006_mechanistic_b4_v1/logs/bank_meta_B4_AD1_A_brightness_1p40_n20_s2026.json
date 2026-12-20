@@ -1,0 +1,60 @@
+{
+  "bank_id": "B4_AD1_A_brightness_1p40_n20_s2026",
+  "scheme": "A",
+  "arch": "B4_AD1",
+  "role": "adapted",
+  "base_bank_id": "B4_330",
+  "base_bank_sha256": "430753b7e8ac4dbbd82e4ae563c965660a04be6c4be72136a627b99dabd69287",
+  "adapt_condition": "brightness_1.40",
+  "n": 20,
+  "seed": 2026,
+  "adapt_source_split": "train_adapt_20",
+  "adapt_image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_1344",
+    "casting_512x512_ok_front_cast_ok_0_1074",
+    "casting_512x512_ok_front_cast_ok_0_3897",
+    "casting_512x512_ok_front_cast_ok_0_6826",
+    "casting_512x512_ok_front_cast_ok_0_8496",
+    "casting_512x512_ok_front_cast_ok_0_6474",
+    "casting_512x512_ok_front_cast_ok_0_4944",
+    "casting_512x512_ok_front_cast_ok_0_3736",
+    "casting_512x512_ok_front_cast_ok_0_7573",
+    "casting_512x512_ok_front_cast_ok_0_9389",
+    "casting_512x512_ok_front_cast_ok_0_7049",
+    "casting_512x512_ok_front_cast_ok_0_5447",
+    "casting_512x512_ok_front_cast_ok_0_352",
+    "casting_512x512_ok_front_cast_ok_0_7831",
+    "casting_512x512_ok_front_cast_ok_0_9850",
+    "casting_512x512_ok_front_cast_ok_0_2989",
+    "casting_512x512_ok_front_cast_ok_0_3138",
+    "casting_512x512_ok_front_cast_ok_0_9732",
+    "casting_512x512_ok_front_cast_ok_0_4965",
+    "casting_512x512_ok_front_cast_ok_0_5150"
+  ],
+  "K_base": 5000,
+  "K_add": 2048,
+  "K_total": 7048,
+  "layers": [
+    "layer3"
+  ],
+  "feature_dim": 1024,
+  "use_m1": true,
+  "m1_params": {
+    "mu_train": 0.5845926953987641,
+    "sigma_train": 0.24476103285948436,
+    "eps": 1e-06,
+    "clip": [
+      0.0,
+      1.0
+    ]
+  },
+  "coreset_dimension_reduction": 128,
+  "coreset_seed": 42,
+  "coreset_jl_device": "cpu",
+  "new_anchors_sha256": "773504b5d272ffd675d18fd0c75d1791d1d932baca2c7a48b9824a54e5137521",
+  "bank_sha256": "6bb68109364f25e4c018d8f882d4907d4d9ba80cf4513719a83cb953778ed8be",
+  "build_seconds": 2.446,
+  "created_utc": "2026-12-19T16:51:57Z",
+  "target_condition": "brightness_1.40",
+  "primary": false
+}
