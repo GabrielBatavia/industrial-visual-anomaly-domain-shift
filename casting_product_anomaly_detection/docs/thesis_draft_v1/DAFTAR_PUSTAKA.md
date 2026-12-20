@@ -1,12 +1,12 @@
 # DAFTAR PUSTAKA
 
-> **Catatan Verifikasi Sitasi (`indonesian-thesis-citation-rigor`):** Seluruh 12 referensi di bawah ini telah diverifikasi langsung terhadap berkas primer lokal pada `casting_product_anomaly_detection/references/REFERENCE_REGISTER.md`, `casting_product_anomaly_detection/docs/DATASET_SOURCE.md`, dan `casting_product_anomaly_detection/independent_review/literature/` (`patchcore_paper.txt`, `mvtec_c.txt`, `mvtec_ad2.txt`, `source_access_log.json`). Seluruh entri dikutip secara aktif di dalam naskah Bab I–V (*zero orphan citations*).
+> **Catatan Verifikasi Sitasi (`indonesian-thesis-citation-rigor`):** Seluruh 12 referensi primer di bawah ini telah diverifikasi langsung terhadap berkas primer lokal pada `casting_product_anomaly_detection/references/REFERENCE_REGISTER.md`, `casting_product_anomaly_detection/docs/DATASET_SOURCE.md`, dan `casting_product_anomaly_detection/independent_review/literature/` (`patchcore_paper.txt`, `mvtec_c.txt`, `mvtec_ad2.txt`, `source_access_log.json`). Seluruh entri dikutip secara aktif di dalam naskah Bab I–V versi terintegrasi `EXP001`–`EXP005` (*zero orphan citations*, *zero hallucinated references*).
 
 1. **Cohen, N., & Hoshen, Y. (2020).** Sub-Image Anomaly Detection with Deep Pyramid Correspondences. *arXiv preprint*, arXiv:2005.02357.
 
 2. **Dabhi, R. (t.t.).** *Real-Life Industrial Dataset of Casting Product (Casting Product Image Data for Quality Inspection)* [Dataset, Version 2]. Kaggle. https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product
 
-3. **Defard, T., Setkov, A., Loesch, A., et al. (2021).** PaDiM: A Patch Distribution Modeling Framework for Anomaly Detection and Localization. Dalam *Pattern Recognition. ICPR International Workshops and Challenges* (hlm. 475–489). Cham: Springer.
+3. **Defard, T., Setkov, A., Loesch, A., & Audigier, R. (2021).** PaDiM: A Patch Distribution Modeling Framework for Anomaly Detection and Localization. Dalam *Pattern Recognition. ICPR International Workshops and Challenges* (hlm. 475–489). Cham: Springer.
 
 4. **Deng, H., & Li, X. (2022).** Anomaly Detection via Reverse Distillation from One-Class Embedding. Dalam *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022)* (hlm. 9727–9736). New Orleans, USA: IEEE.
 
@@ -18,7 +18,7 @@
 
 8. **Lim, H., Suh, J., & Hur, Y. (2025).** Pixel-level Anomaly Detection System for Casting Process Using an Unsupervised Deep Learning Model. *Journal of the Korean Institute of Industrial Engineers (JKIIE)*, 51(4), 329–338. https://doi.org/10.7232/JKIIE.2025.51.4.329
 
-9. **Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., & Gehler, P. (2022).** Towards Total Recall in Industrial Anomaly Detection. Dalam *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022)* (hlm. 14298–14308). New Orleans, USA: IEEE. https://arxiv.org/html/2106.08265v2
+9. **Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., & Gehler, P. (2022).** Towards Total Recall in Industrial Anomaly Detection. Dalam *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022)* (hlm. 14298–14308). New Orleans, USA: IEEE. https://openaccess.thecvf.com/content/CVPR2022/html/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.html
 
 10. **Wang, P., Zhai, W., & Cao, Y. (2024).** Robustness benchmark for unsupervised anomaly detection models. *Journal of University of Science and Technology of China (JUSTC)*, 54(1), 0103-1–0103-11. https://doi.org/10.52396/JUSTC-2022-0165
 
