@@ -440,6 +440,32 @@
       "inspect_by_default": true,
       "consult_when": "Relevant to the active review or explicitly requested",
       "dependencies": []
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\experiments\\007_exp006_mechanistic_b4_v1",
+      "relative_path": "casting_product_anomaly_detection/experiments/007_exp006_mechanistic_b4_v1",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "EXP006 audited mechanistic evidence (Blocks 1-4), completed and locked 20 Dec 2026; exploratory diagnostic evidence on previously exposed test set (n=870)",
+      "relevance_to_thesis": "EXP006 audited mechanistic evidence (Blocks 1-4), completed and locked 20 Dec 2026; exploratory diagnostic evidence on previously exposed test set (n=870)",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review, thesis drafting, or explicitly requested",
+      "dependencies": [
+        "casting_product_anomaly_detection/scripts/exp006"
+      ]
+    },
+    {
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\scripts\\exp006",
+      "relative_path": "casting_product_anomaly_detection/scripts/exp006",
+      "research_track": "casting",
+      "status": "ACTIVE",
+      "purpose": "EXP006 smoke-test, execution, and analysis scripts (minor post-run import torch fix in analyze_exp006_results.py; no protocol logic change)",
+      "relevance_to_thesis": "EXP006 smoke-test, execution, and analysis scripts (minor post-run import torch fix in analyze_exp006_results.py; no protocol logic change)",
+      "inspect_by_default": true,
+      "consult_when": "Relevant to the active review, thesis drafting, or explicitly requested",
+      "dependencies": [
+        "casting_product_anomaly_detection"
+      ]
     }
   ],
   "unresolved": [
