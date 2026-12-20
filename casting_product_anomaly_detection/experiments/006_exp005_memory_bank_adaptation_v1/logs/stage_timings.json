@@ -1,0 +1,262 @@
+[
+  {
+    "stage": "smoke_test",
+    "name": "smoke_test_total",
+    "seconds": 148.27,
+    "finished_utc": "2026-12-18T06:19:37Z",
+    "status": "FAILED",
+    "scope_decision": "full_all_r3_and_ad3"
+  },
+  {
+    "stage": "smoke_test",
+    "name": "smoke_test_total",
+    "seconds": 106.25,
+    "finished_utc": "2026-12-18T06:21:50Z",
+    "status": "PASSED",
+    "scope_decision": "full_all_r3_and_ad3"
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "phase_A1_bank_builds",
+    "seconds": 117.404,
+    "finished_utc": "2026-12-18T06:24:29Z",
+    "n_banks": 84
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "phase_A2_validation_scoring",
+    "seconds": 67.406,
+    "finished_utc": "2026-12-18T06:25:37Z",
+    "n_banks": 87
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_0.60",
+    "seconds": 150.669,
+    "finished_utc": "2026-12-18T06:28:07Z",
+    "n_banks": 16
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_1.10",
+    "seconds": 142.256,
+    "finished_utc": "2026-12-18T06:30:30Z",
+    "n_banks": 15
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_1.25",
+    "seconds": 163.993,
+    "finished_utc": "2026-12-18T06:33:14Z",
+    "n_banks": 16
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_1.40",
+    "seconds": 152.674,
+    "finished_utc": "2026-12-18T06:35:46Z",
+    "n_banks": 15
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_contrast_1.30",
+    "seconds": 159.675,
+    "finished_utc": "2026-12-18T06:38:26Z",
+    "n_banks": 15
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_reference_1.00",
+    "seconds": 739.678,
+    "finished_utc": "2026-12-18T06:50:46Z",
+    "n_banks": 75
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_1_brightness_1.25",
+    "seconds": 61.104,
+    "finished_utc": "2026-12-18T06:51:47Z",
+    "n_banks": 3
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "phase_A1_bank_builds",
+    "seconds": 15.178,
+    "finished_utc": "2026-12-18T06:53:44Z",
+    "n_banks": 84
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "phase_A2_validation_scoring",
+    "seconds": 67.35,
+    "finished_utc": "2026-12-18T06:54:51Z",
+    "n_banks": 87
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_0.60",
+    "seconds": 167.291,
+    "finished_utc": "2026-12-18T06:57:39Z",
+    "n_banks": 16
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_1.10",
+    "seconds": 159.409,
+    "finished_utc": "2026-12-18T07:00:18Z",
+    "n_banks": 15
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_1.25",
+    "seconds": 171.503,
+    "finished_utc": "2026-12-18T07:03:10Z",
+    "n_banks": 16
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_1.40",
+    "seconds": 155.782,
+    "finished_utc": "2026-12-18T07:05:45Z",
+    "n_banks": 15
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_contrast_1.30",
+    "seconds": 158.958,
+    "finished_utc": "2026-12-18T07:08:24Z",
+    "n_banks": 15
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_reference_1.00",
+    "seconds": 726.779,
+    "finished_utc": "2026-12-18T07:20:31Z",
+    "n_banks": 75
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_1_brightness_1.25",
+    "seconds": 58.473,
+    "finished_utc": "2026-12-18T07:21:30Z",
+    "n_banks": 3
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_1_brightness_1.40",
+    "seconds": 57.772,
+    "finished_utc": "2026-12-18T07:22:27Z",
+    "n_banks": 3
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "phase_A1_bank_builds",
+    "seconds": 17.302,
+    "finished_utc": "2026-12-18T07:35:38Z",
+    "n_banks": 84
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_0.60",
+    "seconds": 165.713,
+    "finished_utc": "2026-12-18T07:38:24Z",
+    "n_banks": 16
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_1.10",
+    "seconds": 169.058,
+    "finished_utc": "2026-12-18T07:41:13Z",
+    "n_banks": 15
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_1.25",
+    "seconds": 181.889,
+    "finished_utc": "2026-12-18T07:44:15Z",
+    "n_banks": 16
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_brightness_1.40",
+    "seconds": 172.345,
+    "finished_utc": "2026-12-18T07:47:07Z",
+    "n_banks": 15
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_contrast_1.30",
+    "seconds": 174.331,
+    "finished_utc": "2026-12-18T07:50:02Z",
+    "n_banks": 15
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "phase_A1_bank_builds",
+    "seconds": 14.074,
+    "finished_utc": "2026-12-18T07:50:47Z",
+    "n_banks": 84
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_0_reference_1.00",
+    "seconds": 804.762,
+    "finished_utc": "2026-12-18T08:04:12Z",
+    "n_banks": 75
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "phase_A1_bank_builds",
+    "seconds": 15.624,
+    "finished_utc": "2026-12-18T08:05:08Z",
+    "n_banks": 84
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_1_brightness_1.25",
+    "seconds": 68.855,
+    "finished_utc": "2026-12-18T08:06:17Z",
+    "n_banks": 3
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_1_brightness_1.40",
+    "seconds": 70.804,
+    "finished_utc": "2026-12-18T08:07:28Z",
+    "n_banks": 3
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_1_contrast_1.30",
+    "seconds": 75.692,
+    "finished_utc": "2026-12-18T08:08:43Z",
+    "n_banks": 3
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "test_pass_m1_1_reference_1.00",
+    "seconds": 131.232,
+    "finished_utc": "2026-12-18T08:10:55Z",
+    "n_banks": 9
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "phase_A3_test_scoring_and_save",
+    "seconds": 347.983,
+    "finished_utc": "2026-12-18T08:10:56Z"
+  },
+  {
+    "stage": "blokA_adaptation",
+    "name": "blokA_total",
+    "seconds": 375.06,
+    "finished_utc": "2026-12-18T08:10:56Z",
+    "peak_vram_allocated_mib": 1425.4,
+    "peak_vram_reserved_mib": 1654.0
+  },
+  {
+    "stage": "blokB_latency",
+    "name": "blokB_total",
+    "seconds": 473.583,
+    "finished_utc": "2026-12-18T08:19:12Z"
+  }
+]

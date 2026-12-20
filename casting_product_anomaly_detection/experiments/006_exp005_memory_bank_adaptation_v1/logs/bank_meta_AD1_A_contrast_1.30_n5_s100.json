@@ -1,0 +1,34 @@
+{
+  "bank_id": "AD1_A_contrast_1.30_n5_s100",
+  "scheme": "Scheme_A_train_subset",
+  "strategy": "AD1_append_coreset",
+  "base_kind": "M0",
+  "use_m1": false,
+  "target_condition": "contrast_1.30",
+  "n": 5,
+  "seed": 100,
+  "eval_conditions": [
+    "contrast_1.30",
+    "reference_1.00"
+  ],
+  "adapt_image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_2514",
+    "casting_512x512_ok_front_cast_ok_0_9360",
+    "casting_512x512_ok_front_cast_ok_0_6189",
+    "casting_512x512_ok_front_cast_ok_0_5379",
+    "casting_512x512_ok_front_cast_ok_0_9192"
+  ],
+  "n_in_test_strong_group": 0,
+  "n_in_test_broad_group": 4,
+  "k_base": 5000,
+  "k_add": 512,
+  "k_total": 5512,
+  "n_base_retained": 5000,
+  "n_new_retained": 512,
+  "adapt_seconds": 0.2964,
+  "bank_sha256": "a6ee3231f07c2a9a4839aa3d843c7047aa279be78e3747ccd9fdcc1bad39f260",
+  "new_anchors_sha256": "cab482cfa27f75554a46eb99e59a64242007858df29a917b81baae3b857dc49e",
+  "checkpoint_file": "checkpoints/AD1_A_contrast_1.30_n5_s100.pt",
+  "created_utc": "2026-12-18T06:23:14Z",
+  "ckpt_size_mib": 32.305
+}

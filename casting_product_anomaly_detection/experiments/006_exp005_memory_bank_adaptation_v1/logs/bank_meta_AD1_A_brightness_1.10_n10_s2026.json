@@ -1,0 +1,39 @@
+{
+  "bank_id": "AD1_A_brightness_1.10_n10_s2026",
+  "scheme": "Scheme_A_train_subset",
+  "strategy": "AD1_append_coreset",
+  "base_kind": "M0",
+  "use_m1": false,
+  "target_condition": "brightness_1.10",
+  "n": 10,
+  "seed": 2026,
+  "eval_conditions": [
+    "brightness_1.10",
+    "reference_1.00"
+  ],
+  "adapt_image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_1344",
+    "casting_512x512_ok_front_cast_ok_0_1074",
+    "casting_512x512_ok_front_cast_ok_0_3897",
+    "casting_512x512_ok_front_cast_ok_0_6826",
+    "casting_512x512_ok_front_cast_ok_0_8496",
+    "casting_512x512_ok_front_cast_ok_0_6474",
+    "casting_512x512_ok_front_cast_ok_0_4944",
+    "casting_512x512_ok_front_cast_ok_0_3736",
+    "casting_512x512_ok_front_cast_ok_0_7573",
+    "casting_512x512_ok_front_cast_ok_0_9389"
+  ],
+  "n_in_test_strong_group": 0,
+  "n_in_test_broad_group": 4,
+  "k_base": 5000,
+  "k_add": 1024,
+  "k_total": 6024,
+  "n_base_retained": 5000,
+  "n_new_retained": 1024,
+  "adapt_seconds": 0.7023,
+  "bank_sha256": "86f746e1c2af5452d152dd83fd93e520aebe01d2a01151fbe2b1c5d552d6d5be",
+  "new_anchors_sha256": "6613f1422483c415dfafae8b141ce1393d1c374d154c7bbf4116991bb5c844c3",
+  "checkpoint_file": "checkpoints/AD1_A_brightness_1.10_n10_s2026.pt",
+  "created_utc": "2026-12-18T06:22:47Z",
+  "ckpt_size_mib": 35.3057
+}

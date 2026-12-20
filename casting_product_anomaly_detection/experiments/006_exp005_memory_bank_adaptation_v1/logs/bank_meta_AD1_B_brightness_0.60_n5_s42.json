@@ -1,0 +1,34 @@
+{
+  "bank_id": "AD1_B_brightness_0.60_n5_s42",
+  "scheme": "Scheme_B_val_disjoint",
+  "strategy": "AD1_append_coreset",
+  "base_kind": "M0",
+  "use_m1": false,
+  "target_condition": "brightness_0.60",
+  "n": 5,
+  "seed": 42,
+  "eval_conditions": [
+    "brightness_0.60",
+    "reference_1.00"
+  ],
+  "adapt_image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_9108",
+    "casting_512x512_ok_front_cast_ok_0_6258",
+    "casting_512x512_ok_front_cast_ok_0_3842",
+    "casting_512x512_ok_front_cast_ok_0_1853",
+    "casting_512x512_ok_front_cast_ok_0_8751"
+  ],
+  "n_in_test_strong_group": 0,
+  "n_in_test_broad_group": 4,
+  "k_base": 5000,
+  "k_add": 512,
+  "k_total": 5512,
+  "n_base_retained": 5000,
+  "n_new_retained": 512,
+  "adapt_seconds": 0.2484,
+  "bank_sha256": "61dc8fb287d8bd9ca5b759d421b132dbbe1ecaf0b781980138c943536930b0c0",
+  "new_anchors_sha256": "a74451c3aeaf9cc863ae9f2a245ca7e4dba4d1a2fb2e8a164e461501304f9323",
+  "checkpoint_file": "checkpoints/AD1_B_brightness_0.60_n5_s42.pt",
+  "created_utc": "2026-12-18T06:24:01Z",
+  "ckpt_size_mib": 32.305
+}

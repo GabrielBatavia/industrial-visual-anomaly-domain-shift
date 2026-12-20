@@ -1,0 +1,39 @@
+{
+  "bank_id": "AD1_B_contrast_1.30_n10_s42",
+  "scheme": "Scheme_B_val_disjoint",
+  "strategy": "AD1_append_coreset",
+  "base_kind": "M0",
+  "use_m1": false,
+  "target_condition": "contrast_1.30",
+  "n": 10,
+  "seed": 42,
+  "eval_conditions": [
+    "contrast_1.30",
+    "reference_1.00"
+  ],
+  "adapt_image_ids": [
+    "casting_512x512_ok_front_cast_ok_0_9108",
+    "casting_512x512_ok_front_cast_ok_0_6258",
+    "casting_512x512_ok_front_cast_ok_0_3842",
+    "casting_512x512_ok_front_cast_ok_0_1853",
+    "casting_512x512_ok_front_cast_ok_0_8751",
+    "casting_512x512_ok_front_cast_ok_0_6149",
+    "casting_512x512_ok_front_cast_ok_0_2614",
+    "casting_512x512_ok_front_cast_ok_0_5854",
+    "casting_512x512_ok_front_cast_ok_0_477",
+    "casting_512x512_ok_front_cast_ok_0_5604"
+  ],
+  "n_in_test_strong_group": 0,
+  "n_in_test_broad_group": 7,
+  "k_base": 5000,
+  "k_add": 1024,
+  "k_total": 6024,
+  "n_base_retained": 5000,
+  "n_new_retained": 1024,
+  "adapt_seconds": 0.7088,
+  "bank_sha256": "bd0d756ca857a9d9649ef2776fd2b6f7720b66975c42facc25b5610adecc21b6",
+  "new_anchors_sha256": "521c77208ccac33519cbc15f2ca0c7f382d87b59aee13cb541e342e9babf921d",
+  "checkpoint_file": "checkpoints/AD1_B_contrast_1.30_n10_s42.pt",
+  "created_utc": "2026-12-18T06:24:15Z",
+  "ckpt_size_mib": 35.3057
+}

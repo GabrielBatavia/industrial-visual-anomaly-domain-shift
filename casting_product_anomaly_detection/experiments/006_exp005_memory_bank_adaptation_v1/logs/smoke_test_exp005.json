@@ -1,0 +1,91 @@
+{
+  "test": "smoke_test_exp005",
+  "created_utc": "2026-12-18T06:21:50Z",
+  "evaluation_label": "Simulasi Adaptasi Terkontrol — Evaluasi Diagnostik-Eksploratori pada Previously Exposed Test Set (n=870)",
+  "status": "PASSED",
+  "checks": {
+    "cuda_available": true,
+    "anti_leakage_zero_overlap": true,
+    "nested_subsets_and_schemeB_counts": true,
+    "split_counts_ok": true,
+    "vram_hook_cleanup_no_leak": true,
+    "m0_bank_sha_matches_exp001": true,
+    "m1_bank_sha_matches_exp004": true,
+    "m0_tau_matches_exact": true,
+    "m1_tau_matches_exact": true,
+    "m0_reproduces_exp003_and_exp004": true,
+    "coreset_matches_patchcore_bitwise": true,
+    "ad1_determinism_bitwise": true,
+    "ad2_determinism_bitwise": true,
+    "multi_bank_matches_single_bank": true,
+    "vram_peak_below_4096_mib": true,
+    "all_passed": true
+  },
+  "details": {
+    "input_hashes_n_files": 984,
+    "config_sha256": "ad383dc40c815e6c5cef4a5f279d23859fd17ae2b6d31d637776f2ca03bebaf2",
+    "protocol_sha256": "7d62b2985ef500adcea98715a7e1c9881581e0f3005f26b893bf1d4e4f0b49dc",
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "leakage_checks": {
+      "adapt_vs_test_image_id_overlap": 0,
+      "adapt_vs_test_sha256_overlap": 0,
+      "adapt_vs_test_decoded_pixel_hash_overlap": 0,
+      "schemeB_adapt_vs_calib_image_id_overlap": 0,
+      "schemeB_adapt_vs_calib_sha256_overlap": 0,
+      "schemeB_adapt_vs_calib_decoded_pixel_hash_overlap": 0,
+      "nested_subsets_verified": true,
+      "schemeB_counts_ok": true,
+      "all_zero_leakage": true
+    },
+    "vram_cycle_after_release_mib": [
+      8.125,
+      8.125,
+      8.125
+    ],
+    "vram_base_before_mib": 0.0,
+    "vram_cycle_drift_mib": 0.0,
+    "m0_bank_sha256": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31",
+    "m1_bank_sha256": "043808395fd317c99652dcea38cd183d648397a39336a18b5616ef28b59e0a41",
+    "m0_tau_recomputed": 2.3677060484886168,
+    "m0_tau_frozen": 2.3677060484886168,
+    "m0_tau_abs_diff": 0.0,
+    "m1_tau_exp004": 2.4465638756752015,
+    "m1_tau_frozen": 2.4465638756752015,
+    "m0_ref_max_abs_diff_vs_exp004": 0.0,
+    "m0_ref_flips_vs_exp004": 0,
+    "m0_ref_max_abs_diff_vs_exp003": 4.989776609676255e-07,
+    "m0_ref_flips_vs_exp003": 0,
+    "coreset_vs_patchcore_max_abs_diff": 0.0,
+    "vram_peak_allocated_mib": 1159.6,
+    "vram_peak_reserved_mib": 2036.0,
+    "vram_after_final_release_mib": 8.12,
+    "quick_ad1_n5_b060": {
+      "k_total": 5512,
+      "adapt_seconds": 0.2462,
+      "bank_sha256": "9a67412cdc3ae293e16efc4e0fa0b0e9d58bda1e59085664dc6ae7221d3f2a1d",
+      "max_patch_hit_new_normal": 0.1348314606741573,
+      "max_patch_hit_new_defective": 0.22535211267605634
+    },
+    "quick_ad2_n5_b060": {
+      "k_total": 5000,
+      "adapt_seconds": 1.3203,
+      "n_base_retained": 4902,
+      "n_new_retained": 98,
+      "bank_sha256": "7267811a795fe8ada684e57b2dca152c623a1cbcfe8e2190c28ed336f83199f1"
+    },
+    "timing_and_scope_gate": {
+      "seconds_val_80_m0": 2.62,
+      "seconds_test_ref_m0": 26.54,
+      "seconds_test_1bank_b060": 27.84,
+      "seconds_test_2bank_b060": 33.93,
+      "multi_vs_single_max_abs_diff": 0.0,
+      "est_extract_870_s": 21.74,
+      "est_cdist_870_s": 6.1,
+      "est_total_seconds": 2173.9,
+      "est_total_hours": 0.604,
+      "scope_gate_limit_hours": 3.5,
+      "scope_decision": "full_all_r3_and_ad3"
+    }
+  },
+  "total_seconds": 106.25
+}
