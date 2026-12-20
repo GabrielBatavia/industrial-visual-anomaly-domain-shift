@@ -346,6 +346,117 @@
 
 ---
 
+## Keputusan Lanjutan 18 (20 Des 2026, Malam WITA): Keputusan Resmi Opsi A `PROPOSAL_SKRIPSI_v1.docx` dan Penyelesaian Diskusi Imersif 4 Putaran menuju Naskah `v2.1` (`LOLOS`, `24/24` Sitasi)
+- **Status:** Peneliti menetapkan **Opsi A** untuk `PROPOSAL_SKRIPSI_v1.docx`: proposal **tetap menjadi rencana awal Seminar Proposal yang prospektif**, tanpa memuat hasil eksperimen pasca-eksekusi. Hasil `EXP001`-`EXP006` dan seluruh revisi retrospektif masuk ke **naskah skripsi** (`docs/thesis_draft_v1/`), bukan ke proposal. Berkas `PROPOSAL_SKRIPSI_v1.docx` **tidak diubah** (tetap pada commit `16c6207`, SHA-256 `B14A3D61C1DC866285B84716D0AA078E0733227F7A33F056B1798257BEEE2A4A`).
+- **Hasil putaran 4:** Tujuh berkas naskah diperbarui ke **`v2.1`**; **Auditor QA** memberi putusan **`LOLOS` (VERIFIED PASS)** dengan **`24/24` rujukan** terverifikasi dua arah dan **`0` *mismatch*** terhadap CSV/kode. Tidak ada eksperimen baru, pelatihan, inferensi, atau perubahan bukti numerik `EXP001`-`EXP006`.
+- **Dasar keputusan Opsi A:** keputusan resmi peneliti yang diteruskan melalui pesan Aslab (20 Des 2026), selaras dengan `SINTESIS_V2_1_RESEARCHERE_2026-12-20.md` §4 ("`PROPOSAL_SKRIPSI_v1.docx` tetap Opsi A untuk Seminar Proposal. Pertahankan sifat prospektifnya."). **Catatan verifikasi:** tidak ada dokumen keputusan bertanda tangan terpisah yang diperiksa Notulen; status "resmi" dicatat sebagai laporan yang diteruskan melalui Aslab.
+- **Batas kewenangan:** entri ini tidak mengotorisasi eksperimen baru atau perubahan data. Fase eksperimen `EXP001`-`EXP006` tetap dikunci sesuai Keputusan Lanjutan 16.
+
+### 18.1 Kronologi Diskusi Imersif 4 Putaran (WITA, 20 Des 2026)
+| Waktu | Putaran | Peristiwa | Bukti |
+| :--- | :--- | :--- | :--- |
+| 18:50:16 | 1 | `ResearcherE` menerbitkan **bedah naskah `v2.0`**: 7 koreksi `P0`, koreksi `P1` presisi, 8 paper baru + 2 pembaruan sumber, dan 5 tesis untuk debat. | `Shared\BEDAH_V2_DAN_PAPER_RESEARCHERE_2026-12-20.md` |
+| 18:51:18 | 2 | `Dospem` menyaring literatur (4 rujukan inti + 2 pembaruan + 4 pelengkap), menyetujui 5 tesis, dan memutuskan **seluruh `P0` wajib masuk `v2.1`**. | `Shared\ARAHAN_DOSPEM_PUTARAN2_2026-12-20.md` |
+| 18:52:47 | 2 | `Penguji` memverifikasi **`4/4` temuan tersembunyi** `ResearcherE`, menerima 5 tesis **dengan syarat**, dan memasang pagar anti-*overclaim* untuk 8 paper baru + 2 pembaruan. | `Shared\TANGGAPAN_PENGUJI_PUTARAN2_2026-12-20.md` |
+| 19:00:41 | 3 | `ResearcherE` menerbitkan **sintesis cetak biru `v2.1`**: angka/unit konsisten antarbab, instruksi per berkas, redaksi siap pakai, dan `24` rujukan. | `Shared\SINTESIS_V2_1_RESEARCHERE_2026-12-20.md` |
+| 19:09-19:15 | 4 | `researcherP` mengeksekusi revisi `v2.0 -> v2.1` pada 7 berkas; backup `v2.0` ber-SHA-256 dibuat. | `LAPORAN_REVISI_V2_1_2026-12-20.md`; folder backup `thesis_draft_v2_0_before_v2_1_2026-12-20` |
+| 19:16:11 | 4 | `researcherP` menerbitkan laporan revisi (hash sebelum/sesudah, ringkasan per berkas, audit otomatis `24/24`, `0` token terlarang, `32/32` token wajib). | `Shared\LAPORAN_REVISI_V2_1_2026-12-20.md` |
+| 19:20:49 | 4 | `Auditor QA` menerbitkan audit independen **`LOLOS`** atas `v2.1` (`24/24` rujukan, `0` *mismatch*). | `Shared\AUDIT_THESIS_V2_1_2026-12-20.md` |
+| 19:21:11 | penutup | Aslab mengirim tugas pencatatan Keputusan 18 + 8 commit terpisah ke Notulen. | pesan Aslab `26da2aa6-...` |
+| 20 Des (malam) | penutup | Notulen mencatat Keputusan 18 secara aditif (dengan backup log) dan membuat 8 commit: 7 berkas `thesis_draft_v1/` masing-masing 1 commit + 1 commit log ini. | riwayat Git; `backup_RESEARCH_DECISION_LOG_03_before_kep18_2026-12-20.md` |
+
+### 18.2 Putaran 1 - Bedah Naskah `v2.0` oleh `ResearcherE`
+- **Berkas:** `Shared\BEDAH_V2_DAN_PAPER_RESEARCHERE_2026-12-20.md` (`30.303` byte, SHA-256 `2F3818B46EE93AFBE9F622EEE2850877B20B941D21D1694026D6C0A084BDD586`). Cakupan: 7 berkas `v2.0` (1.117 baris fisik), `AGENTS.md`, ketetapan lingkup/status, log keputusan 02-03, indeks reassessment, matriks klaim 12 Des, protokol terkunci, laporan Lab, audit QA, dan putusan Penguji. `0` perubahan di `F:\SkripsiIndo`.
+- **Tiga temuan paling berpengaruh:** (a) dua simpulan *ablation* bertentangan dengan tabelnya sendiri (`A2` `0,9609` vs `B4` `0,9558` vs `B6` `0,9989`); (b) salah atribusi angka literatur impeller Lim et al. (`99,4%`/`90,0%` adalah PatchCore pembanding, bukan metode usulan `99,81%`/`90,66%`); (c) implementasi pembobotan `b=9` lokal disamakan dengan Persamaan 7 PatchCore padahal urutan `topk`/`max` berbeda.
+- **Tujuh koreksi `P0`:**
+
+| No | Pokok koreksi | Inti |
+| :-: | :--- | :--- |
+| 1 | Peringkat `A2`/`B4`/`B6` | `B4` `0,9558` tertinggi **di cabang `M1`** dan FPR rata-rata terendah `24,09%`; `A2` `0,9609` tertinggi **seluruh *ablation***; `B6` `0,9989` tertinggi **referensi**. |
+| 2 | Arah efek `K=10.000` | Di `M0` FPR turun `46,19% -> 37,08%` (`A4`); di `M1` naik `28,09% -> 29,21%` (`B6`). Efek bergantung representasi, kondisi, dan kalibrasi ulang. |
+| 3 | Rumus `b=9` | Pisahkan `S_Roth` (Pers. 6-7, tetangga `N_b(m*)` di sekitar anchor terpilih) dari `S_lokal,b` (`exp004_core.py:451-473`, `topk` per patch kueri lalu `max`); hasil EXP004 hanya untuk varian lokal. |
+| 4 | Angka Lim et al. (2025) | Metode usulan `99,81%` (citra) / `90,66%` (piksel); `99,4%` / `90,0%` milik PatchCore pembanding; hapus klaim pasti "turunan Kaggle". |
+| 5 | Klaim "*zero leakage*" & reproduksi | Ganti dengan "tidak terdeteksi irisan eksak ID/hash/piksel", akui peran `test.csv` pada evaluasi/seleksi eksploratori `Mbest`/diagnostik *oracle*, dan bedakan RNG `self.device` (`patchcore.py:144-160`) vs `torch.Generator(device="cpu")` (`exp006_core.py:543-577`). |
+| 6 | Fraksi klip `b1.10` | `b1.10` bukan "non-saturasi": fraksi klip atas rata-rata `4,10%` pada normal; gunakan "pencerahan transisi". |
+| 7 | Unit `20/30` vs `0/40` vs `0/56` & `0/14` | Tiga penyebut berbeda (selektivitas mekanistik, gerbang komparatif non-*oracle*, kelayakan simultan); `cross_clip` tetap sekunder; `T_obs` adalah selisih rerata skor defek-normal. |
+| 8 | Bibliografi & satuan | PNI `6373-6383` (MVTec AD/BTAD/VisA), Kwak & Lee vol. `13, 1037-1048`, Angelopoulos & Bates DOI `10.1561/2200000101`, Heckler-Kram 2026; selisih latensi `+38,96 ms` per batch 10 RoI, `41,28 ms` selisih median antar-sesi, bukan *jitter*. |
+
+- **Koreksi `P1` (presisi tafsir):** logika abstrak EN (*image-level exchangeability*), pemisahan motivasi kelangkaan defek vs prevalensi uji `781/870`, `E_i >= 0` dan `sqrt(d)` sebagai ilustrasi skala norma, `630 klaster` hanya untuk `S3b`, `val_p95` vs `test_norm_p95` sebagai perbedaan ekor, `anchor hit` non-kausal, `T1`/`T2` `b1.25 -> b0.60` (`FPR 40,45%` vs `M0 43,82%`; `T2 52,81%`), tiga aturan *oracle* `AD3_A c1.30` (`4,49%/3,46%`, `5,62%/2,82%`, `4,49%/2,82%`), serta `C4` dibaca dari empat `eval_condition` (`AD3_B` FPR `8,99%`/FNR `2,18%`; `B4_AD1_B` FNR `7,30%`/FPR `1,12%`).
+- **Literatur:** 8 paper baru + 2 pembaruan sumber. Empat inti: **Hendrycks & Dietterich (2019)**, **Heckler, König, & Bergmann (2023)**, **Barber et al. (2023)**, **Gonzalez (1985)**. Dua pembaruan: **Tong et al. (2018)** dan **Heckler-Kram et al. (2026, IJCV 134 artikel 175)**. Empat pelengkap: **Hyun et al. (2024)**, **Huang et al. (2022)**, **Dunn et al. (2023)**, **Tibshirani et al. (2019)**.
+- **Lima tesis debat:** (1) estimand utama selektivitas vs target tunggal vs ambang lintas kondisi; (2) kendali FPR mana yang dipertahankan di sidang; (3) luas arti "gagal satu ambang"; (4) apakah zona radial menyelamatkan pemisahan atau menunjukkan biaya pembatasan; (5) bukti minimum untuk menyebut *clipping* dan `layer3` menghilangkan cacat mikro.
+
+### 18.3 Putaran 2 - Debat `Dospem` dan `Penguji`
+- **`Dospem`** (`Shared\ARAHAN_DOSPEM_PUTARAN2_2026-12-20.md`, `8.334` byte, SHA-256 `B474D1D62859D80FD967EE51C7AB884EF9DD1161CA00D46D7A868E40C422BA95`, mode *read-only*):
+  - **Penyaringan literatur anti-*bloat*:** 4 paper baru + 2 pembaruan wajib masuk; 4 paper sisanya cukup 1 kalimat (Hyun di §2.5.3; Huang di §5.2; Dunn & Tibshirani berbagi 1 kalimat di §5.2).
+  - **5 tesis disetujui:** struktur tiga jawaban berurutan (`20/30` -> `0/40` -> `0/56`/`0/14`); pemisahan jaminan marginal `3/61`, FPR empiris `n=89`, dan ketiadaan jaminan populasi komponen baru; `C6` sebagai kendala per kondisi terburuk; `T_obs < 0` sebagai penalti normal + struktur radial informatif; tiga lapis klaim *clipping* (matematis, model teramati, hipotesis mekanistik).
+  - **Putusan tegas:** **seluruh temuan `P0` wajib masuk `v2.1`**; koreksi `P1` yang memengaruhi presisi logika dan sitasi juga wajib.
+- **`Penguji`** (`Shared\TANGGAPAN_PENGUJI_PUTARAN2_2026-12-20.md`, `11.055` byte, SHA-256 `220346321336FA2540E948F76FB8F213F2DF9B4722970698E99C9C59A97CE201`, mode *read-only*):
+  - **`4/4` temuan tersembunyi `ResearcherE` terverifikasi 100% akurat** terhadap CSV, kode (`exp004_core.py:459-468`, `patchcore_paper.txt:510-530`), dan teks literatur lokal (`lim_2025.txt` Tabel 1-2). Poin `b=9`: dilarang menyimpulkan "Eq. 7 PatchCore terbukti gagal"; yang teruji hanya varian lokal.
+  - **5 tesis diterima dengan syarat:** catatan redundansi `opposite` di cabang `M1`/`B4` + `cross_clip` sebagai uji spesifisitas; semua *p-value*/CI sebagai statistik deskriptif-bersyarat pada koleksi dan graf proksi; *regime routing* murni arah riset lanjutan dengan pengukuran *routing error*; Blok 3 diagnostik sekunder; frasa "hilang permanen" diganti "konsisten dengan hilangnya sebagian sinyal masukan akibat pemetaan *many-to-one*".
+  - **Pagar anti-*overclaim* literatur:** Barber et al. tidak memberi jaminan baru bagi bobot invers grup/deduplikasi; Tong et al. (NP *umbrella*) dipisahkan dari irisan empiris Opsi 1A dan kuantil *split conformal*; Tibshirani et al. dipakai hanya untuk menjelaskan mengapa *weighted conformal covariate shift* tidak otomatis menyelamatkan rezim *clipping*; Dunn et al. dan Gonzalez tidak diklaim terpenuhi oleh *cluster bootstrap*/heuristik JL 128-d; Heckler et al., Hyun et al., Huang et al., dan Hendrycks & Dietterich hanya konteks; Heckler-Kram et al. tetap literatur eksternal dan artefak MVTec lokal berstatus `HISTORICAL`.
+
+### 18.4 Putaran 3 - Sintesis Cetak Biru `v2.1`
+- **Berkas:** `Shared\SINTESIS_V2_1_RESEARCHERE_2026-12-20.md` (`46.742` byte, SHA-256 `4CB362283AB2C3103F526145A0F6C8748F41984590D3B43FBDF4FD9E8D693DF4`). Isi: tabel angka/unit konsisten antarbab (`20/30`, `0/40`, `0/56`, `0/14`), instruksi per berkas untuk 7 berkas, redaksi siap pakai (termasuk pasangan abstrak ID/EN Tahap 4), entri daftar pustaka `24` rujukan, serta checklist 5 butir sebelum serah terima.
+- **Pesan inti:** kontribusi utama harus muncul dari abstrak hingga kesimpulan, yaitu **adaptasi dengan jumlah vektor bank setara memberi penurunan skor yang lebih selektif pada sebagian konfigurasi, sementara kendali keputusan bergantung pada kebijakan ambang dan kondisi uji**.
+- **Pagar yang dipertahankan:** 7 batasan Penguji `EXP006`, batas kesimpulan `S3b`, catatan seed Skema A (`s42` `0/20`; `s100` `18/20`; `s2026` `16/20`), status proposal prospektif, dan larangan menyentuh data/skrip/margin/judul resmi.
+
+### 18.5 Putaran 4 - Eksekusi `researcherP` dan Audit Akhir Auditor QA
+- **Laporan eksekusi:** `Shared\LAPORAN_REVISI_V2_1_2026-12-20.md` (`9.153` byte, SHA-256 `90752EBE83AF528906712D7841F0F63260BC665F0002E7B2174EBF65AFC5FF9C`). `researcherP` melaporkan `0` perubahan pada `RESEARCH_STATUS.md`, `RESEARCH_SCOPE_REGISTRY.json`, `RESEARCH_DECISION_LOG_03.md`, `PROPOSAL_SKRIPSI_v1.docx`, dan data `EXP001`-`EXP006`; `0` `git commit`.
+- **Backup `v2.0`:** `C:\Users\GabrielBatavia\OpenBot\Agents\agent-30f35199-7862-4f5f-9fe0-1b100672a386\backups\thesis_draft_v2_0_before_v2_1_2026-12-20\` (`7/7` berkas + `SHA256_BACKUP_V2_0.json`). Notulen memverifikasi ulang `7/7` hash backup cocok dengan hash `v2.0` pada Keputusan Lanjutan 17.
+
+| Berkas (`docs/thesis_draft_v1/`) | Ukuran `v2.0 -> v2.1` (Byte) | SHA-256 `v2.0` (awal) | SHA-256 `v2.1` |
+| :--- | :---: | :--- | :--- |
+| `00_INDEX_DAN_HALAMAN_DEPAN.md` | `25.606 -> 25.671` | `094CDFE2822F5F60...` | `9C447B998432F0211B58938F958BBE1D0AEB7625793665D318E52FBCF5A5D270` |
+| `BAB_1_PENDAHULUAN.md` | `26.424 -> 28.016` | `2AFFEA1C19303328...` | `CD7CABADC94C82E65CA6E90D5B3C19BA01B2DE5FAFE8C431BBC1F53F0C343335` |
+| `BAB_2_TINJAUAN_PUSTAKA_DAN_LANDASAN_TEORI.md` | `28.673 -> 33.735` | `4AE65755AD3583FA...` | `DEBD0473BF9BA4B8B4CD3766A360EFA5A9B56E4A28CDFC95DBE3D7411CE41BEF` |
+| `BAB_3_METODOLOGI_PENELITIAN.md` | `31.747 -> 34.884` | `0B565367CD5529B1...` | `B257AFC418099E58DF28ED8181811DD58B56C4A5365C810E1D48CDBF8CC1F979` |
+| `BAB_4_HASIL_DAN_PEMBAHASAN.md` | `95.478 -> 98.607` | `21A3E28FD78FA12A...` | `3D202EFA14E87DCB4273B1B92698A9B7C6C77B2F3A4EB209E399FFC2E4AC8CA0` |
+| `BAB_5_KESIMPULAN_DAN_SARAN.md` | `15.510 -> 15.758` | `434B1A449A8E7C3C...` | `F3C49A4D588901310CA25A9F813E2C75484FA68E7037FC5EC19EF1C48F24DF2A` |
+| `DAFTAR_PUSTAKA.md` | `5.067 -> 6.661` | `F023FC3B383FB569...` | `6409A4278CBB5C65815A2487AE7C86C2029C74A767AEE67ABF1CA5D94680FAA4` |
+
+- **Perubahan pokok per berkas (ringkas, dari laporan `researcherP`):**
+  - `00_INDEX`: penanda `v2.1`, abstrak ID/EN sepadan (tesis utama, prevalensi `781/870`, penggantian "*zero leakage*", metrik `M3` `0,8700`, varian lokal `b=9`, peringkat `A2`/`B4`/`B6`, konvensi Opsi 1A v2 `4,49%/2,82%`, `+41,28 ms`), Daftar Isi `24` rujukan, 5 baris bukti `P0`/`P1` baru.
+  - `BAB_1`: integrasi Hendrycks & Dietterich (2019) dan Heckler-Kram et al. (2026); pemisahan konteks umum cacat vs label tingkat citra; paragraf transparan `test.csv`; revisi redaksi `RQ3`/`RQ5`/`RQ6` dan tujuan; fokus §1.5 pada urutan tiga penyebut dan *trade-off* `B4`.
+  - `BAB_2`: koreksi `P0` Tabel 2.1 (Lim, Bae, Heckler-Kram, Kwak & Lee); Heckler et al. (2023) §2.4.1; Gonzalez (1985) §2.4.2 + hapus "*convex hull*"; tiga notasi skor `S_1NN`/`S_Roth`/`S_lokal,b` §2.4.3-2.4.4; Hendrycks & Dietterich §2.5.1; aljabar `M1` §2.5.2; Hyun et al. §2.5.3; Barber et al. & Tong et al. + pagar §2.5.4; `sqrt(d)` sebagai ilustrasi §2.6.
+  - `BAB_3`: label `630 klaster` khusus `S3b`; peran `test.csv` di Tabel 3.1/§3.2.3; atribusi RNG `self.device` vs CPU dan heuristik *farthest-first* 128-d; catatan amplop `tau` historis; penguncian `Mbest` dan varian lokal `b=9`; pembedaan Skema A/B vs kapasitas-setara; `k=ceil((n+1)(1-alpha))`, `nextafter`, maksimum per citra, `cross_clip` sekunder; keluarga Holm eksplisit dan `p_MC` per baris.
+  - `BAB_4`: koreksi §4.1-4.3 (ekor normal, bukti klip `EXP003` `23,42%` vs `11,56%` pada `b1.25`, relokasi *argmax*, asosiasi *feature drift*); §4.4 (judul "Kegagalan `M1` pada Saturasi Digital Tinggi", paragraf many-to-one, non-kesetaraan FNR); koreksi `P0` §4.5 (`A2`/`B4`/`B6`, `A4`/`B6` dengan dua kontras Holm, varian lokal `b=9`); §4.8 (transisi `b1.10` `4,10%`, *spillover* bergantung kondisi/ambang, tiga aturan *oracle*, `anchor hit` non-kausal, `+38,96 ms` vs `523,99 ms` vs `+41,28 ms`); §4.9 (Barber/Gonzalez/Heckler/Tong, `T_obs < 0`, `C4` 4 kondisi vs agregat `C6`); §4.10 (Heckler-Kram).
+  - `BAB_5`: penyelarasan penuh `RQ1`-`RQ6` (termasuk teks baku `RQ3`, urutan tiga penyebut, pemisahan `cross_clip`, zona radial, `B4+AD1` vs `AD3`, kegagalan `C4`); §5.2 dengan Heckler-Kram, Huang, dan kalimat gabungan Dunn-Tibshirani.
+  - `DAFTAR_PUSTAKA`: `24` rujukan terverifikasi; 8 entri baru (Barber, Dunn, Gonzalez, Heckler, Hendrycks & Dietterich, Huang, Hyun, Tibshirani) + pembaruan Tong (2018), Heckler-Kram (2026), Bae (halaman), Kwak & Lee (volume), Angelopoulos & Bates (DOI).
+- **Audit akhir:** `Shared\AUDIT_THESIS_V2_1_2026-12-20.md` (`17.207` byte, SHA-256 `0700ADD2BEA549827EB2F8EFDBEAF5349C2EBCC8E8114D70D4EDED6DE8411778`), mode **STRICTLY READ-ONLY** (`0` berkas `F:\SkripsiIndo` diubah/dibuat/dihapus).
+
+| Pemeriksaan Audit | Hasil |
+| :--- | :--- |
+| Integritas 7 berkas `v2.1` | `7/7` ukuran dan SHA-256 cocok dengan laporan `researcherP`; `7/7` hash `v2.0` pada `SHA256_BACKUP_V2_0.json` tersimpan. |
+| Koreksi `P0`/`P1` Putaran 2 | Seluruh koreksi peringkat `A2`/`B4`/`B6`, arah `K=10.000`, pemisahan rumus lokal `b=9` vs Pers. (7) Roth, angka & protokol Lim et al., pencabutan "*zero leakage*", atribusi RNG, pembacaan `C4` 4 kondisi vs agregat `C6`, dan urutan `20/30 -> 0/40 -> 0/56 & 0/14` cocok `100%` dengan CSV dan kode. |
+| `24/24` sitasi | Seluruh entri diverifikasi eksternal (judul, penulis, tahun, *venue*/volume/halaman, DOI/URL), dirujuk aktif di `BAB_1`-`BAB_5`, `0` sitasi yatim dua arah. |
+| Pagar anti-*overclaim* | Barber, Tong, Dunn, Tibshirani, Gonzalez, Heckler, Hyun, Huang, Hendrycks & Dietterich, dan Heckler-Kram terpasang konsisten. |
+| Token terlarang | `0` pelanggaran (termasuk "zero leakage", "irreversible"/"ireversibel", "aliran campuran", "convex hull", "turunan Kaggle", "FNR spasial", "menopang", "korupsi", angka `p_wilcoxon_raw` lintas-dimensi). |
+| Imutabilitas | `git diff --name-only HEAD` hanya 7 berkas `docs/thesis_draft_v1/*.md`; `PROPOSAL_SKRIPSI_v1.docx`, `RESEARCH_STATUS.md`, `RESEARCH_SCOPE_REGISTRY.json`, dan log keputusan tidak berubah; manifest `EXP004` `100/100`, `EXP005` `288/288`, `EXP006` `895/895` cocok `0` *mismatch*. |
+
+- **Dua catatan non-pemblokir Auditor QA:** (a) sitasi in-text `Dabhi` di `BAB_1`-`BAB_3` dapat diseragamkan menjadi `(Dabhi, t.t.)` saat polesan akhir; (b) berkas referensi historis di luar draf (`references/REFERENCE_REGISTER.md`, `LITERATURE_COMPARISON.csv`) masih memuat catatan lama (`99.4%`/"*convex hull*"/"Kaggle-derived") meski naskah `v2.1` sudah dikoreksi penuh. Eksekusi ulang GPU tidak dijalankan; proposal hanya diverifikasi tidak berubah pada level berkas/Git.
+
+### 18.6 Verifikasi Hash Dokumen & Integritas Git saat Pencatatan (Notulen)
+| Dokumen | SHA-256 | Ukuran | Catatan |
+| :--- | :--- | ---: | :--- |
+| `Shared\BEDAH_V2_DAN_PAPER_RESEARCHERE_2026-12-20.md` | `2F3818B46EE93AFBE9F622EEE2850877B20B941D21D1694026D6C0A084BDD586` | `30.303` B | Putaran 1 |
+| `Shared\ARAHAN_DOSPEM_PUTARAN2_2026-12-20.md` | `B474D1D62859D80FD967EE51C7AB884EF9DD1161CA00D46D7A868E40C422BA95` | `8.334` B | Putaran 2 |
+| `Shared\TANGGAPAN_PENGUJI_PUTARAN2_2026-12-20.md` | `220346321336FA2540E948F76FB8F213F2DF9B4722970698E99C9C59A97CE201` | `11.055` B | Putaran 2 |
+| `Shared\SINTESIS_V2_1_RESEARCHERE_2026-12-20.md` | `4CB362283AB2C3103F526145A0F6C8748F41984590D3B43FBDF4FD9E8D693DF4` | `46.742` B | Putaran 3; identik dengan lampiran pesan Aslab |
+| `Shared\LAPORAN_REVISI_V2_1_2026-12-20.md` | `90752EBE83AF528906712D7841F0F63260BC665F0002E7B2174EBF65AFC5FF9C` | `9.153` B | Putaran 4; identik dengan lampiran pesan Aslab |
+| `Shared\AUDIT_THESIS_V2_1_2026-12-20.md` | `0700ADD2BEA549827EB2F8EFDBEAF5349C2EBCC8E8114D70D4EDED6DE8411778` | `17.207` B | Putusan `LOLOS`; identik dengan lampiran pesan Aslab |
+| `docs\thesis_draft_v1\*` (7 berkas `v2.1`) | lihat tabel 18.5 | `243.332` B total | `7/7` cocok dengan laporan revisi dan audit |
+| `docs\RESEARCH_DECISION_LOG_03.md` (sebelum entri ini) | `D54E4B4CF38FE2C8E2DDD88DF84348D5F3E4EB236F34EE88F566AABE765267D1` | `70.935` B | Disalin ke `backup_RESEARCH_DECISION_LOG_03_before_kep18_2026-12-20.md`; hash backup identik |
+| `docs\proposal_skripsi_v1\PROPOSAL_SKRIPSI_v1.docx` | `B14A3D61C1DC866285B84716D0AA078E0733227F7A33F056B1798257BEEE2A4A` | tidak diubah | Tetap Opsi A, commit `16c6207` |
+
+- **Kondisi Git sebelum pencatatan:** `HEAD` `c450e7cefcbfc27d7570cbd8399b7059dd8bf4cf`; `git status --short` hanya 7 berkas `docs/thesis_draft_v1/*.md` berstatus `M` + `?? .../006_exp005_memory_bank_adaptation_v1/scores/`. `git diff --stat` naskah: `+274 / -243` baris. Tidak ada perubahan pada `RESEARCH_STATUS.md`, `RESEARCH_SCOPE_REGISTRY.json`, proposal, skrip, konfigurasi, tabel, figur, atau manifest `EXP001`-`EXP006`.
+
+### 18.7 Pencatatan Git & Integritas
+- Entri ini murni aditif terhadap isi log sebelum baris peta berkas; baris peta baru untuk revisi `v2.1` dan audit Putaran 4 ditambahkan di akhir tabel peta. Backup log sebelum entri ini: `backup_RESEARCH_DECISION_LOG_03_before_kep18_2026-12-20.md` di folder agen Notulen (SHA-256 `D54E4B4CF38FE2C8E2DDD88DF84348D5F3E4EB236F34EE88F566AABE765267D1`, `70.935` byte, identik dengan berkas sebelum entri).
+- **Kebijakan Git yang dijalankan Notulen atas tugas Aslab:** 7 commit terpisah, satu untuk setiap berkas `docs/thesis_draft_v1/` (`00_INDEX_DAN_HALAMAN_DEPAN.md`, `BAB_1_PENDAHULUAN.md`, `BAB_2_TINJAUAN_PUSTAKA_DAN_LANDASAN_TEORI.md`, `BAB_3_METODOLOGI_PENELITIAN.md`, `BAB_4_HASIL_DAN_PEMBAHASAN.md`, `BAB_5_KESIMPULAN_DAN_SARAN.md`, `DAFTAR_PUSTAKA.md`) + 1 commit terpisah untuk `RESEARCH_DECISION_LOG_03.md` (total 8 commit). Setiap pesan commit diakhiri trailer `Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>`. Tidak dijalankan `git rebase`, `git reset`, `git commit --amend`, atau `git push`; `006_exp005_memory_bank_adaptation_v1/scores/` dan seluruh bukti numerik `EXP001`-`EXP006` tidak disentuh. Hash 8 commit baru tercatat di riwayat Git dan laporan kepada Aslab.
+- `RESEARCH_STATUS.md` dan `RESEARCH_SCOPE_REGISTRY.json` tidak diubah dalam pencatatan ini; hash keduanya tetap seperti Keputusan Lanjutan 16.7 (`F9F19333...` dan `E318C5FB...`).
+
+---
+
 ## Ringkasan Peta Berkas Log & Audit Aktif
 | Kategori | Lokasi Berkas | Ringkasan Isi |
 | :--- | :--- | :--- |
@@ -358,3 +469,4 @@
 | **Rancangan & Re-verifikasi `EXP006`** | `C:\Users\GabrielBatavia\OpenBot\Shared\RENCANA_DESAIN_EXP006_2026-12-19.md`, `PEMETAAN_TEKNIS_LAB_EXP006_2026-12-19.md`, `REVIEW_RANCANGAN_EXP006_2026-12-19.md`, `AUDIT_RANCANGAN_EXP006_2026-12-19.md`, `AUDIT_REVERIFIKASI_EXP006_2026-12-20.md`, `EXP006_PREP\` | Desain v1.1 + pemetaan lab v2 + Opsi 1A v2; `CONDITIONAL HOLD` $\to$ `LOLOS` (`7/7` temuan tertutup); tahap rancangan (otorisasi, penguncian, eksekusi, dan audit menyusul - lihat baris Hasil, Audit & Penutupan `EXP006`). |
 | **Hasil, Audit & Penutupan `EXP006`** | `experiments/007_exp006_mechanistic_b4_v1/` (protokol, konfigurasi, manifest, 17 tabel, 4 pasang figur, analisis, log), `C:\Users\GabrielBatavia\OpenBot\Shared\AUDIT_HASIL_EXP006_2026-12-20.md`, `REVIEW_HASIL_EXP006_2026-12-20.md`, `LAPORAN_HASIL_EXP006_2026-12-20.md`, `KONSULTASI_DOSPEM_EXP006_2026-12-20.md`, `NOTULEN_EXP006_SELESAI_2026-12-20.md` | `EXP006` terkunci, dieksekusi penuh, `LOLOS` QA & `DITERIMA` Penguji dengan 7 batasan klaim; Dospem mengunci fase eksperimen `EXP001`-`EXP006` dan mengarahkan integrasi naskah `v2.0`. |
 | **Integrasi Naskah `v2.0` & Audit Akhir** | `docs/thesis_draft_v1/` (7 berkas `v2.0`), `C:\Users\GabrielBatavia\OpenBot\Shared\AUDIT_THESIS_V2_2026-12-20.md`, `CHALLENGE_RESEARCHERE_2026-12-20.md`, `RINGKASAN_PROPOSAL_DAN_V2_2026-12-20.md` | Integrasi `EXP001`-`EXP006` oleh `researcherP`: challenge `ResearcherE`, validasi silang `Penguji`, 7 batasan klaim + 3 catatan QA; audit QA `LOLOS`; prasyarat finalisasi `PROPOSAL_SKRIPSI_v1.docx` (lihat Keputusan Lanjutan 17). |
+| **Revisi Naskah `v2.1`, Opsi A & Audit Putaran 4** | `docs/thesis_draft_v1/` (7 berkas `v2.1`), `C:\Users\GabrielBatavia\OpenBot\Shared\BEDAH_V2_DAN_PAPER_RESEARCHERE_2026-12-20.md`, `ARAHAN_DOSPEM_PUTARAN2_2026-12-20.md`, `TANGGAPAN_PENGUJI_PUTARAN2_2026-12-20.md`, `SINTESIS_V2_1_RESEARCHERE_2026-12-20.md`, `LAPORAN_REVISI_V2_1_2026-12-20.md`, `AUDIT_THESIS_V2_1_2026-12-20.md` | Diskusi imersif 4 putaran: bedah `v2.0` + 8 paper baru (`ResearcherE`), debat `Dospem`/`Penguji`, sintesis `v2.1`, eksekusi `researcherP`; audit QA `LOLOS` `24/24` sitasi. Peneliti menetapkan **Opsi A** (`PROPOSAL_SKRIPSI_v1.docx` tetap prospektif). |
