@@ -500,6 +500,91 @@
 
 ---
 
+## Keputusan Lanjutan 20 (21 Des 2026, Sore WITA): Jalur Opsional Opsi #2 Dieksekusi (`OPTIONAL_PADIM_COMPARISON_v1`), Audit QA `PASS` dengan Koreksi Minor, dan 3 Koreksi P0 `ResearcherE`; Jalur Wajib `EXP001`-`EXP006` & Naskah `v2.1` Tetap Terkunci
+
+- **Sifat entri:** mencatat **eskalasi cadangan yang disetujui peneliti** dan hasil eksekusi jalur opsional terisolasi. Ini **bukan** perubahan pada pertanyaan utama skripsi: Opsi A, naskah `v2.1` (audit QA `LOLOS`, `24/24` sitasi), proposal `PROPOSAL_SKRIPSI_v1.docx`, dan fase eksperimen `EXP001`-`EXP006` yang dikunci pada Keputusan Lanjutan 16 tetap berlaku dan tidak diubah.
+- **Batas perubahan:** tidak ada perubahan pada bukti numerik terproteksi (`EXP001`-`EXP006`, manifes `100/100`, `288/288`, `895/895`), laporan historis, `RESEARCH_STATUS.md`, `RESEARCH_SCOPE_REGISTRY.json`, maupun `docs/thesis_draft_v1/`. Seluruh kegiatan Opsi #2 berada di jalur terpisah (`experiments/optional_padim_comparison_v1/` dan `scripts/optional_padim_v1/`).
+
+### 20.1 Latar dan Keputusan Eskalasi Cadangan (20-21 Des 2026)
+
+| Hal | Isi keputusan |
+| :--- | :--- |
+| **Pemicu** | Peneliti bersiap menghadapi kemungkinan permintaan dosen/Prof. Rosa untuk menaikkan tingkat kesulitan di luar tugas biasa. |
+| **Yang dikunci** | Jalur wajib `EXP001`-`EXP006` + naskah `v2.1` tetap dikunci (`LOLOS` audit QA, aman di GitHub). |
+| **Jalur cadangan** | **Opsi #2**: perbandingan berpasangan **PaDiM-style vs Simplified PatchCore pada 550 kanal identik**, dijalankan sebagai jalur opsional terisolasi (Step 1 desain/teori, Step 2 eksekusi). |
+| **Yang ditunda** | Uji fisik meja (Opsi #1) ditunda sampai peneliti kembali ke Indonesia. |
+| **Yang tidak dijalankan** | Opsi #3 (kebijakan ambang per rezim/abstensi) tidak dijalankan lebih dulu. |
+| **Dasar tertulis** | Catatan Lanjutan 19 (20 Des 2026) mencatat usulan Step 1 sebagai usulan untuk Prof. Rosa, belum diotorisasi; entri ini mencatat kelanjutannya menjadi eksekusi yang disetujui peneliti. |
+
+### 20.2 Eksekusi Step 2 dan Hasil Kunci
+
+- **Lokasi terisolasi:** `F:\SkripsiIndo\casting_product_anomaly_detection\experiments\optional_padim_comparison_v1\` (`protocol\PROTOCOL_OPTIONAL_PADIM_v1.md`, `configs\config_optional_padim_v1.yaml`, `manifests\LOCKED_CONFIG_OPTIONAL_PADIM_v1.json`, `tables\`, `scores\`) dan skrip `scripts\optional_padim_v1\` (`check_prereqs.py`, `run_optional_padim_v1.py`).
+- **Pembekuan konfigurasi:** `550` kanal identik `seed=42`; `locked_before_test_scoring = true`; `locked_utc` tercatat `504,15` detik sebelum berkas skor uji ditulis. Resep dikunci sebelum penskoran, sedangkan nilai ambang berasal dari normal validasi.
+- **Sumber daya terukur (RTX 3050 6 GB):** total `503,5` detik (`basis_350` `267,4` dtk, `basis_330` `234,2` dtk); puncak VRAM `1.818,3` MiB allocated / `2.038,0` MiB reserved; ukuran representasi `padim_d550` `1.183,79` MiB vs `pc_d550` `10,49` MiB (rasio sekitar `113x`).
+- **Temuan 1 - alarm palsu saat ranking bertahan (`b0.60`):** gejala muncul pada **kedua** metode dan **kedua** basis, tetapi besar dan urutannya berubah saat basis latih dibangun ulang.
+
+| Basis | Metode | AUROC `b0.60` | Kenaikan FPR (`T_conf_ref_frozen_p5`) |
+| :--- | :--- | ---: | ---: |
+| `basis_350` | `padim_d550` | 0,9715 | `+11,24 pp` (CI `[+5,32, +19,12]`) |
+| `basis_350` | `pc_d550` | 0,9925 | `+4,49 pp` (CI `[-1,18, +10,58]`, meliputi nol) |
+| `basis_330` | `padim_d550` | 0,9704 | `+6,74 pp` (CI `[+2,15, +12,82]`) |
+| `basis_330` | `pc_d550` | 0,9971 | `+39,33 pp` (CI `[+28,74, +50,67]`) |
+
+- **Temuan 2 - kegagalan deteksi pada saturasi digital (`b1.40`, `ROC_diag_oracle_fpr5` pada FPR `4,49%`):** **kedua metode runtuh**. `padim_d550` FNR oracle `100,00%` (`basis_350`) dan `100,00%` (`basis_330`); `pc_d550` `99,23%` (`basis_350`) dan `99,36%` (`basis_330`). Pada `T_conf_target_p5` FNR tetap `95,77%`-`98,21%`.
+- **Temuan 3 - kebijakan satu ambang:** **`0/32`** uji irisan Neyman-Pearson (`C6` dan `C4`) layak; **`0/8`** kebijakan `T_conf_joint_C6_p5/p10` memenuhi `FPR <= 5%` dan `FNR <= 5%` (`worst_FPR` `7,87%`-`14,61%`, `worst_FNR` `98,08%`-`100,00%`).
+- **Arti bagi skripsi:** mengganti aturan skor (Gaussian per lokasi vs `1-NN` global) **tidak** memulihkan deteksi pada setup ini, jadi kegagalan `b1.40` bukan semata soal aturan jarak. Namun penyebab kausalnya belum terisolasi (lihat 20.4).
+
+### 20.3 Audit Independen Auditor QA (`PASS`) dan Temuan Koreksi Minor
+
+- **Kepatuhan protokol & pembekuan pra-uji: `PASS`.** `protocol_sha256`, `config_sha256`, dan `550` kanal `seed=42` cocok eksak; rekomputasi independen dari `optional_padim_scores_float64.npz` cocok dengan `192` baris `optional_padim_summary.csv` (galat maks `4,56e-8`), `32` baris `optional_padim_np_feasibility.csv` (galat maks `4,48e-8`), dan `8` baris `optional_padim_joint_c6_summary.csv` (eksak).
+- **Isolasi penuh: `PASS`.** `docs/thesis_draft_v1/` (`v2.1`), `PROPOSAL_SKRIPSI_v1.docx`, `RESEARCH_STATUS.md`, dan `RESEARCH_SCOPE_REGISTRY.json` tanpa perubahan; `HEAD` tetap `9ef6678`; manifes `EXP004` (`100/100`), `EXP005` (`288/288`), `EXP006` (`895/895`) utuh dengan `0` mismatch.
+- **Tiga koreksi minor tabel laporan §2:** (a) `basis_330 | padim_d550 | reference_1.00` FNR target tertulis `9,86%`, seharusnya `9,73%` (`76/781`); (b) `basis_350 | pc_d550 | contrast_1.30` tertulis `- | - | -`, seharusnya `FPR 100,00%`, FNR target `54,55%`, FNR oracle `70,29%`; (c) `basis_330 | padim_d550 | brightness_0.60` FNR target tertulis `-`, seharusnya `22,66%`, dan `2` baris `basis_330 | contrast_1.30` belum dimuat. Angka §1 dan §3 lain cocok `100%`.
+
+### 20.4 Tantangan Ulang Metodologi `ResearcherE`: 3 Koreksi P0 Wajib
+
+| # | Koreksi P0 | Alasan |
+| :--- | :--- | :--- |
+| 1 | **Cabut penyajian `p` McNemar dari narasi DiD `b0.60`** | McNemar menguji perbedaan antarmetode pada **satu** kondisi, bukan interaksi DiD lintas kondisi (`b0.60` vs `ref`). Nilai `p` tetap boleh ada sebagai uji kondisi tunggal yang terpisah. |
+| 2 | **Cabut istilah "zero leakage"** | Ganti menjadi **"nol duplikat eksak yang terdeteksi, dengan `51/60` tautan graf `broad` antara set kalibrasi dan `train` pada kedua basis"**, konsisten dengan struktur graf pada `EXP006`. Graf `broad` memberi `49` klaster dari `60` kalibrasi, `33/60` terhubung ke normal uji, dan `10/60` ke defek uji. |
+| 3 | **Cabut atribusi kausal tunggal `embedding + clipping`** | Kegagalan `b1.40` adalah kegagalan **bersama** kedua metode; kontribusi relatif representasi beku, `clipping`, regularisasi, posisi spasial, kapasitas, dan stabilitas `seed` belum terisolasi secara kausal. |
+
+- **Catatan teknis pendukung untuk sidang:** keadilan `d=550` mengendalikan masukan fitur, tetapi belum mengisolasi sensitivitas `seed` tunggal, kapasitas efektif (`1.183,79` MiB vs `10,49` MiB), dan asumsi penyelarasan spasial per lokasi. `cholesky_failures = 0` tercapai secara numerik, tetapi `ridge` memasok hampir seluruh varians pada `>=201/221` arah per sel (dimensi efektif rendah terhadap `n=330`/`350`), sehingga struktur kovarians didominasi regularisasi.
+- **Anomali yang dicatat:** lonjakan FPR `pc_d550` di `b0.60` jauh lebih besar di `basis_330` (`+39,33 pp`) daripada `basis_350` (`+4,49 pp`); FP dari `ref` ke `target` naik `4 -> 39` (`basis_330`) dan `1 -> 5` (`basis_350`), sementara ambang referensi `330` (`1,44006`) lebih rendah daripada `350` (`1,51457`) dan berada dekat median skor normal target. AUROC hampir tidak berubah, jadi ini gejala titik operasi ambang, bukan kerusakan ranking.
+- **Putusan `ResearcherE`:** hasil **layak sebagai lampiran/cadangan eksploratori** setelah koreksi minor tabel dan 3 koreksi P0 di atas; belum layak disajikan sebagai klaim kausal atau sebagai bukti utama skripsi.
+
+### 20.5 Penerapan Koreksi (Disetujui Peneliti, 21 Des 2026)
+
+- Peneliti **menyetujui** penerapan seluruh koreksi tabel §2 dan 3 koreksi P0 pada `C:\Users\GabrielBatavia\OpenBot\Shared\LAPORAN_OPSIONAL_OPSI2_PADIM_2026-12-21.md` (jalur opsional saja) dan meminta pencatatan lengkap oleh Notulen.
+- **Status saat pencatatan:** versi laporan `6.391` byte (SHA-256 `AA44CCF0670AF28D639C410C035193131FAF280857984B5E41C9483DB7D22E10`, `17:08:57` WITA) sudah memuat koreksi tabel §2: `9,73%`, baris `contrast_1.30` terisi (`basis_350` `pc_d550`: FPR `100,00%`, FNR target `54,55%`, FNR oracle `70,29%`; `basis_330` `padim_d550` dan `pc_d550` dimuat), serta `brightness_0.60 | basis_330 | padim_d550` FNR target `22,66%`. Kalimat `zero leakage` dan atribusi `embedding + clipping` juga sudah diganti, dan `p` McNemar dipisahkan dari narasi DiD.
+- **Verifikasi Notulen (mandiri, terhadap CSV):** `basis_350 | pc_d550 | contrast_1.30 | T_conf_target_p5` = `tn 79 / fp 10 / fn 426 / tp 355` -> FPR `11,24%` (ambang referensi: `fp 89` -> `100,00%`), FNR `54,55%`, oracle `70,29%`; `basis_330 | padim_d550 | brightness_0.60 | T_conf_target_p5` `fn 177` -> `22,66%`; `basis_330 | padim_d550 | reference_1.00 | T_conf_target_p5` `fn 76` -> `9,73%`. Ketiganya cocok dengan versi terkoreksi.
+- **Yang masih perlu ditutup:** penerapan koreksi P0 pada narasi §3/§4 laporan (bukan hanya §2) perlu dipastikan selesai oleh Aslab sebelum laporan ini disodorkan ke Prof. Rosa atau Penguji; Notulen hanya mencatat, tidak mengedit laporan jalur opsional.
+
+### 20.6 Status, Batas Klaim, dan Hal yang Tidak Berubah
+
+| Hal | Status saat pencatatan (21 Des 2026, sore WITA) |
+| :--- | :--- |
+| Langkah resmi skripsi | **Tidak berubah**: Opsi A, naskah `v2.1`, `EXP001`-`EXP006` terkunci. Opsi #2 tetap jalur opsional terisolasi. |
+| Penggunaan hasil Opsi #2 | Lampiran/subbab eksploratori terpisah bila diminta pembimbing, dengan label **"Evaluasi Diagnostik-Eksploratori Lintas Metode (Jalur Opsional) pada Previously Exposed Test Set (n=870)"**. |
+| Klaim yang dilarang | Mengatakan salah satu metode lebih unggul secara umum, mengklaim sebab tunggal kegagalan `b1.40`, menyebut `zero leakage`, atau memakai `p` McNemar sebagai uji DiD. |
+| Pengujian lanjutan | Tidak ada eksperimen baru, pelatihan, atau inferensi tambahan yang diotorisasi dalam entri ini. |
+| Tindak lanjut | Rapikan narasi §3/§4 laporan, lalu simpan sebagai lampiran cadangan; keputusan memakainya menunggu arahan Prof. Rosa. |
+
+### 20.7 Bukti, Hash, dan Integritas Git
+
+| Berkas | Ukuran | SHA-256 | Catatan |
+| :--- | ---: | :--- | :--- |
+| `Shared\RENCANA_OPSIONAL_OPSI2_PADIM_2026-12-20.md` | `26.603` B | `310274C4B9112D91A53C19686D8FB0DA5488CC986A2424B524E5644B1085503B` | Step 1, tidak berubah sejak Catatan Lanjutan 19 |
+| `Shared\AUDIT_DAN_CHALLENGE_OPSIONAL_OPSI2_2026-12-21.md` | `4.333` B | `84BB6B50CB3C3B284E29B4FA526226937EF9EEAB102D25E75FF0E68698AB85CE` | Ringkasan audit QA + tantangan `ResearcherE`, `17:06:31` |
+| `Shared\CHALLENGE_OPSIONAL_OPSI2_PADIM_RESEARCHERE_2026-12-21.md` | `11.377` B | `580008FD5C718826B83507CC10479429856F101CDC88FAC0FFFB194BE23827A5` | Tantangan penuh, `17:05:59`; salinan di `Shared\Transfers\b8a9a8e0-...\` |
+| `Shared\LAPORAN_OPSIONAL_OPSI2_PADIM_2026-12-21.md` (terkoreksi) | `6.391` B | `AA44CCF0670AF28D639C410C035193131FAF280857984B5E41C9483DB7D22E10` | Versi awal `5.444` B; koreksi §2 sudah masuk |
+| `docs\RESEARCH_DECISION_LOG_03.md` (sebelum entri ini) | `101.548` B | `06583AEBE5DCDD0C126CA40B659B10FFEE0CC75AAB22B0A93D5802B100E81642` | Disalin ke `backup_RESEARCH_DECISION_LOG_03_before_kep20_2026-12-21.md`, hash identik |
+| `experiments\optional_padim_comparison_v1\` | `10` berkas, `509.550` B | lihat `manifests\` | Protokol, konfigurasi, `3` tabel, `3` manifest, skor `.npz`; belum dilacak Git |
+
+- **Kondisi Git sebelum pencatatan:** `HEAD` `9ef6678` (`docs: log optional Opsi 2 PaDiM vs Simplified PatchCore proposal`); `git status --short` hanya `?? .../006_exp005_memory_bank_adaptation_v1/scores/`, `?? .../optional_padim_comparison_v1/`, dan `?? .../scripts/optional_padim_v1/`. Tidak ada `M` pada dokumen tata kelola, naskah `v2.1`, atau proposal.
+- **Entri ini murni aditif:** seluruh isi log sebelum baris peta berkas tidak diubah; satu baris peta baru untuk jalur opsional Opsi #2 ditambahkan di akhir tabel peta. Tidak dijalankan `git rebase`, `git reset`, `git commit --amend`, atau `git push`; tidak ada bukti numerik `EXP001`-`EXP006` yang disentuh.
+
+---
+
 ## Ringkasan Peta Berkas Log & Audit Aktif
 | Kategori | Lokasi Berkas | Ringkasan Isi |
 | :--- | :--- | :--- |
@@ -514,3 +599,4 @@
 | **Integrasi Naskah `v2.0` & Audit Akhir** | `docs/thesis_draft_v1/` (7 berkas `v2.0`), `C:\Users\GabrielBatavia\OpenBot\Shared\AUDIT_THESIS_V2_2026-12-20.md`, `CHALLENGE_RESEARCHERE_2026-12-20.md`, `RINGKASAN_PROPOSAL_DAN_V2_2026-12-20.md` | Integrasi `EXP001`-`EXP006` oleh `researcherP`: challenge `ResearcherE`, validasi silang `Penguji`, 7 batasan klaim + 3 catatan QA; audit QA `LOLOS`; prasyarat finalisasi `PROPOSAL_SKRIPSI_v1.docx` (lihat Keputusan Lanjutan 17). |
 | **Revisi Naskah `v2.1`, Opsi A & Audit Putaran 4** | `docs/thesis_draft_v1/` (7 berkas `v2.1`), `C:\Users\GabrielBatavia\OpenBot\Shared\BEDAH_V2_DAN_PAPER_RESEARCHERE_2026-12-20.md`, `ARAHAN_DOSPEM_PUTARAN2_2026-12-20.md`, `TANGGAPAN_PENGUJI_PUTARAN2_2026-12-20.md`, `SINTESIS_V2_1_RESEARCHERE_2026-12-20.md`, `LAPORAN_REVISI_V2_1_2026-12-20.md`, `AUDIT_THESIS_V2_1_2026-12-20.md` | Diskusi imersif 4 putaran: bedah `v2.0` + 8 paper baru (`ResearcherE`), debat `Dospem`/`Penguji`, sintesis `v2.1`, eksekusi `researcherP`; audit QA `LOLOS` `24/24` sitasi. Peneliti menetapkan **Opsi A** (`PROPOSAL_SKRIPSI_v1.docx` tetap prospektif). |
 | **Usulan Opsi #2 `PaDiM-style` vs `Simplified PatchCore` (belum disetujui)** | `C:\Users\GabrielBatavia\OpenBot\Shared\RENCANA_OPSIONAL_OPSI2_PADIM_2026-12-20.md` | Usulan Step 1 desain/teori `ResearcherE` untuk Prof. Rosa: embedding beku sama, Gaussian per posisi + ridge/Cholesky vs 1-NN global PatchCore \(d=550, K=5.000\); enam kondisi C6, tiga kebijakan ambang dari 60 normal kalibrasi, dan estimasi sumber daya. **Status usulan, belum diotorisasi; tidak mengubah Opsi A, `v2.1`, atau fase `EXP001`-`EXP006` yang terkunci** (Catatan Lanjutan 19). |
+| **Eksekusi & Audit Jalur Opsional Opsi #2** | `experiments/optional_padim_comparison_v1/` (`protocol/`, `configs/`, `tables/`, `manifests/`, `scores/`), `scripts/optional_padim_v1/`, `C:\Users\GabrielBatavia\OpenBot\Shared\LAPORAN_OPSIONAL_OPSI2_PADIM_2026-12-21.md`, `AUDIT_DAN_CHALLENGE_OPSIONAL_OPSI2_2026-12-21.md`, `CHALLENGE_OPSIONAL_OPSI2_PADIM_RESEARCHERE_2026-12-21.md` | Step 2 selesai terisolasi (`503,5` dtk, VRAM `2.038,0` MiB): kedua metode naik FPR di `b0.60` dan runtuh di `b1.40` (FNR oracle `99,23%`-`100,00%`), `0/32` NP & `0/8` ambang bersama layak. QA `PASS` + koreksi minor §2; `ResearcherE` minta 3 koreksi P0 (p McNemar DiD, label `zero leakage`, atribusi `embedding + clipping`). Peneliti menyetujui koreksi; **Opsi A, `v2.1`, dan `EXP001`-`EXP006` tidak berubah** (Keputusan Lanjutan 20). |
