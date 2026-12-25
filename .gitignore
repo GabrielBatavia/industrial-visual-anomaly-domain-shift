@@ -136,3 +136,22 @@ casting_product_anomaly_detection/data/*
 !casting_product_anomaly_detection/data/splits/
 !casting_product_anomaly_detection/outputs/
 
+# ------------------------------------------------------------------------------
+# 8. Secrets, Raw Image Datasets & Very Large Files (Explicitly Excluded)
+# ------------------------------------------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+secrets/
+credentials*.json
+casting_512x512/
+*.vhdx
+*.mp4
+*.mov
+*.mkv
+
