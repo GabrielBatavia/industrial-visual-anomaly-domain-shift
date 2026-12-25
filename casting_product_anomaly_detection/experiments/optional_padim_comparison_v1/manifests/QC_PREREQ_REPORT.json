@@ -1,0 +1,27 @@
+{
+  "split_counts": {
+    "train": 350,
+    "val": 80,
+    "test": 870,
+    "base_330": 330,
+    "val_60": 60
+  },
+  "leakage_zero": true,
+  "roc_diag_compat_ok": true,
+  "channel_seed_42_deterministic": true,
+  "n_channels": 550,
+  "nondeterminism_max_abs_val8": 0.0,
+  "cholesky_failures": 0,
+  "solve_f32_vs_f64_max_abs_err": 1.776456427649009e-05,
+  "solve_f32_vs_f64_max_rel_err": 4.037879327224126e-07,
+  "timing_sec": {
+    "extract_val8": 2.386502000008477,
+    "extract_train330": 19.862477299990132,
+    "fit_padim_330": 24.269547300005797
+  },
+  "vram_mib": {
+    "peak_allocated": 589.4296875,
+    "peak_reserved": 978.0,
+    "gate_4096_pass": true
+  }
+}

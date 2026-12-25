@@ -1,0 +1,9 @@
+basis,method,tau_mode,tau_value,worst_fpr,worst_fpr_cond,worst_fnr,worst_fnr_cond,pass_5pct_both
+basis_350,padim_d550,T_conf_joint_C6_p5,331.2108765,0.1011235955,brightness_1.40,1,reference_1.00,False
+basis_350,padim_d550,T_conf_joint_C6_p10,312.8847656,0.1348314607,brightness_1.40,1,brightness_0.60,False
+basis_350,pc_d550,T_conf_joint_C6_p5,2.415811539,0.07865168539,brightness_1.40,0.9897567222,brightness_0.60,False
+basis_350,pc_d550,T_conf_joint_C6_p10,2.29788208,0.1460674157,brightness_1.40,0.980793854,brightness_0.60,False
+basis_330,padim_d550,T_conf_joint_C6_p5,340.7644043,0.08988764045,brightness_1.40,1,reference_1.00,False
+basis_330,padim_d550,T_conf_joint_C6_p10,320.2940979,0.1348314607,brightness_1.40,1,brightness_0.60,False
+basis_330,pc_d550,T_conf_joint_C6_p5,2.489932775,0.08988764045,brightness_1.40,0.9935979513,brightness_0.60,False
+basis_330,pc_d550,T_conf_joint_C6_p10,2.413727283,0.1123595506,brightness_1.40,0.985915493,brightness_0.60,False

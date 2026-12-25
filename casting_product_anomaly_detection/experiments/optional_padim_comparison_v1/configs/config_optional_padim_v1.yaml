@@ -1,0 +1,67 @@
+experiment_id: OPTIONAL_PADIM_COMPARISON_v1
+protocol_version: v1.0
+locked_utc: "2026-12-21"
+evaluation_label: "Evaluasi Diagnostik-Eksploratori Lintas Metode (Jalur Opsional) pada Previously Exposed Test Set (n=870)"
+isolated_output_dir: "F:/SkripsiIndo/casting_product_anomaly_detection/experiments/optional_padim_comparison_v1"
+
+environment:
+  python: "F:/SkripsiIndo/.venv/Scripts/python.exe"
+  device: "cuda"
+  backbone: "wide_resnet50_2"
+  backbone_weights: "Wide_ResNet50_2_Weights.IMAGENET1K_V1"
+  input_size: 256
+  patch_grid: [32, 32]
+  patches_per_image: 1024
+  batch_size_extract: 16
+  batch_size_eval: 16
+  cdist_chunk_size: 2048
+  vram_limit_mib: 4096
+  seed: 42
+
+channels:
+  source_dim: 1536
+  selected_dim: 550
+  selection_method: "torch.randperm(1536, generator=CPU(42))[:550]"
+  seed: 42
+
+padim:
+  tile_size: 64
+  covariance_dtype: "float64"
+  factor_dtype: "float32"
+  ridge_rule: "max(1e-6, 0.01 * tr(C_q) / d)"
+  solve_method: "cholesky_solve_triangular"
+
+patchcore_d550:
+  coreset_K: 5000
+  coreset_jl_dim: 128
+  coreset_seed: 42
+  coreset_jl_device: "cpu"
+  scoring: "1nn_L2_raw_550d"
+
+preprocessing:
+  use_m1: false
+  conditions_C6:
+    - "reference_1.00"
+    - "brightness_0.60"
+    - "brightness_1.10"
+    - "brightness_1.25"
+    - "brightness_1.40"
+    - "contrast_1.30"
+  conditions_C4:
+    - "reference_1.00"
+    - "brightness_0.60"
+    - "brightness_1.10"
+    - "contrast_1.30"
+
+calibration:
+  alphas: [0.05, 0.10]
+  n_calib: 60
+  k_p5: 58
+  k_p10: 55
+  np_alphas: [0.05, 0.10]
+  np_betas: [0.02, 0.05]
+
+statistics:
+  bootstrap_R: 2000
+  bootstrap_seed: 42
+  cluster_graph: "broad"
