@@ -585,6 +585,65 @@
 
 ---
 
+## Catatan Lanjutan 21 (25 Des 2026, Malam WITA): Pembaruan README untuk Pembaca Baru, Arsip Git Artefak Opsi #2, dan Penguatan `.gitignore`; Status Opsi A, Naskah `v2.1`, serta `EXP001`-`EXP006` Tidak Berubah
+
+### 21.1 Kronologi Perubahan Repositori Sejak Entri 20
+
+Entri 20 ditulis pada 21 Des 2026 sekitar 17.09 WITA dan di-commit sebagai `6da275e`. Pemeriksaan pada 25 Des 2026 menemukan empat commit berikut sesudahnya:
+
+| Waktu (WITA, +08:00) | Commit | Berkas | Isi dan alasan yang tercatat |
+| :--- | :--- | :--- | :--- |
+| 21 Des 2026, 22:38 | `add195f` | `README.md` (+9/-1) | Pesan commit: `docs: summarize casting research for new readers`. Menambah bagian **Project overview** untuk pembaca baru: ringkasan riset casting, tautan ke laporan `EXP003` dan `RESEARCH_STATUS.md`, serta memperbarui kalimat status penutup (verdict reassessment 12 Des 2026 `REFINE SUBSTANTIALLY`, fase eksperimen ditutup 20 Des 2026, fokus kini naskah skripsi; kalimat bahwa tidak ada `EXP004` atau inferensi baru yang diotorisasi tetap dipertahankan). Commit ini dibuat di `origin/main`, lalu masuk ke `main` lewat merge `1eae9f0`. |
+| 25 Des 2026, 17:46:40 | `1eae9f0` | merge | `Merge origin/main into main` dengan strategi `ort`; induk `6da275e` (main lokal, memuat Entri 20) dan `add195f` (README dari `origin/main`). Tidak ada konflik atau perubahan isi tambahan di luar penggabungan. |
+| 25 Des 2026, 17:46:45 | `9afaad7` | 11 berkas baru (+1.713 baris, 0 dihapus) | Pesan commit: `feat: add optional PaDiM comparison protocol, tables and scripts`. Mengarsipkan ke Git artefak `OPTIONAL_PADIM_COMPARISON_v1` yang sebelumnya untracked: protokol, config, log, 3 manifest, 3 tabel, dan 2 skrip. Berkas tetap bertanggal 21 Des 2026 pukul 07.00-07.11; commit ini bukan eksekusi, pelatihan, inferensi, atau pemilihan ambang baru, dan tidak mengubah berkas lama. |
+| 25 Des 2026, 17:49:09 | `4ef4edd` | `.gitignore` (+19 baris) | Pesan commit: `chore: harden gitignore for secrets, raw image datasets and large media`. Menambah pengecualian untuk rahasia (`.env`, `.env.*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `id_rsa`, `id_rsa.*`, `secrets/`, `credentials*.json`), dataset gambar mentah `casting_512x512/`, dan media besar (`*.vhdx`, `*.mp4`, `*.mov`, `*.mkv`). Alasannya: mencegah rahasia, dataset gambar mentah, dan media sangat besar tidak sengaja masuk Git. |
+
+**Status Git sebelum entri ini ditulis:**
+
+- `main` dan `origin/main` sama-sama berada di `4ef4edd`; `git ls-remote origin refs/heads/main` mengembalikan `4ef4edd1a4cf69cc624170f26b036858493fc633`. `git status --short --branch` menampilkan `## main...origin/main` tanpa penanda ahead/behind. Rangkaian commit di atas sudah ada di remote; pencatatan ini tidak melakukan push.
+- `git diff 6da275e..HEAD --name-status` hanya berisi `M README.md`, `M .gitignore`, dan 11 berkas berstatus `A` (ditambahkan) di jalur Opsi #2. `git diff --stat` dan `git diff --cached --stat` kosong sebelum log ini diubah.
+- `git status --short` hanya menampilkan `?? casting_product_anomaly_detection/experiments/006_exp005_memory_bank_adaptation_v1/scores/`; kondisi ini sama dengan yang tercatat di Entri 20 dan tidak ada isinya yang disentuh.
+- `experiments/optional_padim_comparison_v1/scores/optional_padim_scores_float64.npz` (`427.662` B) tetap diabaikan oleh aturan lama `.gitignore` baris 66 (`*.npz`), sehingga tidak masuk commit `9afaad7` dan tetap lokal. Total folder `experiments/optional_padim_comparison_v1/` tetap 10 berkas / `509.550` B, konsisten dengan Entri 20; 2 skrip (`29.419` B) kini dilacak Git.
+
+### 21.2 Pemeriksaan Isi, Batas, dan Hal yang Tidak Berubah
+
+- **Tidak ada keputusan metodologis atau otorisasi baru dalam entri ini.** Perubahan yang tercatat adalah dokumentasi repositori untuk pembaca baru, pengarsipan artefak Opsi #2 ke Git, dan pengerasan `.gitignore`. Tidak ada eksperimen, pelatihan, inferensi, rekonstruksi bank, pemilihan ambang, atau mitigasi baru yang dijalankan maupun diotorisasi.
+- **Opsi A, naskah `v2.1`, `PROPOSAL_SKRIPSI_v1.docx`, dan `EXP001`-`EXP006` tetap terkunci.** Antara `6da275e` dan `4ef4edd` tidak ada perubahan pada `docs/thesis_draft_v1/`, `docs/proposal_skripsi_v1/`, `experiments/007_exp006_mechanistic_b4_v1/`, `experiments/006_exp005_memory_bank_adaptation_v1/`, `experiments/004_illumination_shift_stress_test/`, `RESEARCH_STATUS.md`, `RESEARCH_SCOPE.md`, maupun `RESEARCH_SCOPE_REGISTRY.json`.
+- **Konsistensi angka Opsi #2:** tabel `optional_padim_summary.csv` yang kini dilacak Git cocok dengan angka terkoreksi yang dicatat di Entri 20. Contoh: `basis_330` `padim_d550` `reference_1.00` `T_conf_target_p5` memiliki `fn=76` (`9,73%`); `basis_330` `padim_d550` `brightness_0.60` `T_conf_target_p5` memiliki `fn=177` (`22,66%`); `basis_350` `pc_d550` `contrast_1.30` `T_conf_target_p5` memiliki `fn=426` (`54,55%`) dan `roc_diag_fnr_at_fpr5` `549/781` (`70,29%`). Pemeriksaan ini hanya verifikasi silang, bukan hasil baru, dan tidak mengubah batas klaim eksploratori/opsional.
+- **Shared:** `C:\Users\GabrielBatavia\OpenBot\Shared\LAPORAN_OPSIONAL_OPSI2_PADIM_2026-12-21.md` tidak berubah (`6.391` B, SHA-256 `AA44CCF0670AF28D639C410C035193131FAF280857984B5E41C9483DB7D22E10`, mtime 21 Des 2026 17:08:57); belum ada bukti di berkas bahwa koreksi P0 untuk narasi §3/§4 sudah selesai. Tidak ada berkas audit/review skripsi baru di Shared sejak Entri 20.
+- **Di luar lingkup:** berkas baru di Shared yang dijumpai pada 24-25 Des 2026 (kumpulan `Halluminate_*`, `Tanggapan_Agent1_Kritik_Proposal.md`, `Threads-Claude-Pro-trial-2026-12-25.md`) bukan bagian dari proyek skripsi `F:\SkripsiIndo`; tidak dicatat sebagai keputusan atau bukti skripsi.
+- **Tindak lanjut tidak berubah:** menunggu penutupan koreksi P0 narasi §3/§4 laporan opsional dan arahan Prof. Rosa. Laporan opsional tetap berstatus lampiran/cadangan eksploratori, bukan bukti utama atau klaim kausal.
+
+### 21.3 Bukti, Hash, dan Integritas Pencatatan
+
+| Berkas | Ukuran | SHA-256 | Catatan |
+| :--- | ---: | :--- | :--- |
+| `docs\RESEARCH_DECISION_LOG_03.md` (sebelum entri ini) | `114.552` B | `371AB3C4152BC6F7042866F5E349045A7A23347E4F0E662EAC43CC0B62CAB97D` | Disalin ke `backup_RESEARCH_DECISION_LOG_03_before_kep21_2026-12-25.md`; hash identik |
+| `README.md` (setelah `add195f` dan merge `1eae9f0`) | `2.926` B | `BE7C0DF0A87FA3F2421697E07F5627A584F73A2E58A26C5BF933EE69910D94BD` | Bertambah `9` baris, `1` baris diganti |
+| `.gitignore` (setelah `4ef4edd`) | `3.340` B | `F59946D46019EBFC7D34BF8C08BB9A4F7367DEE365EF23321B97E8C61D3983AD` | Bertambah `19` baris |
+| `Shared\LAPORAN_OPSIONAL_OPSI2_PADIM_2026-12-21.md` | `6.391` B | `AA44CCF0670AF28D639C410C035193131FAF280857984B5E41C9483DB7D22E10` | Tidak berubah sejak Entri 20 |
+| `experiments\optional_padim_comparison_v1\` + `scripts\optional_padim_v1\` (11 berkas terlacak) | `111.307` B | lihat tabel 21.4 | Semua ditambahkan di commit `9afaad7`; berkas `.npz` belum dilacak |
+
+### 21.4 Berkas Opsi #2 yang Kini Dilacak Git (Commit `9afaad7`)
+
+| Berkas relatif terhadap `casting_product_anomaly_detection\` | Ukuran | SHA-256 |
+| :--- | ---: | :--- |
+| `experiments\optional_padim_comparison_v1\protocol\PROTOCOL_OPTIONAL_PADIM_v1.md` | `2.790` B | `A941D6632DE131304A5E3A8759E9731AAB826488C86D7DD6339D340EC65EA804` |
+| `experiments\optional_padim_comparison_v1\configs\config_optional_padim_v1.yaml` | `1.611` B | `92C1BA09D945886C7074F62B1E989C6C613D26DA12871A8F5C4B3E085F5AB1C7` |
+| `experiments\optional_padim_comparison_v1\logs\run_optional_padim_v1.log` | `2.078` B | `7A64C63B92A458F1BDFAE710786ABAB6BFFD06DCC3402498D74CDC29DBE53EC6` |
+| `experiments\optional_padim_comparison_v1\manifests\QC_PREREQ_REPORT.json` | `692` B | `101BC9CD60E7C242AEA5061EE29E1882EF17536FDD6C234CAA6C9ECA3A884227` |
+| `experiments\optional_padim_comparison_v1\manifests\LOCKED_CONFIG_OPTIONAL_PADIM_v1.json` | `5.928` B | `85A427689E42338EACE10E733BE206D1B9697AB2C3834857A6CB0DD28C6573B8` |
+| `experiments\optional_padim_comparison_v1\manifests\ENDPOINT_AND_RESOURCE_RESULTS.json` | `5.082` B | `353BD9090EA6AA06916D2E0DE5C3C1DCBFE937DD543D334AE141D8CFF68A6DE8` |
+| `experiments\optional_padim_comparison_v1\tables\optional_padim_summary.csv` | `59.103` B | `6839284CA729809493912EB05045A1FE041EFCFF14284A285AA8FC9BD4C69EF3` |
+| `experiments\optional_padim_comparison_v1\tables\optional_padim_joint_c6_summary.csv` | `980` B | `AB15D7491D269E8D2C08B01A67464816198BF795F2D235774F68DD123B89C164` |
+| `experiments\optional_padim_comparison_v1\tables\optional_padim_np_feasibility.csv` | `3.624` B | `8B11A5A626A6ED7DBDDAA51D9ECCBFD51A76771781E6C11B738C1B792A2A5DE2` |
+| `scripts\optional_padim_v1\check_prereqs.py` | `7.360` B | `875C50EFCC5BCB2C14E9AADBB8F9139C64BE92E3AEA21ABF29660ED76CF5B659` |
+| `scripts\optional_padim_v1\run_optional_padim_v1.py` | `22.059` B | `FA2784FAA0DDB9C3BF4A7B02E89C3E0878600017136CC8FA5201A469EEE02727` |
+
+- **Pencatatan ini murni aditif:** 602 baris log sebelum entri ini dipertahankan utuh dan berurutan; entri 21 disisipkan sebelum bagian peta berkas, lalu satu baris peta baru ditambahkan di akhir tabel peta. Tidak dijalankan `git rebase`, `git reset`, `git commit --amend`, atau `git push`; tidak ada bukti numerik `EXP001`-`EXP006` yang disentuh. Berkas log ini di-commit lokal secara terpisah sesudah entri ditulis.
+
+---
+
 ## Ringkasan Peta Berkas Log & Audit Aktif
 | Kategori | Lokasi Berkas | Ringkasan Isi |
 | :--- | :--- | :--- |
@@ -600,3 +659,4 @@
 | **Revisi Naskah `v2.1`, Opsi A & Audit Putaran 4** | `docs/thesis_draft_v1/` (7 berkas `v2.1`), `C:\Users\GabrielBatavia\OpenBot\Shared\BEDAH_V2_DAN_PAPER_RESEARCHERE_2026-12-20.md`, `ARAHAN_DOSPEM_PUTARAN2_2026-12-20.md`, `TANGGAPAN_PENGUJI_PUTARAN2_2026-12-20.md`, `SINTESIS_V2_1_RESEARCHERE_2026-12-20.md`, `LAPORAN_REVISI_V2_1_2026-12-20.md`, `AUDIT_THESIS_V2_1_2026-12-20.md` | Diskusi imersif 4 putaran: bedah `v2.0` + 8 paper baru (`ResearcherE`), debat `Dospem`/`Penguji`, sintesis `v2.1`, eksekusi `researcherP`; audit QA `LOLOS` `24/24` sitasi. Peneliti menetapkan **Opsi A** (`PROPOSAL_SKRIPSI_v1.docx` tetap prospektif). |
 | **Usulan Opsi #2 `PaDiM-style` vs `Simplified PatchCore` (belum disetujui)** | `C:\Users\GabrielBatavia\OpenBot\Shared\RENCANA_OPSIONAL_OPSI2_PADIM_2026-12-20.md` | Usulan Step 1 desain/teori `ResearcherE` untuk Prof. Rosa: embedding beku sama, Gaussian per posisi + ridge/Cholesky vs 1-NN global PatchCore \(d=550, K=5.000\); enam kondisi C6, tiga kebijakan ambang dari 60 normal kalibrasi, dan estimasi sumber daya. **Status usulan, belum diotorisasi; tidak mengubah Opsi A, `v2.1`, atau fase `EXP001`-`EXP006` yang terkunci** (Catatan Lanjutan 19). |
 | **Eksekusi & Audit Jalur Opsional Opsi #2** | `experiments/optional_padim_comparison_v1/` (`protocol/`, `configs/`, `tables/`, `manifests/`, `scores/`), `scripts/optional_padim_v1/`, `C:\Users\GabrielBatavia\OpenBot\Shared\LAPORAN_OPSIONAL_OPSI2_PADIM_2026-12-21.md`, `AUDIT_DAN_CHALLENGE_OPSIONAL_OPSI2_2026-12-21.md`, `CHALLENGE_OPSIONAL_OPSI2_PADIM_RESEARCHERE_2026-12-21.md` | Step 2 selesai terisolasi (`503,5` dtk, VRAM `2.038,0` MiB): kedua metode naik FPR di `b0.60` dan runtuh di `b1.40` (FNR oracle `99,23%`-`100,00%`), `0/32` NP & `0/8` ambang bersama layak. QA `PASS` + koreksi minor §2; `ResearcherE` minta 3 koreksi P0 (p McNemar DiD, label `zero leakage`, atribusi `embedding + clipping`). Peneliti menyetujui koreksi; **Opsi A, `v2.1`, dan `EXP001`-`EXP006` tidak berubah** (Keputusan Lanjutan 20). |
+| **Pembaruan Repositori Pasca-Entri 20 (README, Arsip Opsi #2, `.gitignore`)** | `README.md`, `.gitignore`, `experiments/optional_padim_comparison_v1/`, `scripts/optional_padim_v1/` | README untuk pembaca baru (`add195f`), merge `origin/main` (`1eae9f0`), arsip Git 11 berkas Opsi #2 (`9afaad7`), dan penguatan `.gitignore` untuk rahasia/dataset mentah/media besar (`4ef4edd`); tanpa perubahan pada Opsi A, naskah `v2.1`, `EXP001`-`EXP006`, atau angka hasil (Catatan Lanjutan 21). |
