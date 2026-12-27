@@ -642,6 +642,230 @@ Entri 20 ditulis pada 21 Des 2026 sekitar 17.09 WITA dan di-commit sebagai `6da2
 
 - **Pencatatan ini murni aditif:** 602 baris log sebelum entri ini dipertahankan utuh dan berurutan; entri 21 disisipkan sebelum bagian peta berkas, lalu satu baris peta baru ditambahkan di akhir tabel peta. Tidak dijalankan `git rebase`, `git reset`, `git commit --amend`, atau `git push`; tidak ada bukti numerik `EXP001`-`EXP006` yang disentuh. Berkas log ini di-commit lokal secara terpisah sesudah entri ditulis.
 
+## Catatan Lanjutan 22 (26 Des 2026): Revisi Bab I `v2.1 -> v2.2 -> v2.3` (Skor `IntroSkripsi` `55 -> 79 -> 82`), Penyelarasan Lintas Bab `v2.4`, dan Delta-Check QA `PASS` dengan 1 Catatan Kosmetik
+
+### 22.1 Kronologi Sejak Entri 21 (26 Des 2026, WITA / +08:00)
+
+| Waktu (WITA) | Dokumen / Peristiwa | Isi dan alasan yang tercatat |
+| :--- | :--- | :--- |
+| 01.25-02.14 | `INFO_YT_INTROSKRIPSI_2026-12-26.md`, `EVALUASI_INTROSKRIPSI_BAB1_V2_1_2026-12-26.md`, `EVALUASI_INTROSKRIPSI_BAB1_RESEARCHERE_2026-12-26.md`, `TANGGAPAN_DOSPEM_INTROSKRIPSI_BAB1_2026-12-26.md`, `EVALUASI_INTROSKRIPSI_BAB1_PENGUJI_2026-12-26.md` | Audit mutu Bab I `v2.1` oleh `Penguji` dan telaah `ResearcherE`, lalu tanggapan `Dospem`. Skor rubrik manual `IntroSkripsi` Penguji untuk Bab I `v2.1`: **`55/100`**. |
+| 02.15 | `KEPUTUSAN_FINAL_DOSPEM_REVISI_BAB1_V2_2_2026-12-26.md` | Keputusan final Dospem: Bab I ditata ulang mengikuti peta `A -> B -> C` menjadi 7 paragraf ramping, klaim `EXP006` dibatasi, dan fakta rujukan dikoreksi. |
+| 02.20-02.30 | `ERRATA_ADITIF_KWAK_2026_RESEARCHERE_2026-12-26.md`, `PAKET_BUKTI_FASE1_BAB1_V2_2_RESEARCHERE_2026-12-26.md`, `CHALLENGE_FASE3_V2_2_RESEARCHERE_2026-12-26.md` | Paket bukti Fase 1 (`YoNG-Zaii` 2022, angka primer `Lim`/`Wang`/`Roth`), errata aditif untuk arsip `kwak_2026.txt` yang hanya berisi halaman `Client Challenge` Springer, dan koreksi presisi `Challenge Fase 3`. |
+| 02.34-02.39 | `RINGKASAN_REVISI_V2_2_2026-12-26.md`, `EVALUASI_INTROSKRIPSI_BAB1_V2_2_PENGUJI_2026-12-26.md` | `researcherP` mengeksekusi **`v2.2`** (6 berkas). Uji ulang Penguji: skor Bab I **`79/100`**. |
+| 02.42-02.44 | `RINGKASAN_REVISI_V2_3_2026-12-26.md`, `EVALUASI_INTROSKRIPSI_BAB1_V2_3_PENGUJI_2026-12-26.md` | Dospem menetapkan revisi mini 8 butir; `researcherP` mengeksekusi **`v2.3`** (hanya 2 berkas). Delta-check Penguji: **`82/100`**, status siap dibawa bimbingan dengan catatan jujur. |
+| 08.27-08.32 | `NOTULEN_DELTA_V2_1_TO_V2_3_2026-12-26.md`, `AUDIT_LINTAS_BAB_V2_3_QA_2026-12-26.md`, `REVIEW_LINTAS_BAB_V2_3_PENGUJI_2026-12-26.md`, `KEPUTUSAN_DOSPEM_PENYELARASAN_LINTAS_BAB_V2_4_2026-12-26.md` | Audit dan review lintas bab menemukan `BAB_4`/`BAB_5` masih `v2.1` dan sejumlah istilah belum seragam. Dospem memutuskan penyelarasan lintas bab `v2.4`. |
+| 08.44-08.54 | `RINGKASAN_REVISI_V2_4_2026-12-26.md`, `DELTA_CHECK_V2_4_QA_2026-12-26.md`, `SUPERVISOR_BRIEF_BIMBINGAN_PROF_ROSA_V2_4_2026-12-26.md`, `NOTULEN_V2_4_PASS_2026-12-26.md` | `researcherP` mengeksekusi **`v2.4`** (7 berkas naskah). Auditor QA menyatakan *delta-check* **`PASS`** dengan `1` catatan kosmetik non-pemblokir `F-06-res`. |
+
+### 22.2 `v2.1 -> v2.2` (6 Berkas) dan `v2.2 -> v2.3` (2 Berkas)
+
+- **Sifat:** seluruhnya revisi naskah dan rujukan; `0` eksperimen, pelatihan, inferensi, atau rekomputasi skor. `BAB_4` dan `BAB_5` masih utuh `v2.1` sampai `v2.4`.
+- **`v2.2` mengubah:** `00_INDEX`, `BAB_1`, `BAB_2`, `BAB_3`, `DAFTAR_PUSTAKA.md`, dan `references/LITERATURE_COMPARISON.csv`.
+  - Bab I ditulis ulang menjadi 7 paragraf `A -> B -> C` (konteks, paradigma dan keterbatasan, sintesis terdahulu, persoalan mekanistik, celah, pendekatan, tujuan dan kontribusi); angka `EXP006` tidak lagi dimasukkan ke §1.1.
+  - Istilah `Tahap 2a` menjadi **Tahap 2** (`EXP004`) dan `Tahap 2b-3` menjadi **Tahap 3** (`EXP005`).
+  - `Kwak & Lee (2026)` dibatasi pada metadata publik karena salinan lokal hanya halaman pemeriksaan akses Springer; `YoNG-Zaii` dikoreksi dari `(2023)` dan klaim optimasi F1 menjadi **`(2022)`** dengan pemilihan ambang berbasis `accuracy_score` pada subset uji di notebook `Autoencoder.ipynb` (commit `320a5b20`).
+  - Batas bukti `EXP006` dipertajam: `3/61` adalah batas marginal bersyarat pertukaran skor; graf proksi `broad` dilaporkan terpisah (`33/60` tautan ke normal uji, `51/60` ke latih); gerbang komparatif `0/40` mensyaratkan `FPR <= 5%` pada kedua lengan dan batas atas satu sisi selisih FNR `< 2 pp`; syarat FNR terpenuhi `40/40`, yang gagal adalah syarat FPR. Baris sekunder `cross_clip` tetap di luar keluarga Holm primer.
+  - Istilah `simetri` untuk `B4+AD1` vs `AD3` diganti **perbandingan**; `append` disebut **tidak dapat menaikkan** skor 1-NN (*monotone shrinkage*, tetap atau menurun), bukan selalu menurunkan; hanya `seed=42` yang *disjoint* (`0/20`), sedangkan `s100`/`s2026` bertumpang tindih.
+  - Pembagian `350/80/870` disebut pembagian deterministik tetap proyek (`scripts/create_splits.py`, `random_state=42`), bukan klaim pembagian resmi eksternal. `LITERATURE_COMPARISON.csv` diperbaiki untuk `REF01`-`REF05` (`Roth`, `Farady`, `Lim`, `Kwak & Lee` ditandai `UNVERIFIED` untuk teks penuh, `YoNG-Zaii` 2022).
+- **`v2.3` mengubah hanya `00_INDEX` dan `BAB_1`** (revisi mini 8 butir): jembatan adaptasi *memory bank* dari P4 ke P5; klaim celah dibatasi pada literatur yang ditelaah; klaim inspeksi manual dikutip ke sumber primer `Farady et al. (2023)` dan placeholder `[RUJUKAN]` dihapus; kata `memelopori` menjadi `menyajikan`; klausa `Heckler-Kram et al. (2026)` disesuaikan abstrak; kalimat penutup P6 dipecah menjadi dua; label versi dan istilah `perbandingan` dirapikan. Angka masalah lapangan pada P2 tetap tidak dimasukkan atas keputusan Dospem.
+- **Skor `IntroSkripsi`:** `55` (`v2.1`) -> `79` (`v2.2`) -> **`82/100`** (`v2.3`, kisaran rubrik `77-87`, toleransi `±5`). Ini penilaian manual `Penguji` atas mutu argumen Bab I, **bukan** metrik model dan bukan penilaian ulang Bab II-V.
+
+### 22.3 `v2.4`: Penyelarasan Lintas Bab dan Pembatasan Klaim
+
+| ID | Sasaran utama | Inti perubahan dan alasannya |
+| :--- | :--- | :--- |
+| **P0-1** | `BAB_4`, `BAB_5`, `BAB_1` | Dekomposisi eksak `40` kontras primer `DIDUKUNG`: `FPR_target <= 5%` = **`10/40`**, `FPR_kontrol <= 5%` = **`0/40`**, keduanya = `0/40`, selisih FNR `< 2 pp` = `40/40`; rerata FPR `8,43%` (target) vs `8,82%` (kontrol). `0/40` dipicu kegagalan kalibrasi *split conformal* `n=60` pada lengan kontrol/keduanya. Angka ilustrasi binomial informal dihapus. |
+| **P0-2** | `BAB_4`, `BAB_5`, `BAB_1`, `00_INDEX` | `dimensi deskriptor` diganti `pilihan lapisan fitur (layer3 1.024-d vs layer2+layer3 1.536-d)`; selisih FNR non-*oracle* disandingkan dengan selisih FPR setara; efisiensi latensi `1.024-d` belum diukur dan tidak diklaim. |
+| **F-01** | `BAB_4` §4.10 #3 | Kausalitas `membuat 33/60...` dihapus; keterhubungan graf `broad` dilaporkan tanpa klaim kausal karena ketiadaan *Part ID*. |
+| **P1-1** | `BAB_3`, `BAB_4`, `BAB_5` | `B4` (selain `Mbest`) diakui dipilih eksploratori memakai skor `test.csv` di `EXP004`, sehingga berpotensi *selection optimism*; klaim `tidak diuntungkan oleh seleksi` untuk `B4+AD1` vs `AD3` di `b1.40` masih dipakai di `v2.4` (dicabut di `v2.5`). |
+| **P1-2, P1-4 s.d. P1-7** | `BAB_4`, `BAB_5`, `00_INDEX` | Klaim `Heckler et al. (2023)` dilunakkan menjadi `kinerja deteksi anomali`; pembanding konservatif Skema B disandingkan dengan Skema A-EXP005; efektivitas `M1` dijelaskan sebagai konsisten dengan pembatalan aljabar, bukan ketahanan pencahayaan fisik; `T_conf` memerlukan `60` citra normal target terpisah dari `20` adaptasi; `p_joint_AG_holm = 0,009995` dijelaskan sebagai batas resolusi minimum; rasio `G_LCB95 / δ_G` `2,83x` s.d. `15,25x` relatif terhadap margin desain lokal. |
+| **P1-8, F-02 s.d. F-07** | 7 berkas naskah | `Tahap 2a`/`2b-3` diseragamkan; `Skema A-EXP005` dipisah dari `Skema A-Terkontrol`; istilah `Perbandingan Sejajar B4+AD1 vs AD3`; label `v2.4`; jembatan Bab II memperkenalkan `Huang et al. (2022)`, `Dunn et al. (2023)`, `Tibshirani et al. (2019)`; perbaikan EYD V/KBBI; Welch `p_Holm` dan penurunan FPR bersih `M1` dilabeli deskriptif; `P1-3` (sitasi primer metode klasik) dan `F-07 (administratif)` tetap ditunda. |
+
+- **Putusan Auditor QA atas `v2.4`:** **`PASS`**, `0` regresi, `100%` butir otorisasi Dospem terpasang, `0` pelanggaran integritas; naskah memenuhi gerbang untuk paket *Supervisor Brief & Sidang Defense Prep*.
+- **Satu catatan non-pemblokir `F-06-res`:** `7` baris `BAB_4` (`58, 102, 104, 105, 106, 107, 147`) masih memakai titik desimal pada angka delta/CI negatif. Sifatnya kosmetik; digit dan tanda tidak berubah. Ketujuhnya diperbaiki di `v2.5`.
+- **Tidak ada skor rubrik numerik baru pada laporan QA `v2.4`.** Skor `82/100` tetap milik Bab I `v2.3`.
+
+### 22.4 Bukti, Hash, dan Status Git Per 26 Des 2026 Sore
+
+- **HEAD saat itu:** `32fe7ba` (`docs: log README update, Opsi #2 artifact archive and gitignore hardening`). `0` commit baru untuk `v2.2`, `v2.3`, maupun `v2.4`; seluruh perubahan masih di working tree.
+- **Hash naskah `v2.4` (cocok `7/7` dengan ringkasan revisi dan delta-check QA):** `00_INDEX` `4A32DFDD27E363F4762FC61FB24058844C24C04E886772948E1EFBA99FA396FB` (`30.611` B); `BAB_1` `2D6D99B8748A3C5A650AF3FE7495AA60712E858C312333573B4954C1ECCCFCA6` (`29.637` B); `BAB_2` `8A4B66EE8040A666F6CDA7926B97C9CD5158AF517B11516E572034F12197E677` (`35.256` B); `BAB_3` `22D784B6D339EC5221265B2DB4CC110A0DA2BCE1A4F01D812619CDC40014021C` (`35.782` B); `BAB_4` `2F9D4841C8C31197DA807CCA6EA56B6F6455D2D8AB80FFC295861A5ECAD0B91F` (`103.337` B); `BAB_5` `833002189883B49C5E8E7F623F9D52013CE2643AB76B108E0EF86540E2220C07` (`17.041` B); `DAFTAR_PUSTAKA` `536072CC38BC8B39DB37C015A708EE88F4160D82CA9FC97258D75BABB1C68C30` (`7.149` B).
+- **Cadangan `v2.3` dan `v2.2`:** `7/7` hash cadangan `v2.3` cocok saat notulen `v2.4`; cadangan `v2.2` `2/2` berkas cocok untuk `00_INDEX` dan `BAB_1`. Backup berada di workspace `researcherP`, bukan di `F:\SkripsiIndo`.
+- **Berkas yang dilindungi tidak berubah:** `PROPOSAL_SKRIPSI_v1.docx` `B14A3D61...2A4A`, `RESEARCH_SCOPE.md`, `RESEARCH_STATUS.md`, `RESEARCH_SCOPE_REGISTRY.json`, `RESEARCH_DECISION_LOG_02.md`, `RESEARCH_DECISION_LOG_03.md` (hash saat itu `A3A0E739...F430322`), dan seluruh `EXP001`-`EXP006`. `PROPOSAL_SKRIPSI_v2.docx` belum dibuat.
+- **Catatan sumber:** rincian verifikasi ada di `NOTULEN_DELTA_V2_1_TO_V2_3_2026-12-26.md` dan `NOTULEN_V2_4_PASS_2026-12-26.md` (folder `Shared`). Angka `82/100`, `55/79`, audit sitasi, dan EYD adalah laporan `Penguji`/QA/`researcherP`; Notulen mencatatnya tanpa menghitung ulang rubrik.
+
+---
+
+## Catatan Lanjutan 23 (27 Des 2026, Siang): *Challenge* Fondasi Keputusan `ResearcherE`, Revisi Naskah `v2.5`, Klarifikasi Lisensi, Nota Errata Proposal, dan Delta-Check QA `PASS`; Commit `1ea52ef`
+
+### 23.1 Kronologi dan Alur Keputusan (WITA / +08:00)
+
+```text
+27 Des 2026  ResearcherE: CHALLENGE_FONDASI_KEPUTUSAN_RESEARCHERE (10.01)
+                   |  3 P0 + 7 P1 + P2, telaah baca-saja atas v2.4
+                   v
+             Verifikasi QA awal (10.28) + Review Penguji: LAYAK BIMBINGAN (10.30)
+                   |  koreksi rujukan Tabel 4.14 -> 4.15; koreksi dua jawaban Brief
+                   v
+             Keputusan & otorisasi Dospem (10.28): EXP001-EXP006 tetap CLOSED & LOCKED
+                   |  P2 log historis: jangan ditulis ulang; klarifikasi aditif opsional
+                   v
+             researcherP: backup v2.4 -> revisi naskah v2.5 (10.35-10.37),
+             errata proposal (10.36), Brief v2.5 (10.37), klarifikasi lisensi
+                   |
+                   v
+             RINGKASAN_REVISI_V2_5 (10.38) -> DELTA_CHECK_V2_5_QA: PASS (10.41)
+                   |
+                   v
+             Commit 1ea52ef (17.36.52): 9 berkas, +380/-356 baris
+```
+
+Waktu adalah waktu ubah berkas di `Shared`/`F:\SkripsiIndo`. Putusan `PASS` QA dan `LAYAK BIMBINGAN` Penguji adalah persetujuan teknis/kualitatif, bukan persetujuan resmi dosen pembimbing, program studi, atau dewan penguji.
+
+### 23.2 Isi *Challenge* `ResearcherE` dan Keputusan `Dospem`
+
+| Butir | Inti temuan | Keputusan `Dospem` dan penerapan di `v2.5` |
+| :--- | :--- | :--- |
+| **P0-1** | ***Reuse* ganda:** `870` citra `test.csv` dipakai memilih konfigurasi (`Mbest = M1` dan `B4` di `EXP004`); `60` citra kalibrasi `EXP006` (`val_calib_holdout`) berasal dari partisi `80` validasi `EXP004` (`20` adaptasi + `60` kalibrasi) yang skornya sebelumnya ikut membentuk ambang kandidat `Mbest`. Penguncian protokol `EXP006` hanya membatasi derajat kebebasan tahap itu; pemilihan keluarga model tidak diulang pada data baru. Arah bias `B4+AD1` vs `AD3` di `b1.40` **tidak diketahui**. | **WAJIB.** Tarik klaim `bukti tahan seleksi` dan `tidak diuntungkan oleh seleksi tersebut`; ungkap *reuse* ganda secara eksplisit di `BAB_1`, `BAB_3` §3.7, `BAB_4`, `BAB_5`, `00_INDEX`, dan Brief. |
+| **P0-2** | Gerbang `0/40` adalah kegagalan empiris FPR lengan kontrol: `FPR_target <= 5%` `10/40`, `FPR_kontrol <= 5%` `0/40`, selisih FNR `< 2 pp` `40/40`; rerata `8,43%` vs `8,82%`. `3/61` (`4,92%`) adalah batas peluang alarm palsu **marginal** satu contoh normal baru yang dapat dipertukarkan pada model tetap. Penyebab pasti pelampauan pada `89` normal uji belum terisolasi. Dekomposisi baru `C6`: `4/14` bank lolos `worst_fpr <= 5%`, `0/14` lolos `worst_fnr <= 5%` (`50,96%-93,73%`); pada `b1.40` sendiri di titik *oracle* `4/89` FP, FNR `39,05%` vs `45,33%` (Skema A-Terkontrol) dan `45,97%` vs `59,54%` (Skema B). | **WAJIB.** Batasi klaim pada kegagalan empiris tanpa atribusi kausal tunggal ke graf `broad`; jelaskan batas marginal `3/61`; masukkan dekomposisi `C6`. |
+| **P0-3** | Proposal `v1` masih menulis `YoNG-Zaii (2023)` dan menisbatkan maksimisasi F1; menyebut `350/80/870` sebagai `official splits`; menjanjikan `nol optimasi parameter` prospektif yang perlu dibedakan dari riwayat evaluasi historis. | **NOTA ERRATA ADITIF** di `Shared`; `PROPOSAL_SKRIPSI_v1.docx` **tidak diubah**; `PROPOSAL_SKRIPSI_v2.docx` belum dibuat sampai ada arahan resmi Prof. Rosa/prodi. |
+| **P1** | Makna gerbang komparatif; kelengkapan `C6` dan pemisahan dari `0/56` *oracle*; batas kausal `K` setara dan Holm; ganti `penurunan sensitivitas intrinsik` menjadi `FNR lebih tinggi pada FPR empiris yang sama pada konfigurasi tersebut`; metrik per-citra tanpa *Part ID*; konflik lisensi; kedalaman D4 dan klaim *paper* eksternal; redaksi `P2` naskah dan Brief. | Diotorisasi dan diterapkan di `v2.5` serta Brief `v2.5`. |
+| **P1-6 (lisensi)** | Arsip Kaggle API v2 (`id 487456`, versi `2`, `2026-11-30`) menunjukkan lisensi resmi **`CC BY-NC-ND 4.0`**, sedangkan `DATASET_LICENSE.md` masih `CC BY-NC 4.0` dengan klausul *fair academic use*. | Klarifikasi **aditif** di bagian atas `docs/DATASET_LICENSE.md`: `CC BY-NC-ND 4.0`, klausul *fair academic use* dicabut, kebijakan grafik metrik abstrak tanpa citra mentah, `data/raw/` dan `data/archives/` ditahan lokal. Teks asli `2.987` B dipertahankan utuh di bawah garis arsip. |
+| **P2 log historis** | `M1`/`M3`, `0/40`, `SCOPE:13` perlu klarifikasi navigasi. | `RESEARCH_DECISION_LOG_03.md`, `RESEARCH_STATUS.md`, `RESEARCH_SCOPE.md` **jangan ditulis ulang**; klarifikasi aditif bertanggal ber-*backup* bersifat opsional dan non-pemblokir. Pencatatan entri baru ini bersifat aditif dan tidak mengubah isi lama. |
+| **F-06-res** | `7/7` baris titik desimal negatif di `BAB_4` (`58, 102, 104, 105, 106, 107, 147`). | Diperbaiki menjadi koma desimal Indonesia tanpa mengubah digit maupun tanda; `0` sisa regex titik desimal negatif di `BAB_1`-`BAB_5`. |
+
+- **`VERIFIKASI_QA_CHALLENGE_RESEARCHERE_2026-12-27.md`:** empat klaim utama `ResearcherE` terverifikasi cocok; satu koreksi rujukan `tabel 4.14` menjadi **Tabel 4.15**, sudah terpakai di `v2.5`.
+- **`REVIEW_PENGUJI_CHALLENGE_2026-12-27.md`:** putusan **`LAYAK BIMBINGAN`** sebagai studi kasus diagnostik-eksploratori mekanistik; *challenge* mempersempit tafsir seleksi dan kalibrasi tanpa mengubah hasil atau alasan mengunci `EXP001`-`EXP006`. Urutan paparan kepada Prof. Rosa: mulai dari temuan dan batasnya (`b0.60`: AUROC `0,99623` vs FP `10 -> 39` dari `89` normal), ungkap *reuse* ganda sebelum angka `20/30` dan `0/40`, jelaskan gerbang lalu `C6`, tutup dengan argumen `b1.40` sendiri.
+
+### 23.3 Perubahan Berkas `v2.4 -> v2.5`
+
+| Berkas | Baris berubah | Inti perubahan |
+| :--- | ---: | :--- |
+| `docs/thesis_draft_v1/00_INDEX_DAN_HALAMAN_DEPAN.md` | `+16/-15` | Label/status `v2.5`; Abstrak ID/EN membatasi `0/40`, menyebut batas marginal `3/61`, `C6` `4/14` vs `0/14`, *reuse* ganda; matriks kepatuhan diperbarui; riwayat `v2.1`-`v2.4` tetap ada. |
+| `docs/thesis_draft_v1/BAB_1_PENDAHULUAN.md` | `+3/-3` | Status `v2.5`; §1.3 #8(c) dan §1.5 #4 memuat batas klaim `0/40`, `1 FP ≈ 1,12 pp`, `3/61`, dekomposisi `C6`, *reuse* ganda. §1.1 tidak tersentuh. |
+| `docs/thesis_draft_v1/BAB_2_TINJAUAN_PUSTAKA_DAN_LANDASAN_TEORI.md` | `0` | Utuh *byte-for-byte* dari `v2.4`, tetap berlabel `v2.4`; `24` sitasi terjaga. |
+| `docs/thesis_draft_v1/BAB_3_METODOLOGI_PENELITIAN.md` | `+3/-3` | Status `v2.5`; §3.7 mengungkap *reuse* ganda, mencabut klaim tidak diuntungkan seleksi, menyatakan arah bias `b1.40` tidak diketahui. |
+| `docs/thesis_draft_v1/BAB_4_HASIL_DAN_PEMBAHASAN.md` | `+18/-18` | Status `v2.5`; `F-06-res` `7/7` baris memakai koma; §4.9.2-§4.11 membatasi `0/40`, menambah `C6` dan `b1.40`, menegaskan `K` setara dan Holm, mengganti frasa sensitivitas intrinsik, mencatat keterbatasan *Part ID*/piksel jenuh/lisensi. |
+| `docs/thesis_draft_v1/BAB_5_KESIMPULAN_DAN_SARAN.md` | `+4/-4` | Status `v2.5`; §5.1 #3 *reuse* ganda; #6 gerbang komparatif, `C6` `4/14` vs `0/14`, `0/56` *oracle*, batas `b1.40`. |
+| `docs/thesis_draft_v1/DAFTAR_PUSTAKA.md` | `0` | Utuh dari `v2.4`, tetap berlabel `v2.4`; `24` entri bernomor. |
+| `docs/DATASET_LICENSE.md` | `+15/-0` | Blok klarifikasi aditif lisensi dan kebijakan ekspor 27 Desember 2026; teks lama diarsipkan utuh. |
+
+- **Total delta naskah `v2.4 -> v2.5`:** `+44/-43` baris pada 7 berkas naskah, ditambah `+15/-0` pada `DATASET_LICENSE.md`. Lima berkas naik label ke `v2.5`; `BAB_2` dan `DAFTAR_PUSTAKA` tetap `v2.4` sesuai otorisasi Dospem.
+- **Dokumen baru di `Shared` (di luar repositori):** `SUPERVISOR_BRIEF_BIMBINGAN_PROF_ROSA_V2_5_2026-12-27.md` (`14.768` B; Brief `V2_4` dibiarkan utuh sebagai arsip) dan `ERRATA_PROPOSAL_SKRIPSI_V1_2026-12-27.md` (`5.204` B). Errata mencatat tiga koreksi wajib: (1) `YoNG-Zaii (2022)` commit `320a5b2079106be2a9c80a0be47e1cd232ee1626`, eksekusi `17` menetapkan ambang awal dari rerata + simpangan baku galat latih dan eksekusi `21` memilih ambang berdasarkan akurasi tertinggi dengan label subset uji, bukan maksimisasi F1, dibatasi pada satu notebook publik; (2) `"official splits"` menjadi pembagian deterministik tetap proyek `350/80/870` via `scripts/create_splits.py` `random_state=42` sejak `EXP001`; (3) `"nol optimasi parameter"` adalah rencana prospektif, sedangkan realisasi historis `EXP003`-`EXP006` berstatus diagnostik-eksploratori pada *Previously Exposed Test Set* (`n=870`). `PROPOSAL_SKRIPSI_v1.docx` tetap utuh (`SHA-256 B14A3D61...2A4A`); `PROPOSAL_SKRIPSI_v2.docx` belum dibuat.
+- **Sengaja tidak disentuh pada `v2.5`:** `PROPOSAL_SKRIPSI_v1.docx`, seluruh `experiments/`, `data/`, `src/`, `configs/`, `RESEARCH_STATUS.md`, `RESEARCH_SCOPE.md`, `RESEARCH_SCOPE_REGISTRY.json`, `RESEARCH_DECISION_LOG_02.md`, `RESEARCH_DECISION_LOG_03.md`. Judul final, rumusan masalah formal `RQ1`-`RQ6`, konvensi `et al.` vs `dkk.`, `P1-3`, dan verifikasi teks penuh `Kwak & Lee (2026)` tetap menunggu peneliti/Prof. Rosa.
+
+### 23.4 Tidak Ada Hasil Empiris yang Bergerak
+
+- **Tidak ada eksperimen, pelatihan, inferensi, kalibrasi ulang, rekonstruksi bank, atau akuisisi data baru** untuk `v2.5`. Semua angka di naskah, Brief, dan Errata adalah pembacaan ulang CSV `EXP006` yang sudah terkunci.
+- **Yang berubah adalah cara membaca dan kekuatan klaim:**
+
+| Hal | `v2.4` | `v2.5` |
+| :--- | :--- | :--- |
+| Seleksi `Mbest`/`B4` dan asal `60` kalibrasi | Klaim `tidak diuntungkan oleh seleksi` / `bukti tahan seleksi` masih dipakai | *Reuse* ganda diungkap penuh; arah bias `b1.40` tidak diketahui |
+| Sebab gerbang `0/40` | Cenderung dikaitkan ke melesetnya kalibrasi `n=60` di bawah ketergantungan graf | Kegagalan empiris FPR lengan kontrol; `3/61` hanya batas marginal; penyebab pasti belum terisolasi |
+| Ketaklayakan `C6` | `0/14` / `0/56` mudah terbaca terbalik | `4/14` lolos `worst_fpr`, `0/14` lolos `worst_fnr`, `0/56` *oracle*; `b1.40` sendiri FNR `39,05%`-`59,54%` pada FPR sama |
+| `B4+AD1` vs `AD3` di `b1.40` | `penurunan sensitivitas intrinsik` | `FNR lebih tinggi pada FPR empiris yang sama pada konfigurasi tersebut`, tanpa atribusi tunggal |
+| Lisensi | `DATASET_LICENSE.md` masih `CC BY-NC 4.0` + *fair academic use* | Diselaraskan aditif ke `CC BY-NC-ND 4.0`; teks lama diarsipkan |
+| `F-06-res` | `7` baris titik desimal negatif | `7/7` koma desimal Indonesia; digit dan tanda tetap |
+| Label versi | `7/7` berlabel `v2.4` | `5` berkas `v2.5`; `BAB_2` dan `DAFTAR_PUSTAKA` tetap `v2.4` utuh |
+
+- **Putusan QA final:** `DELTA_CHECK_V2_5_QA_2026-12-27.md` menyatakan **`PASS`**: `0` temuan pemblokir, `0` regresi, `0` perubahan pada `EXP001`-`EXP006`, `PROPOSAL_SKRIPSI_v1.docx`, log/status historis, maupun riwayat Git. Tidak ada skor rubrik numerik baru; `82/100` tetap milik Bab I `v2.3`.
+- **Angka kunci `v2.5` (cocok dengan CSV `EXP006`):** gerbang `10/40` target, `0/40` kontrol, `40/40` selisih FNR, rerata `8,43%` vs `8,82%`; `C6` `4/14` lolos `worst_fpr <= 5%`, `0/14` lolos `worst_fnr <= 5%`, rentang `worst_fnr` `50,96%` (`AD3_B_brightness_1p40_n20_s42`) s.d. `93,73%` (`B4_350`); feasibilitas *oracle* `C6` `0/56`, `C4` `5/56`; FNR *oracle* `b1.40` pada `4/89` FP: `AD3_A` `39,05%`, `B4_AD1_A` `45,33%`, `AD3_B` `45,97%`, `B4_AD1_B` `59,54%`.
+
+### 23.5 Review Lanjutan `ResearcherE` atas `v2.5` (15.59 WITA): Belum Ada Keputusan
+
+- **`KRITIK_ULANG_V2_5_RESEARCHERE_2026-12-27.md`** (`31.424` B, SHA-256 `3FA08230C4DC516CFFAFA4CEAD27C1D9C5A348F1D938FBFCF1ACB5215C2C7F1D`) berputusan: *perlu koreksi P1 sebelum paket dibagikan kepada Prof. Rosa; substansi layak dibawa dan tidak ada P0 baru; putusan QA tentang kecocokan perubahan dan integritas berkas tetap didukung cek hash.* Empat butir P1: **P1-A** memisahkan tolok ukur empiris `5%` dari batas konformal marginal `3/61` serta melengkapi jembatan Bab II-III soal daftar penggunaan uji; **P1-B** memberi label eksplisit `5%/5%` pada rincian konflik pengikat `C6` (pada `5%/5%`, batas atas ditetapkan referensi untuk `13/14` bank dan `b1.10` untuk `1/14`; pada `2%` menjadi `7/14` dan `7/14`); **P1-C** menyebut keluarga Holm saat menyatakan signifikan hanya di `b1.10`; **P1-D** menutup subpertanyaan retensi bersih RQ5 di kesimpulan.
+- **Status per pencatatan:** belum ada dokumen tanggapan, keputusan Dospem, atau revisi naskah atas kritik ulang ini di `Shared`. `v2.5` dan commit `1ea52ef` tetap menjadi status terakhir yang tercatat; butir P1-A s.d. P1-D adalah usulan `ResearcherE` yang menunggu keputusan.
+
+### 23.6 Bukti, Hash, dan Status Git
+
+| Berkas | Versi | Ukuran (B) | SHA-256 (diperiksa Notulen) |
+| :--- | :---: | ---: | :--- |
+| `docs/thesis_draft_v1/00_INDEX_DAN_HALAMAN_DEPAN.md` | `v2.5` | `33.982` | `E22B4CC856CEF6432D2F62DBE4DC22F3063C9C2D011C17D3E842DE4E7DFD9F62` |
+| `docs/thesis_draft_v1/BAB_1_PENDAHULUAN.md` | `v2.5` | `30.486` | `7E27024C1CF0FA1BE083AD5C5398431317D858B54F53AC35B3A2AE7533408640` |
+| `docs/thesis_draft_v1/BAB_2_TINJAUAN_PUSTAKA_DAN_LANDASAN_TEORI.md` | `v2.4` utuh | `35.256` | `8A4B66EE8040A666F6CDA7926B97C9CD5158AF517B11516E572034F12197E677` |
+| `docs/thesis_draft_v1/BAB_3_METODOLOGI_PENELITIAN.md` | `v2.5` | `36.392` | `968CBC38D4B9864776C1FA7D6A4F8E4C1F275EA929DAFB9481E1597FF8C22F61` |
+| `docs/thesis_draft_v1/BAB_4_HASIL_DAN_PEMBAHASAN.md` | `v2.5` | `107.737` | `9A15A772ACFC6E96DD5A3FCDBE380646A672ADCC7A1FAF32C45432960C9C3E2A` |
+| `docs/thesis_draft_v1/BAB_5_KESIMPULAN_DAN_SARAN.md` | `v2.5` | `18.315` | `361F91004EAC928735EA1F0C26AD1DA63BEBAC3BA098BDFF5F2FEC80741E5413` |
+| `docs/thesis_draft_v1/DAFTAR_PUSTAKA.md` | `v2.4` utuh | `7.149` | `536072CC38BC8B39DB37C015A708EE88F4160D82CA9FC97258D75BABB1C68C30` |
+| `docs/DATASET_LICENSE.md` | klarifikasi 27 Des | `5.482` | `6D07F52265A01E20659F13E0EF670BCB9A310D6263347C633905A7792F9C14AB` |
+| `references/LITERATURE_COMPARISON.csv` | bawaan `v2.2` | `3.190` | `60EFF4ED0DA2DF46A84D45D6C571A18373550B8146EBE08E088F5515ACE65264` |
+
+- **Kecocokan hash:** `7/7` naskah dan `1/1` `DATASET_LICENSE.md` cocok dengan `RINGKASAN_REVISI_V2_5_2026-12-27.md` dan `DELTA_CHECK_V2_5_QA_2026-12-27.md`; cadangan `v2.4` `8/8` cocok; manifest `EXP004` `100/100`, `EXP005` `288/288`, `EXP006` `895/895` cocok dihitung ulang Notulen (diverifikasi ulang pada pencatatan 27 Des malam).
+- **Dokumen `Shared` dan hash-nya:** `CHALLENGE_FONDASI_KEPUTUSAN_RESEARCHERE_2026-12-27.md` `5643CC4E...C2FAD7`; `KEPUTUSAN_DOSPEM_CHALLENGE_V2_5_2026-12-27.md` `2139C514...7F9EE7`; `VERIFIKASI_QA_CHALLENGE_RESEARCHERE_2026-12-27.md` `7E664FC3...D14B67F`; `REVIEW_PENGUJI_CHALLENGE_2026-12-27.md` `4F4C66D2...AECC27`; `RINGKASAN_REVISI_V2_5_2026-12-27.md` `B55C9AB7...166162`; `SUPERVISOR_BRIEF_BIMBINGAN_PROF_ROSA_V2_5_2026-12-27.md` `9246BECB...37EFC5`; `ERRATA_PROPOSAL_SKRIPSI_V1_2026-12-27.md` `24115399...A91FFD`; `DELTA_CHECK_V2_5_QA_2026-12-27.md` `5621041D...90B43E`; `NOTULEN_V2_5_PASS_2026-12-27.md` `B7BDB957...489825`.
+- **Commit `1ea52ef5a2ac9255570e700e92d1abeaaf9f6eeb`** (`docs: revise thesis drafts and clarify dataset license policy`, 27 Des 2026 `17.36.52 +0800`, induk `32fe7ba`): 9 berkas berubah, `+380/-356` baris, yakni 7 berkas naskah `v2.5`, `docs/DATASET_LICENSE.md` (`+15`), dan `references/LITERATURE_COMPARISON.csv` (`+5/-5`, perubahan kumulatif bawaan `v2.2` sejak `HEAD` lama). Commit ini tidak menyentuh `EXP001`-`EXP006` maupun log ini.
+- **Status Git setelah commit:** working tree bersih untuk berkas terlacak; hanya ada dua entri *untracked*: `experiments/optional_adaptive_threshold_v1/` (keluaran Opsi #3, lihat Catatan Lanjutan 24) dan `experiments/006_exp005_memory_bank_adaptation_v1/scores/` (artefak historis `EXP005`, `89` berkas, `57.109.892` B, waktu ubah 18 Des 2026, bukan bagian revisi ini). Tidak ada push atau penulisan riwayat oleh Notulen.
+
+---
+
+## Catatan Lanjutan 24 (27 Des 2026, Malam): Step 2 Opsi #3 *Aturan Ambang Adaptif per Rezim Cahaya & Mekanisme Abstention* Terisolasi; QA `PASS WITH NOTES`, Review `ResearcherE` Meminta Koreksi Pelaporan, dan Tidak Ada Perubahan pada `EXP001`-`EXP006` atau `v2.5`
+
+### 24.1 Latar dan Kronologi (WITA / +08:00)
+
+- **16.55 - `KRITIK_KEPUTUSAN_EKSPERIMEN_RESEARCHERE_2026-12-27.md`** (`33.757` B, SHA-256 `B0331BFD7EB42388CA535BC6A1F9CF03404F6107AA218F7EAE7DF0724F9605B9`): telaah independen baca-saja atas keputusan `EXP001`-`EXP006`. Putusannya: **pertahankan Keputusan 16** untuk menutup seri sebagai studi kasus diagnostik-mekanistik; tidak ada pembukaan fase yang diperlukan untuk pertanyaan skripsi saat ini. Tiga celah desain yang layak dibedakan dari batas intrinsik: (a) ketergantungan hasil pada agregasi maksimum, (b) efektivitas `M1` ketika masukan sudah terkuantisasi setelah peredupan, (c) kontribusi jumlah citra versus jumlah jangkar pada kurva adaptasi. Batas intrinsik: tiadanya identitas komponen/sesi (`Part ID`), tiadanya akuisisi pencahayaan fisik berpasangan, dan tiadanya uji konfirmatori independen. Perluasan lingkup menuntut otorisasi dan protokol baru.
+- **18.18.56 - `RENCANA_OPSIONAL_OPSI3_ADAPTIVE_THRESHOLD_2026-12-27.md`** (`7.869` B, SHA-256 `4197A2159E1F8BD30D7B3D11E0DF1B925A7F9C16253903CCDDB907B5A8C408F8`): cetak biru Step 1 Opsi #3, jalur **opsional tambahan dan terisolasi penuh** dari `v2.5`, proposal, dan `EXP001`-`EXP006` yang tetap `CLOSED & LOCKED`. Alasan: `EXP006` menunjukkan satu ambang tunggal tidak layak untuk seluruh kondisi cahaya (`C6` `0/56` irisan *oracle*, `4/14` lolos FPR terburuk, `0/14` lolos FNR terburuk, dan pada `b1.40` FNR *oracle* tetap `39,05%`-`59,54%`). Opsi #3 memadukan ambang adaptif per rezim cahaya non-*oracle* dengan abstensi "ragu / cek manual".
+- **18.27-18.37 - eksekusi terisolasi:** kalibrasi `val_calib_holdout_60` dan kunci protokol `10:27:48Z` (`5/5` hash) ditulis **sebelum** skor uji dibuka; log mencatat verifikasi kunci `10:32:16Z`; evaluasi CPU-only selesai `116,9` detik untuk `20` bank, `1.400` baris metrik, `100` komparator, `42` ringkasan; laporan `OPSI3_REPORT_ID.md` dan `LAPORAN_HASIL_OPSI3_2026-12-27.md` disusun; manifest `SHA256_MANIFEST.json` mencakup `24/24` berkas.
+- **18.41 - `AUDIT_OPSI3_QA_2026-12-27.md`:** Auditor QA Independen **`PASS WITH NOTES`**.
+- **18.42 - `REVIEW_OPSI3_RESEARCHERE_2026-12-27.md`:** `ResearcherE` menilai layak sebagai **bukti diagnostik terisolasi setelah koreksi pelaporan** (temuan P1/P2, tanpa eksekusi ulang).
+- **Lokasi terisolasi:** `F:\SkripsiIndo\casting_product_anomaly_detection\experiments\optional_adaptive_threshold_v1\`, `25` berkas, `2.405.449` B, seluruhnya *untracked* dan tidak digabungkan ke tabel `EXP001`-`EXP006`, naskah `v2.5`, proposal, maupun log resmi. Tidak ada pelatihan, inferensi GPU, ekstraksi fitur CNN, atau rekonstruksi bank memori.
+
+### 24.2 Desain yang Dijalankan
+
+- **Router intrinsik non-oracle** memakai statistik piksel citra (tidak membaca nama skenario): fraksi piksel jenuh `rho_sat`, rerata intensitas `mu_I`, simpangan baku `sigma_I`; aturan berurutan `mu_I < theta_mu -> NORMAL_REDUP`, `rho_sat > rho_max -> SATURATED`, `sigma_I > theta_sigma -> CONTRAST`, selain itu `NORMAL_REDUP`. Parameter terkunci dari `60` citra x `6` kondisi validasi: `theta_mu = 0,443897397`, `rho_max = 0,2050`, `theta_sigma = 0,2800` (grid `4.329` kombinasi).
+- **Dua gerbang abstensi:** Gerbang 1 menahan citra yang dirutekan ke `SATURATED` (pemicu berbasis statistik piksel); Gerbang 2 menahan citra dengan skor di dalam pita `[tau_r - gamma*delta_r, tau_r + gamma*delta_r]` di sekitar ambang rezim `tau_r`. Ambang memakai ambang kuantil berperingkat konformal `k = ceil((n+1)(1-alpha))`, `delta_r = 0,5 x IQR` pool validasi; primer `alpha = 5%`, `gamma = 1`.
+- **Metrik:** *selective* FPR/FNR dihitung hanya atas citra yang diputuskan otomatis; *raw* FPR `= FP/n_normal`; *raw* FNR `= (FN + defek ditahan)/n_defek = 1 - TP_otomatis/n_defek` (defek ditahan dihitung belum terdeteksi). Rumus *raw* FNR di protokol §6 baris 127 perlu errata karena menulis `FN/n_defek`.
+- **Skema B:** `10` bank primer dengan `C6` lengkap, aliran gabungan `mixed_stream_C6` `5.220` baris (`870` citra x `6` kondisi). **Skema A-Terkontrol:** hanya skor tersimpan `reference_1.00` + `target_condition` (`mixed_pair_stream` `1.740` baris), bukan evaluasi `C6`.
+
+### 24.3 Hasil Empiris Utama (Median `10` Bank, `alpha = 5%`, `gamma = 1`, Dihitung Ulang dari CSV)
+
+**Router: validasi vs uji.** *Balanced accuracy* validasi `85,42%` (akurasi `78,33%`, *misrouting* `21,67%`) tidak bertahan pada uji: *balanced accuracy* uji `64,00%`, *misrouting* campuran `28,14%` (`1.469/5.220`). Per kondisi: `reference_1.00` `3,79%`; `brightness_0.60` `0,00%`; `brightness_1.10` `17,70%`; `brightness_1.25` **`59,66%`**; `brightness_1.40` `37,47%`; `contrast_1.30` **`50,23%`**.
+
+| Aliran Skema B | Coverage | Abstensi (G1 + G2) | *Sel.* FPR | *Sel.* FNR | *Raw* FPR | *Raw* FNR |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `reference_1.00` | `85,40%` | `14,60%` (`0,00 + 14,60`) | `0,00%` | `19,48%` | `0,00%` | `39,44%` |
+| `brightness_0.60` | `85,40%` | `14,60%` (`0,00 + 14,60`) | `0,00%` | `19,48%` | `0,00%` | `39,44%` |
+| `brightness_1.10` | `83,68%` | `16,32%` (`2,64 + 13,68`) | `0,00%` | `19,61%` | `0,00%` | `40,27%` |
+| `brightness_1.25` | `62,13%` | `37,87%` (`24,02 + 13,85`) | `19,57%` | `13,18%` | `5,06%` | `40,65%` |
+| `brightness_1.40` | `30,75%` | `69,25%` (`62,53 + 6,72`) | `n/a` | `6,33%` | `0,00%` | `69,85%` |
+| `contrast_1.30` | `74,77%` | `25,23%` (`10,80 + 14,43`) | `2,94%` | `6,99%` | `2,25%` | `33,10%` |
+| **`mixed_stream_C6`** | **`70,59%`** | **`29,41%` (`16,67 + 12,74`)** | **`2,41%`** | **`14,02%`** | **`1,59%`** | **`42,47%`** |
+
+- **Pembanding campuran `C6`:** ambang gabungan `EXP006` `T_conf_joint_C6_p5` *raw* FPR `1,12%` / FNR **`73,67%`** (non-adaptif, tanpa abstensi); ambang target `EXP006` `tau_conf_p5` `30,34%` / `3,30%` (pembanding kontekstual); oracle ambang skor tunggal `ORACLE_TEST_FPR5` `4,87%` / `53,45%` (diagnostik memakai label uji, bukan operasional).
+- **Perbandingan berpasangan:** *raw* FNR kebijakan lengkap lebih rendah daripada ambang gabungan `EXP006` di **`10/10` bank**, median selisih `-31,04 pp`; *raw* FPR tidak naik di `5/10` bank; *raw* FNR dan *raw* FPR keduanya lebih rendah daripada oracle ambang tunggal di `8/10` bank. Pada `gamma = 1`, `9/10` bank Skema B campuran memiliki *selective* FPR `<= 5%` (pengecualian `AD3_B_contrast_1p30_n20_s42` `5,26%`); `0/10` bank mencapai *selective* FNR `<= 5%` (median `14,02%`).
+- **Per arsitektur (campuran `C6`):** `AD3` coverage `72,38%`, abstensi `27,62%`, *sel.* FPR `2,54%`, *sel.* FNR `21,01%`, *raw* FNR `42,08%`; `B4+AD1` coverage `66,69%`, abstensi `33,31%`, *sel.* FPR `1,39%`, *sel.* FNR `13,87%`, *raw* FNR `42,85%`.
+- **Sensitivitas `alpha = 10%` (Skema B campuran, `gamma = 1`):** coverage `71,74%`, abstensi `28,26%`, *sel.* FPR `4,41%`, *sel.* FNR `4,90%`, *raw* FPR `2,81%`, *raw* FNR `32,49%`; `0/10` bank lulus *raw* FPR `<= 5%` pada seluruh enam kondisi.
+- **Kurva risk-coverage Skema B campuran (`alpha = 5%`):** `gamma = 0` coverage `83,33%`, *sel.* FNR `22,59%`, *raw* FNR `34,25%`; `gamma = 0,5` `77,19%` / `19,29%` / `39,17%`; `gamma = 1` `70,59%` / `14,02%` / `42,47%`; `gamma = 2` `57,35%` / `7,87%` / `50,79%`; `gamma = 3` `44,15%` / `2,41%` / `60,30%`. Coverage selalu turun saat `gamma` naik; *raw* FNR selalu tidak turun.
+- **FPR gabungan menyembunyikan kegagalan per kondisi:** `10/10` bank B memenuhi *raw* FPR `<= 5%` di campuran, tetapi hanya **`2/10`** yang memenuhi batas itu pada masing-masing dari enam kondisi; pada `brightness_1.25` saja `5/10` bank melebihi batas *raw* FPR `5%` dan `7/10` melebihi *selective* FPR `5%`.
+- **`brightness_1.40`:** coverage `30,75%`, abstensi `69,25%` (G1 `62,53%`), coverage normal **`0,00%`** (seluruh `89/89` normal ditahan), coverage defek `34,25%`, *selective* FNR `6,33%` (hanya berlaku pada `34,25%` defek yang diputuskan otomatis), *raw* FNR **`69,85%`**. Oracle ambang skor tunggal uji hanya mencapai FNR `67,67%` pada FPR `4,49%`: klip highlight tetap membatasi sensitivitas. Bukti kuat Opsi #3 di kondisi ini adalah **beban tinjauan tinggi dan deteksi otomatis rendah**, bukan perbaikan deteksi.
+- **Beban tinjauan (ilustrasi aritmetis, bukan pengukuran kinerja operator):** di `C6`, median `1.535/5.220` baris ditahan per bank; deteksi otomatis mencakup `57,53%` seluruh defek; jika operator hipotetis menangkap semua defek yang ditahan, sisa defek lolos otomatis `9,10%` dari seluruh defek. Di `brightness_1.40`, hanya `30,15%` defek terdeteksi otomatis; dengan asumsi manual sempurna yang sama, sisa defek lolos otomatis `1,98%`.
+- **Skema A-Terkontrol (bukan `C6`):** `mixed_pair_stream` coverage `91,09%`, abstensi `8,91%`, *sel.* FPR `0,00%`, *sel.* FNR `2,04%`, *raw* FPR `0,00%`, *raw* FNR `9,64%`; `reference_1.00` coverage `95,29%`, *raw* FNR `6,79%`. Fallback kalibrasi dipakai `8/10` bank untuk rezim `CONTRAST` dan `8/10` untuk `SATURATED`; tidak ada fallback `NORMAL_REDUP`. Karena campuran kondisi (`2` vs `6`), jumlah skor kalibrasi, dan skema bank berubah sekaligus, selisih Skema A vs B tidak mengidentifikasi efek skema. Catatan Notulen: *raw* FNR Skema A terhadap pembanding target `EXP006` adalah `9/10` bank lebih tinggi dan `1/10` sama persis (`B4_AD1_A_brightness_1p40_n20_s42`, `42,829706%`); terhadap oracle ambang tunggal `10/10` lebih tinggi.
+
+### 24.4 Putusan, Koreksi Pelaporan, dan Catatan Audit
+
+- **Audit QA `PASS WITH NOTES`:** `24/24` artefak paket cocok ukuran dan SHA-256; kunci protokol `5/5` cocok; hash masukan `27/27` cocok; `40/40` asersi internal `verify_opsi3.py` lulus; rekomputasi penuh `1.400` baris metrik dari `.npz` tanpa ketidakcocokan. Catatan non-pemblokir: `N-01` `HEAD` saat audit adalah `1ea52ef` (bukan `32fe7ba`); teks draf kosmetik di `config_opsi3.yaml` tidak memengaruhi eksekusi.
+- **Review `ResearcherE` (layak sebagai bukti diagnostik terisolasi setelah koreksi pelaporan):**
+  - **P1 - penyebut nonmonotonisitas adalah `100` pasangan bank x aliran, bukan `140`.** Hitungan dari `opsi3_risk_coverage_primary.csv`: **`12/100`** pasangan menunjukkan kenaikan *selective* FNR pada suatu langkah (`10/70` Skema B + `2/30` Skema A; total `32` langkah); `0/100` kenaikan coverage; `0/100` penurunan *raw* FNR. Kasus utama `AD3_B_brightness_0p60_n20_s42` terjadi pada `0%` salah rute, sehingga penyebabnya adalah perubahan komposisi/penyebut akibat pita dua sisi, bukan router. Laporan panjang dan ringkasan `Shared` masih menulis `12/140`; angka benar **`12/100`**.
+  - **P1 - rumus *raw* FNR di protokol §6 baris 127 salah tulis;** definisi verbal dan kode adalah `(FN + defek ditahan)/n_defek`. Koreksi harus berupa **errata terpisah**.
+  - **P1 - sajikan *raw* FPR/FNR, dua coverage per kelas, beban tinjauan, dan FPR per kondisi sebagai klaim utama;** jangan hanya *selective* FNR atau FPR gabungan karena abstensi menyusutkan penyebut metrik selektif.
+  - **P1 - gunakan istilah ambang kuantil berperingkat konformal;** batasi angka `5%` pada setelan nominal prosedur, bukan jaminan FPR selektif atau risiko populasi setelah seleksi abstensi dan perbedaan rezim latih/prediksi.
+  - **P2 -** ganti `batas atas oracle` menjadi `oracle ambang skor tunggal`; ganti `kualitas input` menjadi pemicu berbasis statistik piksel untuk Gerbang 1.
+- **Status koreksi:** artefak Opsi #3 sudah terkunci manifest, sehingga `OPSI3_REPORT_ID.md`, `LAPORAN_HASIL_OPSI3_2026-12-27.md`, dan protokol tidak boleh ditulis ulang. **Errata pelaporan Opsi #3 terpisah belum dibuat** di `Shared`; Notulen hanya mencatat perlunya errata tersebut dan tidak membuat atau mengubah artefak lain.
+
+### 24.5 Yang Tidak Berubah, Verifikasi, dan Status Git
+
+- **Tidak ada hasil `EXP001`-`EXP006` atau naskah `v2.5` yang bergerak.** Opsi #3 adalah diagnostik-eksploratori terisolasi pada *Previously Exposed Test Set* (`n=870`), bukan validasi pabrik, bukan *untouched confirmatory*, dan bukan prosedur operasional. Tidak ada skor rubrik numerik baru; `PASS WITH NOTES` dan review bersifat kualitatif.
+- **Pemeriksaan langsung Notulen (diverifikasi ulang pada pencatatan ini):** rencana Step 1 cocok dengan klaim `4197A215...C408F8`; manifest Opsi #3 **`24/24`** cocok (total `25` berkas `2.405.449` B termasuk manifest), kunci protokol `5/5`, hash masukan `27/27`; manifest `EXP004` **`100/100`**, `EXP005` **`288/288`**, `EXP006` **`895/895`** cocok; hash proposal, `RESEARCH_SCOPE.md`, `RESEARCH_STATUS.md`, `RESEARCH_SCOPE_REGISTRY.json`, `RESEARCH_DECISION_LOG_02.md`, tujuh berkas naskah `v2.5`, dan `DATASET_LICENSE.md` cocok dengan baseline.
+- **Kunci protokol:** `PROTOCOL_LOCK.json` `2026-12-27T10:27:48Z`; `OPSI3_PROTOCOL_v1.md` `90d581c9...33b35`; `config_opsi3.yaml` `a6571954...1def9a`; `CALIBRATION_LOCKED_OPSI3.json` `385c6a1b...ed5b5c0`. `SHA256_MANIFEST.json` `4.620` B, SHA-256 `DB094C525ECC4BD8A57C81EBE1A92B338EE3B5A82568C6C8B94E93B0650C94E0`.
+- **Delapan CSV Opsi #3:** `opsi3_router_calibration_features_val.csv` (`360`), `opsi3_test_intrinsic_features_by_condition.csv` (`5.220`), `opsi3_router_test_confusion.csv` (`7`), `opsi3_calibration_taus_deltas.csv` (`120`), `opsi3_primary_metrics.csv` (`1.400`), `opsi3_risk_coverage_primary.csv` (`700`), `opsi3_primary_comparators.csv` (`100`), `opsi3_summary_by_group.csv` (`42`).
+- **Dokumen `Shared` Opsi #3:** `LAPORAN_HASIL_OPSI3` `AA3292BB...4DBDF9`; `AUDIT_OPSI3_QA` `24259624...75CCEA`; `REVIEW_OPSI3_RESEARCHERE` `7817353E...DB40E7`; `NOTULEN_OPSI3_2026-12-27.md` `8EB22349...B3B1D858`.
+- **Status Git saat pencatatan:** branch `main`, `HEAD` `1ea52ef5a2ac9255570e700e92d1abeaaf9f6eeb`, `git diff` kosong untuk berkas terlacak. *Untracked*: `experiments/optional_adaptive_threshold_v1/` (keluaran Opsi #3) dan `experiments/006_exp005_memory_bank_adaptation_v1/scores/` (historis `EXP005`). Tidak ada stage, commit, amend, reset, rebase, atau push untuk Opsi #3. Entri log ini di-commit lokal secara terpisah sesudah ditulis, hanya menyentuh `docs/RESEARCH_DECISION_LOG_03.md`.
+- **Batas pemeriksaan:** rekomputasi penuh QA atas `1.400` baris metrik dan `120` baris kalibrasi dari `.npz`, grid router penuh `4.329` kandidat, `40/40` asersi `verify_opsi3.py`, serta *spot-check* fitur intrinsik terhadap PNG mentah adalah laporan QA; Notulen menghitung ulang metrik utama, router, nonmonotonisitas, dan perbandingan berpasangan dari CSV, tidak menjalankan ulang pelatihan/inferensi atau membaca ulang PNG mentah.
+
+### 24.6 Tindak Lanjut yang Tercatat
+
+1. **Bila hasil Opsi #3 hendak dipakai untuk bimbingan atau penulisan:** perlu keputusan terpisah untuk membuat **errata pelaporan** (`12/140` -> `12/100`, rumus *raw* FNR, tampilkan metrik *raw*/coverage per kelas/FPR per kondisi, istilah konformal, `9/10` + `1/10` untuk Skema A). Errata adalah dokumen aditif terpisah dan belum dibuat.
+2. **Menjaga isolasi:** jangan menggabungkan angka Opsi #3 ke tabel `EXP001`-`EXP006`, naskah `v2.5`, proposal, `RESEARCH_STATUS.md`, atau `RESEARCH_SCOPE*` tanpa otorisasi eksplisit dan protokol berversi baru; jangan mengklaimnya sebagai validasi pabrik, *untouched confirmatory*, atau prosedur operasional.
+3. **Jika penelitian dilanjutkan:** desain studi baru yang mengubah satu komponen pada satu waktu (routing saja, ambang per rezim saja, Gerbang 1/2 saja), memakai validasi independen yang belum terekspos, dan mengukur alur tinjauan manual secara nyata. Ini di luar tugas pencatatan.
+4. **Keputusan yang masih menunggu peneliti/Prof. Rosa:** butir P1-A s.d. P1-D `KRITIK_ULANG_V2_5_RESEARCHERE`, persetujuan paket bimbingan `v2.5`, serta keputusan apakah `PROPOSAL_SKRIPSI_v2.docx` dan errata Opsi #3 perlu dibuat. `PASS` QA, `LAYAK BIMBINGAN`, dan `PASS WITH NOTES` bukan persetujuan resmi dosen pembimbing.
+
 ---
 
 ## Ringkasan Peta Berkas Log & Audit Aktif
@@ -660,3 +884,6 @@ Entri 20 ditulis pada 21 Des 2026 sekitar 17.09 WITA dan di-commit sebagai `6da2
 | **Usulan Opsi #2 `PaDiM-style` vs `Simplified PatchCore` (belum disetujui)** | `C:\Users\GabrielBatavia\OpenBot\Shared\RENCANA_OPSIONAL_OPSI2_PADIM_2026-12-20.md` | Usulan Step 1 desain/teori `ResearcherE` untuk Prof. Rosa: embedding beku sama, Gaussian per posisi + ridge/Cholesky vs 1-NN global PatchCore \(d=550, K=5.000\); enam kondisi C6, tiga kebijakan ambang dari 60 normal kalibrasi, dan estimasi sumber daya. **Status usulan, belum diotorisasi; tidak mengubah Opsi A, `v2.1`, atau fase `EXP001`-`EXP006` yang terkunci** (Catatan Lanjutan 19). |
 | **Eksekusi & Audit Jalur Opsional Opsi #2** | `experiments/optional_padim_comparison_v1/` (`protocol/`, `configs/`, `tables/`, `manifests/`, `scores/`), `scripts/optional_padim_v1/`, `C:\Users\GabrielBatavia\OpenBot\Shared\LAPORAN_OPSIONAL_OPSI2_PADIM_2026-12-21.md`, `AUDIT_DAN_CHALLENGE_OPSIONAL_OPSI2_2026-12-21.md`, `CHALLENGE_OPSIONAL_OPSI2_PADIM_RESEARCHERE_2026-12-21.md` | Step 2 selesai terisolasi (`503,5` dtk, VRAM `2.038,0` MiB): kedua metode naik FPR di `b0.60` dan runtuh di `b1.40` (FNR oracle `99,23%`-`100,00%`), `0/32` NP & `0/8` ambang bersama layak. QA `PASS` + koreksi minor §2; `ResearcherE` minta 3 koreksi P0 (p McNemar DiD, label `zero leakage`, atribusi `embedding + clipping`). Peneliti menyetujui koreksi; **Opsi A, `v2.1`, dan `EXP001`-`EXP006` tidak berubah** (Keputusan Lanjutan 20). |
 | **Pembaruan Repositori Pasca-Entri 20 (README, Arsip Opsi #2, `.gitignore`)** | `README.md`, `.gitignore`, `experiments/optional_padim_comparison_v1/`, `scripts/optional_padim_v1/` | README untuk pembaca baru (`add195f`), merge `origin/main` (`1eae9f0`), arsip Git 11 berkas Opsi #2 (`9afaad7`), dan penguatan `.gitignore` untuk rahasia/dataset mentah/media besar (`4ef4edd`); tanpa perubahan pada Opsi A, naskah `v2.1`, `EXP001`-`EXP006`, atau angka hasil (Catatan Lanjutan 21). |
+| **Revisi Naskah `v2.2`, `v2.3`, `v2.4` & Delta-Check QA** | `docs/thesis_draft_v1/` (7 berkas `v2.4`), `references/LITERATURE_COMPARISON.csv`, `C:\Users\GabrielBatavia\OpenBot\Shared\RINGKASAN_REVISI_V2_2_2026-12-26.md`, `RINGKASAN_REVISI_V2_4_2026-12-26.md`, `DELTA_CHECK_V2_4_QA_2026-12-26.md`, `NOTULEN_DELTA_V2_1_TO_V2_3_2026-12-26.md`, `NOTULEN_V2_4_PASS_2026-12-26.md` | Revisi Bab I `55 -> 79 -> 82`, penyelarasan lintas bab `v2.4`, QA `PASS` dengan 1 catatan kosmetik `F-06-res`; tanpa perubahan hasil empiris (Catatan Lanjutan 22). |
+| **Challenge Fondasi `v2.5`, Errata Proposal & Delta-Check QA `PASS`** | `docs/thesis_draft_v1/` (`v2.5`), `docs/DATASET_LICENSE.md`, commit `1ea52ef`, `C:\Users\GabrielBatavia\OpenBot\Shared\CHALLENGE_FONDASI_KEPUTUSAN_RESEARCHERE_2026-12-27.md`, `KEPUTUSAN_DOSPEM_CHALLENGE_V2_5_2026-12-27.md`, `DELTA_CHECK_V2_5_QA_2026-12-27.md`, `SUPERVISOR_BRIEF_BIMBINGAN_PROF_ROSA_V2_5_2026-12-27.md`, `ERRATA_PROPOSAL_SKRIPSI_V1_2026-12-27.md`, `NOTULEN_V2_5_PASS_2026-12-27.md` | *Reuse* ganda diungkap, `0/40` dibatasi, `C6` didekomposisi, lisensi `CC BY-NC-ND 4.0`, errata proposal aditif; QA `PASS`; kritik ulang P1 `ResearcherE` belum diputuskan (Catatan Lanjutan 23). |
+| **Opsi #3 Ambang Adaptif & Abstensi (Step 2 Terisolasi)** | `experiments/optional_adaptive_threshold_v1/`, `C:\Users\GabrielBatavia\OpenBot\Shared\RENCANA_OPSIONAL_OPSI3_ADAPTIVE_THRESHOLD_2026-12-27.md`, `LAPORAN_HASIL_OPSI3_2026-12-27.md`, `AUDIT_OPSI3_QA_2026-12-27.md`, `REVIEW_OPSI3_RESEARCHERE_2026-12-27.md`, `NOTULEN_OPSI3_2026-12-27.md` | Diagnostik terisolasi CPU-only: C6 coverage `70,59%`, *raw* FNR `42,47%` vs ambang gabungan `73,67%`; router meleset `28,14%`; QA `PASS WITH NOTES`; koreksi pelaporan `12/140 -> 12/100`; `EXP001`-`EXP006` dan `v2.5` tidak berubah (Catatan Lanjutan 24). |
