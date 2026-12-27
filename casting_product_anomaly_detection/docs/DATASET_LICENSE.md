@@ -1,3 +1,18 @@
+# KLARIFIKASI ADITIF LISENSI & KEBIJAKAN EKSPOR (27 DESEMBER 2026)
+
+> **Status Dokumen:** Klarifikasi aditif bertanggal ini **menggantikan (*supersedes*)** keterangan lisensi `CC BY-NC 4.0` dan klausul *fair academic use* pada dokumen awal di bawahnya. Otorisasi: `KEPUTUSAN_DOSPEM_CHALLENGE_V2_5_2026-12-27.md` (Butir `P1-6`), selaras dengan `RESEARCH_DECISION_LOG_02.md` (Keputusan Lanjutan 3) dan naskah skripsi `v2.4`/`v2.5`. Salinan *backup* berkas asli sebelum klarifikasi (SHA-256 `45F2E21ABD807E7AE453D4681C6C32DA6697DD6D658520F5F56855B71B483500`) tersimpan di arsip kerja `researcherP`.
+
+1. **Lisensi Resmi Terverifikasi dari Arsip Kaggle API v2 (`CC BY-NC-ND 4.0`):**
+   - Keterangan `CC BY-NC 4.0` beserta klaim hak *"Adapt"* pada riwayat dokumen awal di bawah **telah digantikan (*superseded*)** oleh bukti *snapshot* resmi Kaggle API (`outputs/audit002/kaggle_metadata_evidence.json`, `source: kagglesdk DatasetApiService.GetDataset`, `queried_utc: 2026-11-30T14:32:13.016608+00:00`, dataset `id: 487456`, `ref: ravirajsinh45/real-life-industrial-dataset-of-casting-product`, `current_version_number: 2`).
+   - Lisensi yang tercatat pada versi dataset yang digunakan dalam penelitian ini adalah **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (`CC BY-NC-ND 4.0`)** ([https://creativecommons.org/licenses/by-nc-nd/4.0/](https://creativecommons.org/licenses/by-nc-nd/4.0/)).
+2. **Pencabutan Klausul *Fair Academic Use* Otomatis & Kebijakan Ekspor Aktif:**
+   - Klausul pada riwayat dokumen awal (baris 36 teks asli) yang menyiratkan bahwa panel citra resolusi rendah otomatis aman dimasukkan/didistribusikan berdasar *fair academic use* **dicabut** karena tidak didukung verifikasi pengecualian hukum terpisah. Resolusi gambar yang rendah tidak cukup untuk menyimpulkan izin distribusi adaptasi/turunan di bawah `CC BY-NC-ND 4.0`.
+   - **Kebijakan aktif proyek:** (a) seluruh berkas citra mentah (`data/raw/`) dan arsip terkompresi (`data/archives/`) ditahan secara ketat di lingkungan lokal dan tidak diunggah ke repositori publik; (b) dokumentasi, presentasi, dan seluruh figur analitik (`EXP006` `4/4` figur) hanya menggunakan **grafik metrik abstrak tanpa citra mentah, citra tergeser, *crop*, maupun *overlay***; dan (c) setiap rencana penyebaran publik contoh citra asli atau artefak turunan wajib memperoleh konfirmasi hak hukum terpisah terlebih dahulu.
+
+---
+
+## Riwayat Dokumen Awal — Digantikan oleh Klarifikasi di Atas *(Read-Only Archive)*
+
 # DATASET LICENSE AND USAGE COMPLIANCE
 **Dataset Name:** Casting Product Image Data for Quality Inspection  
 **Author / Licensor:** Ravirajsinh Dabhi  

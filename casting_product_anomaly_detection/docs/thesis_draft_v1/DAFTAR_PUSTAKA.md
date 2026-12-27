@@ -1,6 +1,6 @@
 # DAFTAR PUSTAKA
 
-> **Keterangan Sumber (`v2.1`, 20 Desember 2026):** Daftar ini memuat 24 rujukan terverifikasi yang dikutip dalam Bab I–V, terdiri atas artikel jurnal, prosiding konferensi, monograf, dataset publik, dan repositori kode (termasuk delapan rujukan baru Putaran 2 dan pemutakhiran jurnal Heckler-Kram et al., 2026 serta metadata penerbit resmi).
+> **Keterangan Sumber (`v2.4`, 26 Desember 2026):** Daftar ini memuat 24 rujukan terverifikasi yang dikutip dalam Bab I–V, terdiri atas artikel jurnal, prosiding konferensi, monograf, dataset publik, dan repositori kode (termasuk koreksi tahun & tautan commit `YoNG-Zaii, 2022` serta catatan batas verifikasi arsip lokal `Kwak & Lee, 2026`). Catatan selingkung: konvensi `et al.` vs `dkk.` disiapkan untuk dikonfirmasi bersama Prof. Rosa / pedoman JTI Polinema sebelum ekspor akhir.
 
 1. **Angelopoulos, A. N., & Bates, S. (2023).** Conformal prediction: A gentle introduction. *Foundations and Trends in Machine Learning*, 16(4), 494–591. https://doi.org/10.1561/2200000101
 
@@ -32,7 +32,7 @@
 
 15. **Hyun, J., Kim, S., Jeon, G., Kim, S. H., Bae, K., & Kang, B. J. (2024).** ReConPatch: Contrastive patch representation learning for industrial anomaly detection. Dalam *Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)* (hlm. 2052–2061). IEEE. https://openaccess.thecvf.com/content/WACV2024/papers/Hyun_ReConPatch_Contrastive_Patch_Representation_Learning_for_Industrial_Anomaly_Detection_WACV_2024_paper.pdf
 
-16. **Kwak, S., & Lee, S. (2026).** Dual-encoder generative anomaly detection for casting surface defect detection. *International Journal of Precision Engineering and Manufacturing-Green Technology*, 13, 1037–1048. https://doi.org/10.1007/s40684-026-00871-z
+16. **Kwak, S., & Lee, S. (2026).** Dual-encoder generative anomaly detection for casting surface defect detection. *International Journal of Precision Engineering and Manufacturing-Green Technology*, 13, 1037–1048. https://doi.org/10.1007/s40684-026-00871-z *(Catatan arsip: teks penuh pada DOI penerbit menunggu verifikasi mandiri oleh peneliti karena salinan lokal berupa halaman pemeriksaan akses Springer; sitasi dibatasi pada bibliografi, judul, dan abstrak publik).*
 
 17. **Lim, H., Suh, J., & Hur, Y. (2025).** Pixel-level anomaly detection system for casting process using an unsupervised deep learning model. *Journal of the Korean Institute of Industrial Engineers*, 51(4), 329–338. https://doi.org/10.7232/JKIIE.2025.51.4.329
 
@@ -46,6 +46,6 @@
 
 22. **Winkler, A. M., Ridgway, G. R., Webster, M. A., Smith, S. M., & Nichols, T. E. (2014).** Permutation inference for the general linear model. *NeuroImage*, 92, 381–397. https://doi.org/10.1016/j.neuroimage.2014.01.060
 
-23. **YoNG-Zaii. (2023).** *Casting products defects detection* [Repositori kode sumber terbuka]. GitHub. https://github.com/YoNG-Zaii/Casting-Products-Defects-Detection
+23. **YoNG-Zaii. (2022).** *Casting products defects detection (Autoencoder.ipynb, commit 320a5b2079106be2a9c80a0be47e1cd232ee1626)* [Repositori kode sumber terbuka]. GitHub. https://github.com/YoNG-Zaii/Casting-Products-Defects-Detection/blob/320a5b2079106be2a9c80a0be47e1cd232ee1626/Autoencoder.ipynb
 
 24. **Zagoruyko, S., & Komodakis, N. (2016).** Wide residual networks. Dalam E. R. Hancock, R. C. Wilson, & W. A. P. Smith (Ed.), *Proceedings of the British Machine Vision Conference (BMVC)* (hlm. 87.1–87.12). BMVA Press.
