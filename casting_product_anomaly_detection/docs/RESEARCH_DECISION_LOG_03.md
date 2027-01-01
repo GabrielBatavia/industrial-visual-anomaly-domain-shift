@@ -868,6 +868,62 @@ Waktu adalah waktu ubah berkas di `Shared`/`F:\SkripsiIndo`. Putusan `PASS` QA d
 
 ---
 
+## Catatan Lanjutan 25 (29-30 Des 2026): Progres Proposal Skripsi `v2` -> `v3` -> `v4`, Telaah paralel, dan Penahanan Penempatan Resmi sampai Perbaikan P0/P1 Selesai
+
+### 25.1 Latar dan Kronologi (WITA / +08:00)
+
+- **29 Des 2026 (pagi):** pengguna menyetujui penyusunan `PROPOSAL_SKRIPSI_v2.docx`; `ResearcherE` menulis dengan konsultasi `researcherP`. Draf ditempatkan di `F:\SkripsiIndo\casting_product_anomaly_detection\docs\proposal_skripsi_v2\` (status *untracked*) dan dilaporkan lolos QA `PASS`. Rincian: `C:\Users\GabrielBatavia\OpenBot\Shared\NOTULEN_PROPOSAL_V2_2026-12-29.md`.
+- **29 Des 2026 (siang):** disusun `PROPOSAL_SKRIPSI_v3.docx` dan ditelaah paralel oleh `Dospem`, `ResearcherE`, `researcherP`, dan `Auditor QA`. Putusan konsolidasi `Aslab`: **LAYAK SEMINAR PROPOSAL DENGAN REVISI TERARAH (Minor-Targeted Revision)**; skor kesiapan Dospem naik dari ~`6,7/10` (`v2`) menjadi ~`8,3/10` (`v3`). Penempatan resmi di `F:\SkripsiIndo` **ditahan sementara** sampai revisi `P0/P1` selesai. Rincian: `C:\Users\GabrielBatavia\OpenBot\Shared\NOTULEN_PROPOSAL_V3_TELAAH_2026-12-29.md`.
+- **30 Des 2026 (dini hari):** disusun `PROPOSAL_SKRIPSI_v4.docx`; `Dospem` dan `researcherP` menelaah terpisah dan sama-sama menyatakan draf layak diajukan setelah perbaikan teknis cepat. `v4` **belum ditempatkan** di `F:\SkripsiIndo` pada saat pencatatan ini.
+
+### 25.2 Artefak Proposal dan Status Lokasinya
+
+| Versi | Lokasi | Ukuran | SHA-256 | Status Penempatan |
+| :--- | :--- | ---: | :--- | :--- |
+| `v1` | `docs/proposal_skripsi_v1/` | arsip tetap | `B14A3D61...BEEE2A4A` | Resmi, tidak diubah |
+| `v2` | `docs/proposal_skripsi_v2/` | `456.954` B | `8EE21C4DB3B29A03EC9DC562D5CEEE5DF90C6C25A5728BDE19E852CB8C570F88` | Ada di `F:\SkripsiIndo`, *untracked* |
+| `v3` | `Shared\Transfers\` | `452.712` B | `3b4abb70ce9cbefe4f0a36bdde847e0d84f339c6fec73386320f0ac61d94a69d` | Tidak ditempatkan di `F:\SkripsiIndo` |
+| `v4` | `Shared\Transfers\2992f251-...\` dan 5 salinan identik | `509.507` B | `35B3BADDEAB11A7D7DF96A93F26B4EA584C131FC478A0482EF9E2A9822B06635` | Tidak ditempatkan di `F:\SkripsiIndo` |
+
+### 25.3 Keputusan, Perubahan Langkah, dan Alasannya
+
+1. **Judul dipertahankan, label status dihapus dari sampul `v4`.** `Dospem` menilai penghapusan label *"Judul kerja"* dan opsi judul alternatif dari berkas proposal **tepat secara administratif dan etika dokumen akademik**: proposal sempro mengajukan satu judul utuh. Judul `v4`: `ANALISIS KETAHANAN DETEKSI ANOMALI VISUAL PRODUK CASTING BERBASIS REPRESENTASI FITUR MENGGUNAKAN PATCHCORE MEMORY-BASED`. Pada registri internal proyek, judul tetap berstatus **menunggu pengesahan resmi pembimbing (Prof. Rosa)** sampai Halaman Pengesahan ditandatangani. Kelemahan kebahasaan judul (variabel variasi fotometrik tidak muncul, pengulangan frasa, padanan *casting*/*memory-based*) dicatat sebagai bahan jawaban lisan, bukan alasan ganti judul.
+2. **Perbaikan `v3` -> `v4` yang dikonfirmasi kedua penelaah:** kode yatim `v2` bersih (`0` kode terlarang), `16/16` entri Daftar Pustaka dikutip dua arah, `9/9` persamaan OMML memiliki keterangan simbol, aturan ambang `S >= tau` dan `tau = nextafter(q, +inf)` konsisten, lisensi `CC BY-NC-ND 4.0` tercantum, *reuse* ganda diungkap, pemisahan non-*oracle* vs *oracle* tegas, serta Gambar 3.1 dan 3.2 diregenerasi tanpa kode `v2`. Batas klaim `EXP006` terpenuhi secara substantif; `researcherP` menemukan satu kekurangan frasa pada `P209` (lihat 25.4).
+3. **Pemisahan agenda Bab IV dipertahankan.** `P212` menyatakan `EXP001`-`EXP006` telah selesai dan dikunci `20 Des 2026`; `Tabel 4.1` (8 kegiatan, 6 bulan, halaman *landscape*) memuat agenda pasca-sempro tanpa menjanjikan eksperimen baru tanpa otorisasi.
+4. **Placeholder menyusut dari `14` (`v3`) menjadi `3` lokasi pada `v4`:** tanggal ujian sempro (`P023`), Nama/NIP Pembahas I-II (`Tabel 1`), dan periode resmi penelitian (`P162`). Tanggal sempro dan nama pembahas boleh tetap kosong pada draf prasempro; periode penelitian diminta segera diisi agar selaras dengan rentang 6 bulan Bab IV.
+5. **Penempatan resmi `v4` belum dilakukan.** `F:\SkripsiIndo\casting_product_anomaly_detection\docs\` saat ini hanya memuat folder proposal `v1`, `v2`, dan `proposals`; tidak ada `v3` atau `v4`.
+
+### 25.4 Temuan yang Harus Ditutup Sebelum Penempatan Resmi / Cetak Sempro
+
+- **Putusan `Dospem` atas `v4`:** **LAYAK SEMINAR PROPOSAL D4 TI JTI POLINEMA (Siap Daftar/Bimbingan Setelah 3 Perbaikan Teknis Cepat P0 sekitar 10-15 Menit)**; estimasi skor kesiapan naik dari ~`8,3/10` (`v3`) menjadi ~`9,1/10` (`v4`). Laporan: `C:\Users\GabrielBatavia\OpenBot\Shared\TELAAH_DOSPEM_PROPOSAL_V4_2026-12-30.md`.
+  - **P0-1 (Daftar Pustaka):** miringkan nama jurnal/konferensi pada `P218` *The Annals of Statistics*, `P224` *Theoretical Computer Science*, `P226` *International Conference on Learning Representations*; verifikasi nomor isu `134(4)` (`P225`) dan `13(3)` (`P227`) terhadap `DAFTAR_PUSTAKA.md` atau laman penerbit.
+  - **P0-2 (Heading dan TOC):** seragamkan format `Heading3` Subbab `2.2.5`-`2.2.7` (`P145`, `P149`, `P151`) dengan `2.2.1`-`2.2.4` dan `2.2.8`, lalu jalankan *Update Entire Table* untuk Daftar Isi, Daftar Gambar, dan Daftar Tabel di Microsoft Word (TOC saat ini campur tebal dan memakai bookmark sintetis `_Toc90000108`-`_Toc90000112`).
+  - **P0-3 (Periode penelitian):** isi rentang periode resmi di `P162` sebelum pengajuan.
+  - **P1 `Dospem`:** sinkronkan `Tabel 3.3` baris `AD3` dengan perannya sebagai pembanding skema B tahap keempat; rapikan panah dan titik akhir Gambar 3.2; cek ruang tanda tangan dan penebalan redaksi template JTI `v3.2`; verifikasi mandiri NIP/gelar Pembimbing, Kajur, dan Kaprodi; perbaiki kapitalisasi `Citra Cacat` dan konsistensi cetak `Simplified PatchCore`.
+  - **P2 `Dospem`:** subskrip `N_train`, `M_full`, `M_core`, `mu_train`, `sigma_train`; miringkan `foreground`/`grayscale`; cek tampilan simbol `■` pada sel biru tua Tabel 4.1.
+- **Putusan `researcherP` atas `v4`:** **LAYAK DIAJUKAN / DITEMPATKAN KE `F:\SkripsiIndo` DENGAN 2 PERBAIKAN RINGAN P1 (0 P0)**. Laporan: `C:\Users\GabrielBatavia\OpenBot\Shared\TELAAH_PROPOSAL_V4_RESEARCHERP_2026-12-30.md`.
+  - **P1-1 (`P209`):** deskripsi lengan pertama perbandingan `EXP006` Blok 4 menghilangkan frasa *"penyelarasan global"*; faktanya `B4+AD1` juga memakai `M1`, sehingga kalimat perlu diperbaiki agar perbandingan tidak tampak *confounded*.
+  - **P1-2 (`P212` dan `Tabel 4.1`):** tegaskan bahwa pemeriksaan keterulangan dan verifikasi hasil transformasi bersifat **baca-saja (*read-only*) atas skor dan artefak teraudit terkunci**, kecuali ada otorisasi eksperimen tambahan lewat protokol berversi terpisah; lengkapi periode di `P162`.
+  - **P2 `researcherP`:** presisi urutan `M3` (CLAHE pada luminansi `uint8`), keterwakilan `EXP002` di `P197`, sinkronisasi metadata `Dabhi (2020)` dan nomor isu `P225`/`P227`, kosmetik Gambar 3.2, serta status judul tetap menunggu pengesahan resmi.
+- **Perbedaan penekanan kedua telaah:** `Dospem` memberi `3` P0 format/administratif; `researcherP` menilai `0` P0 dan menyoroti `2` P1 akurasi/ketat-tafsir. Keduanya sepakat `v4` layak diajukan setelah perbaikan cepat tersebut dan belum menyarankan penempatan tanpa perbaikan.
+
+### 25.5 Yang Tidak Berubah, Verifikasi, dan Status Git
+
+- **Tidak ada hasil `EXP001`-`EXP006`, naskah `v2.5`, atau angka empiris yang bergerak.** Seluruh telaah `v2`, `v3`, dan `v4` berstatus *read-only* terhadap `F:\SkripsiIndo`; keputusan yang dicatat di sini adalah keputusan redaksional/format proposal, bukan keputusan metodologis baru.
+- **Pemeriksaan langsung Notulen pada pencatatan ini:** `PROPOSAL_SKRIPSI_v4.docx` berukuran `509.507` B dengan SHA-256 `35B3BADDEAB11A7D7DF96A93F26B4EA584C131FC478A0482EF9E2A9822B06635` (dua salinan di `Transfers` cocok); arsip `docx` memuat `35` entri dan `3` PNG di `word/media/`; `w:updateFields` bernilai `false`; frasa `Judul kerja` tidak muncul, sedangkan `CC BY-NC-ND` muncul; teks `Periode resmi penelitian` masih memuat titik-titik; tidak ada folder `proposal_skripsi_v3` atau `proposal_skripsi_v4` di `F:\SkripsiIndo`; `PROPOSAL_SKRIPSI_v2.docx` di `F:\SkripsiIndo` tetap `456.954` B dengan hash `8EE21C4D...C570F88`.
+- **Laporan telaah yang tersedia di `Shared`:** `TELAAH_DOSPEM_PROPOSAL_V4_2026-12-30.md` (`17.655` B, SHA-256 berawalan `F602D782D24FD1BF...`) dan `TELAAH_PROPOSAL_V4_RESEARCHERP_2026-12-30.md` (`14.803` B, SHA-256 berawalan `1F6897D3E0081513...`).
+- **Status Git saat pencatatan:** branch `main`, `HEAD` `3be225b637a3e22f4d55a2c6a01a28170e87aa3c`; `git diff` kosong untuk berkas terlacak. *Untracked*: `docs/proposal_skripsi_v2/`, `experiments/006_exp005_memory_bank_adaptation_v1/scores/`, `experiments/optional_adaptive_threshold_v1/`, `experiments/optional_non_photometric_stress_v1/`, `experiments/optional_runtime_benchmark_v1/`, `local_visual_documentation_v1/`, dan `paket_gambar_dan_prompt_skripsi/`. Entri log ini ditambahkan secara aditif dan di-commit lokal terpisah hanya untuk `docs/RESEARCH_DECISION_LOG_03.md`.
+- **Batas pemeriksaan:** telaah XML, OMML, visual gambar, kesesuaian template, dan verifikasi NIP/gelar adalah klaim laporan `Dospem`/`researcherP`; Notulen tidak mengulang inspeksi visual penuh atau verifikasi eksternal. Rincian `v3` dari `ResearcherE`, `researcherP`, dan `Auditor QA` tercatat di `NOTULEN_PROPOSAL_V3_TELAAH_2026-12-29.md` berdasarkan ringkasan `Aslab`. Klaim `3.657/3.657` berkas terlindungi berasal dari laporan QA dan tidak dihitung ulang oleh Notulen.
+
+### 25.6 Tindak Lanjut yang Tercatat
+
+1. **Sebelum penempatan resmi/cetak:** selesaikan `3` P0 `Dospem` dan `2` P1 `researcherP` (termasuk `P162` periode penelitian), lalu minta konfirmasi/audit akhir sebelum memindahkan `v4` ke `F:\SkripsiIndo`.
+2. **Keputusan pengguna:** tentukan apakah `v4` (setelah revisi) menggantikan `v2` sebagai proposal resmi di `F:\SkripsiIndo`, dan apakah `v2` tetap dipertahankan sebagai arsip. Jangan menempatkan dua versi setengah final sebagai acuan resmi.
+3. **Judul:** bawa jawaban lisan atas kelemahan redaksi judul ke sempro; status pengesahan resmi tetap menunggu ketetapan Prof. Rosa/pembahas.
+4. **Tata kelola Git:** folder `proposal_skripsi_v2/` masih *untracked*; bila hendak di-commit, stage hanya berkas yang dimaksud.
+
+---
+
 ## Ringkasan Peta Berkas Log & Audit Aktif
 | Kategori | Lokasi Berkas | Ringkasan Isi |
 | :--- | :--- | :--- |
@@ -887,3 +943,4 @@ Waktu adalah waktu ubah berkas di `Shared`/`F:\SkripsiIndo`. Putusan `PASS` QA d
 | **Revisi Naskah `v2.2`, `v2.3`, `v2.4` & Delta-Check QA** | `docs/thesis_draft_v1/` (7 berkas `v2.4`), `references/LITERATURE_COMPARISON.csv`, `C:\Users\GabrielBatavia\OpenBot\Shared\RINGKASAN_REVISI_V2_2_2026-12-26.md`, `RINGKASAN_REVISI_V2_4_2026-12-26.md`, `DELTA_CHECK_V2_4_QA_2026-12-26.md`, `NOTULEN_DELTA_V2_1_TO_V2_3_2026-12-26.md`, `NOTULEN_V2_4_PASS_2026-12-26.md` | Revisi Bab I `55 -> 79 -> 82`, penyelarasan lintas bab `v2.4`, QA `PASS` dengan 1 catatan kosmetik `F-06-res`; tanpa perubahan hasil empiris (Catatan Lanjutan 22). |
 | **Challenge Fondasi `v2.5`, Errata Proposal & Delta-Check QA `PASS`** | `docs/thesis_draft_v1/` (`v2.5`), `docs/DATASET_LICENSE.md`, commit `1ea52ef`, `C:\Users\GabrielBatavia\OpenBot\Shared\CHALLENGE_FONDASI_KEPUTUSAN_RESEARCHERE_2026-12-27.md`, `KEPUTUSAN_DOSPEM_CHALLENGE_V2_5_2026-12-27.md`, `DELTA_CHECK_V2_5_QA_2026-12-27.md`, `SUPERVISOR_BRIEF_BIMBINGAN_PROF_ROSA_V2_5_2026-12-27.md`, `ERRATA_PROPOSAL_SKRIPSI_V1_2026-12-27.md`, `NOTULEN_V2_5_PASS_2026-12-27.md` | *Reuse* ganda diungkap, `0/40` dibatasi, `C6` didekomposisi, lisensi `CC BY-NC-ND 4.0`, errata proposal aditif; QA `PASS`; kritik ulang P1 `ResearcherE` belum diputuskan (Catatan Lanjutan 23). |
 | **Opsi #3 Ambang Adaptif & Abstensi (Step 2 Terisolasi)** | `experiments/optional_adaptive_threshold_v1/`, `C:\Users\GabrielBatavia\OpenBot\Shared\RENCANA_OPSIONAL_OPSI3_ADAPTIVE_THRESHOLD_2026-12-27.md`, `LAPORAN_HASIL_OPSI3_2026-12-27.md`, `AUDIT_OPSI3_QA_2026-12-27.md`, `REVIEW_OPSI3_RESEARCHERE_2026-12-27.md`, `NOTULEN_OPSI3_2026-12-27.md` | Diagnostik terisolasi CPU-only: C6 coverage `70,59%`, *raw* FNR `42,47%` vs ambang gabungan `73,67%`; router meleset `28,14%`; QA `PASS WITH NOTES`; koreksi pelaporan `12/140 -> 12/100`; `EXP001`-`EXP006` dan `v2.5` tidak berubah (Catatan Lanjutan 24). |
+| **Progres Proposal `v2` -> `v3` -> `v4` & Telaah V4** | `docs/proposal_skripsi_v2/PROPOSAL_SKRIPSI_v2.docx`, `C:\Users\GabrielBatavia\OpenBot\Shared\Transfers\` (`v4`), `NOTULEN_PROPOSAL_V2_2026-12-29.md`, `NOTULEN_PROPOSAL_V3_TELAAH_2026-12-29.md`, `TELAAH_DOSPEM_PROPOSAL_V4_2026-12-30.md`, `TELAAH_PROPOSAL_V4_RESEARCHERP_2026-12-30.md` | `v2` di `F:` *untracked*; `v3`/`v4` belum ditempatkan. Telaah `v4`: Dospem `LAYAK SEMINAR PROPOSAL` (~`9,1/10`) dengan `3` P0 cepat; `researcherP` `LAYAK DIAJUKAN` dengan `2` P1 (`0` P0); `EXP001`-`EXP006` dan `v2.5` tidak berubah (Catatan Lanjutan 25). |
